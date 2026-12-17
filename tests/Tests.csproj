@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../TerrariaTweaks/Common/DashIFrames.cs" Link="DashIFrames.cs" />
+    <Compile Include="../TerrariaTweaks/Common/AmmoEffectTable.cs" Link="AmmoEffectTable.cs" />
+    <Compile Include="../TerrariaTweaks/Common/PrefixProgression.cs" Link="PrefixProgression.cs" />
+    <Compile Include="../TerrariaTweaks/Common/TierAnnouncementTracker.cs" Link="TierAnnouncementTracker.cs" />
+    <Compile Include="../TerrariaTweaks/Common/HorseshoeRegistry.cs" Link="HorseshoeRegistry.cs" />
+    <Compile Include="../TerrariaTweaks/Common/HorseshoeCalls.cs" Link="HorseshoeCalls.cs" />
+    <Compile Include="../TerrariaTweaks/Common/HorseshoeText.cs" Link="HorseshoeText.cs" />
+    <Compile Include="../TerrariaTweaks/Common/StinkDuration.cs" Link="StinkDuration.cs" />
+    <Compile Include="../TerrariaTweaks/Common/StinkLoot.cs" Link="StinkLoot.cs" />
+    <Compile Include="../TerrariaTweaks/Common/RangerArmorStats.cs" Link="RangerArmorStats.cs" />
+  </ItemGroup>
+</Project>

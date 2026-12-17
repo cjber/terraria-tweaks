@@ -1,0 +1,17 @@
+bin/
+obj/
+dist/
+.tml-save/
+.cache/
+.build/
+*.tmod
+.vs/
+.idea/
+*.user
+.dotnet-home/
+.DS_Store
+tests/bin/
+tests/obj/
+.run/
+__pycache__/
+*.pyc
