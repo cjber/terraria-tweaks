@@ -19,7 +19,7 @@ if [[ ! -f dist/terraria-tweaks.tmod ]]; then
 fi
 
 
-shots=(dash-iframes ammo-effects tinkerer-prefixes horseshoe-accessories greater-stink-potion galebound-armor config)
+shots=(ammo-effects tinkerer-prefixes horseshoe-accessories greater-stink-potion galebound-armor config)
 save=$PWD/.cache/capture
 out=$save/out
 build_dir=$PWD/.build/TerrariaTweaksCapture
@@ -41,7 +41,7 @@ cp "$tml/tModLoader.dll" "$run_tml/tModLoader.dll"
 
 # Build the test-only capture helper mod into the capture save; it is never part of dist/.
 dotnet build capture/TerrariaTweaksCapture/TerrariaTweaksCapture.csproj -c Debug \
-  -p:TmlDir="$tml" "-p:ExtraBuildModFlags=-tmlsavedirectory $save" > "$save/helper-build.log" 2>&1 || {
+  -p:UseSharedCompilation=false -p:TmlDir="$tml" "-p:ExtraBuildModFlags=-tmlsavedirectory $save" > "$save/helper-build.log" 2>&1 || {
   tail -n 60 "$save/helper-build.log" >&2
   exit 1
 }
@@ -195,7 +195,7 @@ run_client() {
   local player_only=$2
   rm -f "$clientlog"
   export CAPTURE_PLAYER_ONLY="$player_only"
-  setsid xvfb-run -a -s "-screen 0 1600x900x24 -nolisten tcp" bash -c '
+  timeout 300 xvfb-run -a -s "-screen 0 1600x900x24 -nolisten tcp" bash -c '
     export HOME="$CAPTURE_SAVE/home"
     export XDG_DATA_HOME="$CAPTURE_SAVE/home/.local/share"
     export XDG_CONFIG_HOME="$CAPTURE_SAVE/home/.config"
@@ -215,47 +215,18 @@ run_client() {
         -tmlsavedirectory "$CAPTURE_SAVE" -modpath "$CAPTURE_SAVE/Mods" \
         -skipselect "Capture:$CAPTURE_WORLD"
     fi
-  ' > "$logfile" 2>&1 &
-  client_pid=$!
-
-  local deadline=$((SECONDS + 300))
-  local captured=0
-  while (( SECONDS < deadline )); do
-    if grep -q 'TERRARIA_TWEAKS_CAPTURE DONE' "$clientlog" 2>/dev/null; then
-      captured=1
-      break
-    fi
-    if grep -q 'TERRARIA_TWEAKS_CAPTURE FAIL' "$clientlog" 2>/dev/null; then
-      break
-    fi
-    if grep -q 'Please ensure Steam is logged in\|/FATAL]' "$clientlog" 2>/dev/null; then
-      break
-    fi
-    if ! kill -0 "$client_pid" 2>/dev/null; then
-      break
-    fi
-    sleep 1
-  done
+  ' > "$logfile" 2>&1 || true
   if grep -q 'TERRARIA_TWEAKS_CAPTURE FAIL' "$clientlog" 2>/dev/null; then
     echo "capture mode reported a failure" >&2
     grep 'TERRARIA_TWEAKS_CAPTURE' "$clientlog" >&2 || true
     exit 1
   fi
-  if (( ! captured )); then
+  if ! grep -q 'TERRARIA_TWEAKS_CAPTURE DONE' "$clientlog" 2>/dev/null; then
     echo "timed out waiting for the capture run" >&2
     tail -n 100 "$clientlog" >&2 || true
     tail -n 40 "$logfile" >&2 || true
     exit 1
   fi
-  for _ in 1 2 3 4 5; do
-    if ! kill -0 "$client_pid" 2>/dev/null; then break; fi
-    sleep 1
-  done
-  kill -- -"$client_pid" 2>/dev/null || true
-  sleep 1
-  kill -9 -- -"$client_pid" 2>/dev/null || true
-  wait "$client_pid" 2>/dev/null || true
-  client_pid=
 }
 
 # First client pass creates the Capture player at PostSetupContent, then exits from the main menu.
@@ -279,7 +250,6 @@ from PIL import Image, ImageStat
 out = Path(sys.argv[1])
 dest = Path("docs/screenshots")
 names = [
-    "dash-iframes.png",
     "ammo-effects.png",
     "tinkerer-prefixes.png",
     "horseshoe-accessories.png",

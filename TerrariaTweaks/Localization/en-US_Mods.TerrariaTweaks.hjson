@@ -91,7 +91,7 @@ Projectiles.AmmoEffectExplosion.DisplayName: Ammo Effect Explosion
 
 Configs: {
 	TweaksConfig: {
-		DisplayName: Tweaks Settings
+		DisplayName: Settings
 
 		Headers: {
 			MasterNinjaDash: Master Ninja Gear dash i-frames

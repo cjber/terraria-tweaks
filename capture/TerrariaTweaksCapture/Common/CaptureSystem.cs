@@ -29,7 +29,6 @@ public class CaptureSystem : ModSystem
 
     private static readonly string[] ShotFiles =
     {
-        "dash-iframes.png",
         "ammo-effects.png",
         "tinkerer-prefixes.png",
         "horseshoe-accessories.png",
@@ -38,13 +37,12 @@ public class CaptureSystem : ModSystem
         "config.png",
     };
 
-    private const int ShotDash = 0;
-    private const int ShotAmmo = 1;
-    private const int ShotTinkerer = 2;
-    private const int ShotHorseshoe = 3;
-    private const int ShotStink = 4;
-    private const int ShotArmor = 5;
-    private const int ShotConfig = 6;
+    private const int ShotAmmo = 0;
+    private const int ShotTinkerer = 1;
+    private const int ShotHorseshoe = 2;
+    private const int ShotStink = 3;
+    private const int ShotArmor = 4;
+    private const int ShotConfig = 5;
 
     private bool active;
     private bool playerOnly;
@@ -72,7 +70,6 @@ public class CaptureSystem : ModSystem
     private int potionType;
     private int meowmereType;
     private int vortexBeaterType;
-    private int masterNinjaGearType;
     private int hermesBootsType;
     private int shadowflameBowType;
 
@@ -188,9 +185,6 @@ public class CaptureSystem : ModSystem
 
         switch (shotIndex)
         {
-            case ShotDash:
-                UpdateDashShot(player);
-                break;
             case ShotAmmo:
                 UpdateAmmoShot(player);
                 break;
@@ -250,9 +244,6 @@ public class CaptureSystem : ModSystem
 
         switch (index)
         {
-            case ShotDash:
-                StageDash(player);
-                break;
             case ShotAmmo:
                 StageAmmo(player);
                 break;
@@ -284,31 +275,8 @@ public class CaptureSystem : ModSystem
         potionType = ModContent.Find<ModItem>("TerrariaTweaks", "GreaterStinkPotion").Type;
         meowmereType = ItemID.Meowmere;
         vortexBeaterType = ItemID.VortexBeater;
-        masterNinjaGearType = ItemID.MasterNinjaGear;
         hermesBootsType = ItemID.HermesBoots;
         shadowflameBowType = ItemID.ShadowFlameBow;
-    }
-
-    private void StageDash(Player player)
-    {
-        player.armor[0].SetDefaults(ItemID.HallowedHelmet);
-        player.armor[1].SetDefaults(ItemID.HallowedPlateMail);
-        player.armor[2].SetDefaults(ItemID.HallowedGreaves);
-        player.armor[3].SetDefaults(masterNinjaGearType);
-        player.inventory[0].SetDefaults(meowmereType);
-        player.selectedItem = 0;
-        player.position = new Vector2(baseX * 16f + 8f - player.width / 2f, groundY * 16f - player.height);
-        player.direction = 1;
-        player.immune = true;
-        player.immuneTime = 18;
-        player.immuneNoBlink = false;
-        player.dash = 1;
-        player.dashType = 1;
-        player.dashDelay = 10;
-
-        SpawnStagedNpc(NPCID.BlueSlime, baseX + 3, groundY, -1, 5000, 1f);
-        SpawnStagedNpc(NPCID.BlueSlime, baseX + 6, groundY, -1, 5000, 1f);
-        cameraFocus = new Vector2((baseX + 2f) * 16f, (groundY - 2f) * 16f);
     }
 
     private void StageAmmo(Player player)
@@ -449,32 +417,10 @@ public class CaptureSystem : ModSystem
             player.direction = 1;
             return;
         }
-        if (shotIndex == ShotDash)
-        {
-            player.position = new Vector2((baseX + 2) * 16f + 8f - player.width / 2f, groundY * 16f - player.height);
-            player.direction = 1;
-            player.immune = true;
-            player.immuneTime = 18;
-            player.immuneNoBlink = false;
-            player.dash = 1;
-            player.dashType = 1;
-            player.dashDelay = 10;
-            player.velocity = new Vector2(6f, 0f);
-            return;
-        }
         if (player.position.Y + player.height > groundY * 16f)
         {
             player.position = new Vector2(player.position.X, groundY * 16f - player.height);
             player.velocity = Vector2.Zero;
-        }
-    }
-
-    private void UpdateDashShot(Player player)
-    {
-        if (phase == 0 && timer >= 40)
-        {
-            phase = 1;
-            RequestSave();
         }
     }
 
@@ -767,9 +713,6 @@ public class CaptureSystem : ModSystem
         player.velocity = Vector2.Zero;
         player.immune = false;
         player.immuneTime = 0;
-        player.dash = 0;
-        player.dashType = 0;
-        player.dashDelay = 0;
         player.fallStart = (int)(player.position.Y / 16f);
         player.fallStart2 = player.fallStart;
         player.direction = 1;

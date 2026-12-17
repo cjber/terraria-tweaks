@@ -32,10 +32,6 @@ The Master Ninja Gear dash grants invincibility frames from its first frame. Ene
 
 The gear works in any vanilla or modded accessory slot. Two optional settings also grant the i-frames on the Tabi dash or other equipped dashes while wearing a triggering accessory; both are off by default. The gear's dodge chance and other dash behaviour stay vanilla, and mounted dashes grant nothing.
 
-![Dashing through a slime with the Master Ninja Gear equipped](docs/screenshots/dash-iframes.png)
-
-Dashing through a slime with the Master Ninja Gear.
-
 ## Converted ammo effects
 
 Converting bows and guns such as the Marrow, Ice Bow, Shadowflame Bow, Blood Rain Bow, Pulse Bow and Pew-matic Horn replace the ammo's projectile and normally drop its other effects. This carries them onto the converted shot:
