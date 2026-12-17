@@ -37,7 +37,14 @@ public class CaptureSystem : ModSystem
         "greater-stink-potion.png",
         "galebound-armor.png",
         "config.png",
+        "lead-ammo-sunset.png",
+        "lead-ammo-cave.png",
     };
+
+    // Shots 8 and later are lead candidates for the first gallery image; a plain run takes only the gallery.
+    private const int GalleryShots = 8;
+    private const int LeadSunset = 8;
+    private const int LeadCave = 9;
 
     private const int ShotAmmo = 0;
     private const int ShotNinja = 1;
@@ -67,6 +74,13 @@ public class CaptureSystem : ModSystem
     private string captureDir = "";
 
     private int shotIndex = -1;
+    private int fileIndex;
+    private int shotTicks;
+    private int ammoVariant;
+    private int caveFloor;
+    private double skyTime = 16200.0;
+    private bool hallowed;
+    private List<int> plan = new();
     private int savedCount;
     private int unclear;
     private int timer;
@@ -110,6 +124,13 @@ public class CaptureSystem : ModSystem
         if (string.IsNullOrEmpty(captureDir))
             captureDir = Path.Combine(Directory.GetCurrentDirectory(), ".cache", "capture", "out");
         Directory.CreateDirectory(captureDir);
+        string only = Environment.GetEnvironmentVariable("TERRARIA_TWEAKS_CAPTURE_ONLY") ?? "";
+        for (int i = 0; i < ShotFiles.Length; i++)
+        {
+            string stem = Path.GetFileNameWithoutExtension(ShotFiles[i]);
+            if (only.Length == 0 ? i < GalleryShots : Array.IndexOf(only.Split(','), stem) >= 0)
+                plan.Add(i);
+        }
         Main.OnPostDraw += OnPostDraw;
         Mod.Logger.Info($"{Prefix} START dir={captureDir}");
     }
@@ -197,7 +218,7 @@ public class CaptureSystem : ModSystem
             return;
         if (shotIndex < 0)
         {
-            StartShot(savedCount);
+            StartShot(plan[savedCount]);
             return;
         }
         Ambient(player);
@@ -205,6 +226,7 @@ public class CaptureSystem : ModSystem
         if (player.velocity.Y == 0f)
             lastFloor = player.Bottom.Y;
         timer++;
+        shotTicks++;
         bool ready = shotIndex switch
         {
             ShotAmmo => AmmoReady(player),
@@ -217,10 +239,10 @@ public class CaptureSystem : ModSystem
         };
         if (ready)
             waitingForSave = true;
-        else if (timer > ShotTimeout)
+        else if (shotTicks > ShotTimeout)
         {
             // Keep the frame and the remaining shots for review, and fail the run at the end.
-            Mod.Logger.Error($"{Prefix} UNCLEAR {ShotFiles[shotIndex]} never reached a clean composition");
+            Mod.Logger.Error($"{Prefix} UNCLEAR {ShotFiles[fileIndex]} never reached a clean composition");
             unclear++;
             waitingForSave = true;
         }
@@ -228,10 +250,14 @@ public class CaptureSystem : ModSystem
 
     // ---- staging ----
 
-    private void StartShot(int index)
+    private void StartShot(int file)
     {
+        fileIndex = file;
+        int index = file >= GalleryShots ? ShotAmmo : file;
+        ammoVariant = file >= GalleryShots ? file - GalleryShots + 1 : 0;
         shotIndex = index;
         timer = 0;
+        shotTicks = 0;
         phase = 0;
         attempt = 0;
         hoverAttempt = 0;
@@ -254,6 +280,13 @@ public class CaptureSystem : ModSystem
         ClearEntities();
         InGameNotificationsTracker.Clear();
         Main.chatMonitor.Clear();
+        if (hallowed && shotIndex != ShotAmmo)
+        {
+            ConvertSite(BiomeConversionID.Purity);
+            hallowed = false;
+        }
+        caveFloor = 0;
+        skyTime = 16200.0;
         Main.hardMode = false;
         NPC.downedBoss1 = false;
         NPC.downedBoss2 = false;
@@ -267,17 +300,22 @@ public class CaptureSystem : ModSystem
         switch (index)
         {
             case ShotAmmo:
-                Wear(player, ItemID.ShroomiteHeadgear, ItemID.ShroomiteBreastplate, ItemID.ShroomiteLeggings);
+                Wear(player, ItemID.FrostHelmet, ItemID.FrostBreastplate, ItemID.FrostLeggings);
                 Set(player, 0, ItemID.ShadowFlameBow);
                 Set(player, 54, ItemID.IchorArrow, 300);
-                Stand(player, 3f, 0.34f, -4);
-                SpawnStaged(NPCID.Zombie, baseX + 6, -1, 50000);
+                if (ammoVariant == 0)
+                    StageHallowDay(player);
+                else if (ammoVariant == 1)
+                    StageHallowSunset(player);
+                else
+                    StageCave(player);
                 break;
             case ShotNinja:
                 Wear(player, ItemID.NinjaHood, ItemID.NinjaShirt, ItemID.NinjaPants);
                 player.armor[3].SetDefaults(ItemID.MasterNinjaGear);
                 player.armor[4].SetDefaults(ItemID.CloudinaBottle);
                 Set(player, 0, ItemID.Katana);
+                LevelRunway(baseX - 14, baseX + 12);
                 runStart = new Vector2((baseX - 9) * 16f + 8f - player.width / 2f, SurfaceAt(baseX - 9) * 16f - player.height);
                 Stand(player, 2.6f, 0.5f, -9);
                 staticFocusX = (baseX + 1) * 16f + 8f;
@@ -289,6 +327,7 @@ public class CaptureSystem : ModSystem
                 Wear(player, ItemID.MythrilHelmet, ItemID.MythrilChainmail, ItemID.MythrilGreaves);
                 player.armor[3].SetDefaults(ModContent.Find<ModItem>("TerrariaTweaks", "SoapyBoots").Type);
                 Set(player, 0, ItemID.Picksaw);
+                LevelRunway(baseX - 32, baseX + 30);
                 Stand(player, 3f, 0.6f, -28);
                 break;
             case ShotTinkerer:
@@ -336,7 +375,7 @@ public class CaptureSystem : ModSystem
                 break;
         }
         Lighting.Clear();
-        Mod.Logger.Info($"{Prefix} STAGED {ShotFiles[index]}");
+        Mod.Logger.Info($"{Prefix} STAGED {ShotFiles[file]}");
     }
 
     /// <summary>Lists Hermes Boots in the mod's own config, as a player would in the accessory picker.</summary>
@@ -369,7 +408,7 @@ public class CaptureSystem : ModSystem
     private void Ambient(Player player)
     {
         Main.dayTime = true;
-        Main.time = 16200.0;
+        Main.time = skyTime;
         Main.dayRate = 0.0;
         Main.raining = false;
         Main.maxRaining = 0f;
@@ -462,7 +501,7 @@ public class CaptureSystem : ModSystem
             if (player.Hitbox.Intersects(Main.npc[staged.Index].Hitbox))
                 overlap = true;
         }
-        bool flicker = player.immuneAlpha is >= 70 and <= 190;
+        bool flicker = player.immuneAlpha is >= 25 and <= 100;
         if (dashing && overlap && player.immune && flicker && player.statLife == player.statLifeMax2 && InFrame(player.Center, 40f))
         {
             DashStep = -1;
@@ -615,9 +654,96 @@ public class CaptureSystem : ModSystem
 
     // ---- scene building ----
 
-    private void SpawnStaged(int type, int tileX, int direction, int life)
+    /// <summary>Lead candidate: a Unicorn charging across a Hallow meadow in full daylight.</summary>
+    private void StageHallowDay(Player player)
     {
-        float floor = SurfaceAt(tileX) * 16f;
+        ConvertSite(BiomeConversionID.Hallow);
+        hallowed = true;
+        Stand(player, 3f, 0.3f, -6);
+        SpawnStaged(NPCID.Unicorn, baseX + 6, -1, 50000);
+    }
+
+    /// <summary>Lead candidate: a Chaos Elemental hovering over the Hallow under a sunset sky.</summary>
+    private void StageHallowSunset(Player player)
+    {
+        ConvertSite(BiomeConversionID.Hallow);
+        hallowed = true;
+        skyTime = 51500.0;
+        Stand(player, 3.2f, 0.3f, -6);
+        SpawnStaged(NPCID.ChaosElemental, baseX + 6, -1, 50000, 1);
+    }
+
+    /// <summary>Lead candidate: an Ice Golem in a torch-lit stone cavern with a long line of fire.</summary>
+    private void StageCave(Player player)
+    {
+        int floor = groundY + 15;
+        int left = baseX - 26;
+        int right = baseX + 30;
+        for (int x = left; x <= right; x++)
+        {
+            for (int y = groundY + 1; y <= floor + 8; y++)
+            {
+                Tile tile = Main.tile[x, y];
+                tile.ClearEverything();
+                tile.HasTile = true;
+                tile.TileType = TileID.Stone;
+                tile.WallType = WallID.Stone;
+            }
+        }
+        for (int x = left + 3; x <= right - 3; x++)
+        {
+            for (int y = floor - 12; y < floor; y++)
+            {
+                Tile open = Main.tile[x, y];
+                open.HasTile = false;
+            }
+        }
+        for (int x = left + 8; x <= right - 6; x += 6)
+        {
+            WorldGen.PlaceTile(x, floor - 1, TileID.Torches, mute: true, forced: true);
+            WorldGen.PlaceTile(x + 3, floor - 7, TileID.Torches, mute: true, forced: true);
+        }
+        WorldGen.RangeFrame(left - 2, groundY, right + 2, floor + 10);
+        caveFloor = floor;
+        Stand(player, 3f, 0.3f, -6);
+        SpawnStaged(NPCID.IceGolem, baseX + 6, -1, 50000);
+    }
+
+    private void ConvertSite(int conversion)
+    {
+        for (int x = baseX - 50; x <= baseX + 50; x += 6)
+        {
+            for (int y = groundY - 24; y <= groundY + 12; y += 6)
+                WorldGen.Convert(x, y, conversion, 4);
+        }
+        WorldGen.RangeFrame(baseX - 56, groundY - 30, baseX + 56, groundY + 18);
+    }
+
+    /// <summary>Cuts the natural ground between two columns to one level so a runner never meets a step.</summary>
+    private void LevelRunway(int from, int to)
+    {
+        for (int x = from; x <= to; x++)
+        {
+            for (int y = groundY - 10; y < groundY; y++)
+            {
+                Tile tile = Main.tile[x, y];
+                if (tile.HasTile && Main.tileSolid[tile.TileType])
+                    tile.HasTile = false;
+            }
+            for (int y = groundY; y <= groundY + 4; y++)
+            {
+                Tile tile = Main.tile[x, y];
+                tile.HasTile = true;
+                tile.TileType = y == groundY ? TileID.Grass : TileID.Dirt;
+            }
+            surface[x - surfaceLeft] = groundY;
+        }
+        WorldGen.RangeFrame(from - 2, groundY - 12, to + 2, groundY + 6);
+    }
+
+    private void SpawnStaged(int type, int tileX, int direction, int life, int liftTiles = 0)
+    {
+        float floor = SurfaceAt(tileX) * 16f - liftTiles * 16f;
         if (shotIndex == ShotTinkerer)
             floor = groundY * 16f;
         int index = NPC.NewNPC(new EntitySource_Misc("TerrariaTweaksCapture"), tileX * 16 + 8, (int)floor - 20, type);
@@ -705,7 +831,7 @@ public class CaptureSystem : ModSystem
     }
 
     // The tinkerer hall is built on the flattened site, so everything stands on its floor.
-    private int SurfaceAt(int x) => shotIndex == ShotTinkerer ? groundY : surface[Math.Clamp(x - surfaceLeft, 0, surface.Length - 1)];
+    private int SurfaceAt(int x) => shotIndex == ShotTinkerer ? groundY : caveFloor > 0 ? caveFloor : surface[Math.Clamp(x - surfaceLeft, 0, surface.Length - 1)];
 
     /// <summary>Picks the flattest stretch of natural, wooded grassland near spawn.</summary>
     private void FindForestSite()
@@ -875,7 +1001,7 @@ public class CaptureSystem : ModSystem
         }
         if (!waitingForSave || done)
             return;
-        string name = ShotFiles[shotIndex];
+        string name = ShotFiles[fileIndex];
         try
         {
             SaveScreenshot(Path.Combine(captureDir, name));
@@ -891,7 +1017,7 @@ public class CaptureSystem : ModSystem
         Scripted = false;
         if (Main.InGameUI.IsVisible)
             Main.InGameUI.SetState(null);
-        if (++savedCount < ShotFiles.Length)
+        if (++savedCount < plan.Count)
             return;
         done = true;
         if (unclear > 0)
