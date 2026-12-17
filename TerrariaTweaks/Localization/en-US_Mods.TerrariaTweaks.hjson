@@ -1,0 +1,250 @@
+DisplayName: Terraria Tweaks
+Description: Six switchable gameplay tweaks in one mod: dash i-frames, preserved ammo effects, tiered Goblin Tinkerer reforges, Lucky Horseshoe accessories, the Greater Stink Potion, and the optional Galebound ranger armor.
+
+Items: {
+	GreaterStinkPotion: {
+		DisplayName: Greater Stink Potion
+		Tooltip: You will smell terrible for a long time
+		TooltipStack: Stacks with other Stink Potions up to {0} minutes
+		TooltipNoStack: Duration stacking is turned off in the mod config
+		TooltipDisabled: Turned off in the mod config
+	}
+
+	GaleboundHelmet: {
+		DisplayName: Galebound Helmet
+		Tooltip:
+			'''
+			12% increased ranged damage
+			8% increased ranged critical strike chance
+			'''
+	}
+
+	GaleboundBreastplate: {
+		DisplayName: Galebound Breastplate
+		Tooltip:
+			'''
+			10% increased ranged damage
+			5% increased ranged critical strike chance
+			20% chance not to consume ammo
+			'''
+	}
+
+	GaleboundLeggings: {
+		DisplayName: Galebound Leggings
+		Tooltip:
+			'''
+			8% increased ranged damage
+			10% increased movement speed
+			'''
+	}
+}
+
+SetBonus: {
+	Galebound:
+		'''
+		Galebound set: +12% ranged damage and +5% ranged critical strike chance
+		No stealth: bonuses apply immediately, even while moving
+		'''
+	Disabled: Galebound set bonus is disabled in the mod settings
+}
+
+Tooltips: {
+	Luck: Grants the Lucky Horseshoe's luck
+	LuckAndFallImmunity: Grants the Lucky Horseshoe's luck and negates fall damage
+	StinkPotionStacks: Adds to Stink time up to {0} minutes
+}
+
+BuffTooltips: {
+	Remaining: Time left: {0}
+	Cap: Stacks up to {0} minutes
+}
+
+Messages: {
+	Stacked: Stinky now lasts {0}
+	TierAnnouncement: Goblin Tinkerer reforge tier {0}/{1} ({2}): {3}/{4} vanilla prefixes available. {5}
+	NextRequirement: Next: {0}.
+	AllVanillaAvailable: Every vanilla prefix is available.
+	TierHeldByShift: Tier shift holds this tier.
+	TierReadoutTitle: Tinkerer Tier {0}/{1}: {2}
+	TierReadoutDetail: "{0}/{1} vanilla prefixes available"
+}
+
+Tiers: {
+	EarlyGame: Early Game
+	PreHardmode: Pre-Hardmode
+	Hardmode: Hardmode
+	MechanicalBosses: Mechanical Bosses
+}
+
+Requirements: {
+	AnyBoss: Defeat any boss
+	WallOfFlesh: Defeat the Wall of Flesh
+	MechanicalBoss: Defeat any Mechanical Boss
+}
+
+Conditions: {
+	GreaterStinkPotion: Greater Stink Potion is turned on in the mod settings
+	GaleboundArmor: Galebound armor is turned on in the mod settings
+}
+
+Projectiles.AmmoEffectExplosion.DisplayName: Ammo Effect Explosion
+
+Configs: {
+	TweaksConfig: {
+		DisplayName: Tweaks Settings
+
+		Headers: {
+			MasterNinjaDash: Master Ninja Gear dash i-frames
+			ConvertedAmmo: Converted ammo effects
+			TinkererPrefixes: Goblin Tinkerer prefixes
+			LuckyHorseshoe: Lucky Horseshoe accessories
+			GreaterStinkPotion: Greater Stink Potion
+			GaleboundArmor: Galebound ranger armor
+		}
+
+		EnableDashIFrames: {
+			Label: Dash invincibility
+			Tooltip: Grants brief invincibility frames while dashing with the Master Ninja Gear equipped
+		}
+
+		IFrameTicks: {
+			Label: Invincibility frames (ticks)
+			Tooltip: How long the invincibility lasts from the start of the dash. 60 ticks is one second
+		}
+
+		IncludeTabi: {
+			Label: Include the Tabi
+			Tooltip: Also grant the dash i-frames while wearing the Tabi
+		}
+
+		IncludeOtherDashes: {
+			Label: Include other dashes
+			Tooltip: Also grant the i-frames during other equipped dashes while wearing a triggering accessory
+		}
+
+		EnableAmmoEffects: {
+			Label: Enable converted ammo effects
+			Tooltip: Carry ammo effects onto shots fired by converting bows and guns
+		}
+
+		PreserveDebuffs: {
+			Label: Preserve debuffs
+			Tooltip: Flaming, Frostburn, Cursed, Ichor, Venom, Confused and Midas from ammo carry onto converted shots
+		}
+
+		PreservePiercing: {
+			Label: Preserve piercing
+			Tooltip: Ammo piercing, infinite piercing and Luminite Bullet damage decay carry onto converted shots
+		}
+
+		PreserveMovement: {
+			Label: Preserve bouncing and homing
+			Tooltip: Ammo tile bounces, damage after the first bounce, homing and extra updates carry onto converted shots
+		}
+
+		PreserveImpactEffects: {
+			Label: Preserve impact effects
+			Tooltip: Ammo explosions, crystal shards, Holy Arrow stars, Luminite trails and light carry onto converted shots
+		}
+
+		EnablePrefixProgression: {
+			Label: Enable tiered reforges
+			Tooltip: Restricts Goblin Tinkerer reforges to the prefixes available at your world's progression tier
+		}
+
+		ShowTierReadout: {
+			Label: Show tier readout
+			Tooltip: Shows the current reforge tier and available prefix count beside the reforge menu
+		}
+
+		AnnounceTierUnlock: {
+			Label: Announce new tiers in chat
+			Tooltip: Prints a chat message the first time the reforge menu opens at a new tier
+		}
+
+		AllowModdedPrefixes: {
+			Label: Allow modded prefixes
+			Tooltip: Lets prefixes from other mods roll at any tier. Vanilla prefixes still follow your tier
+		}
+
+		TierShift: {
+			Label: Tier shift
+			Tooltip: Moves the reforge tier up or down from world progression. Positive values open prefixes sooner; negative values hold them back
+		}
+
+		EnableHorseshoeAccessories: {
+			Label: Enable Lucky Horseshoe accessories
+			Tooltip: Lets listed accessories and other mods' registrations grant the Lucky Horseshoe's luck and fall immunity
+		}
+
+		Accessories: {
+			Label: Accessories with Lucky Horseshoe effects
+			Tooltip: Each accessory listed here grants the Lucky Horseshoe's luck while equipped. Vanilla and modded accessories both work
+		}
+
+		GrantFallImmunity: {
+			Label: Also negate fall damage
+			Tooltip: Listed accessories, and every accessory when the option below is on, also give the Lucky Horseshoe's fall damage immunity
+		}
+
+		AllAccessories: {
+			Label: Grant every accessory
+			Tooltip: Every accessory in the game gets the Lucky Horseshoe's luck while equipped, apart from the ones in the exclusion list
+		}
+
+		ExcludedAccessories: {
+			Label: Accessories to leave out
+			Tooltip: These accessories are left out when the option above is on. Listing one in the accessory list still grants the effect
+		}
+
+		ShowTooltip: {
+			Label: Show tooltip line
+			Tooltip: Accessories that grant the Lucky Horseshoe's effects say so in their tooltip
+		}
+
+		EnableGreaterStinkPotion: {
+			Label: Enable Greater Stink Potion
+			Tooltip: Adds the Greater Stink Potion, its recipes and chest loot, and Stinky duration stacking
+		}
+
+		StackDuration: {
+			Label: Stack Stinky duration
+			Tooltip: Drinking a Stink Potion or Greater Stink Potion while Stinky adds to the remaining time instead of resetting it
+		}
+
+		MaxStackMinutes: {
+			Label: Stacking cap (minutes)
+			Tooltip: The longest Stinky can last through stacking
+		}
+
+		GreaterPotionMinutes: {
+			Label: Greater Stink Potion duration (minutes)
+			Tooltip: How long one Greater Stink Potion makes Stinky last
+		}
+
+		NotifyOnStack: {
+			Label: Announce stacked time
+			Tooltip: Show a chat message with the total time when a Stinky potion adds to an active Stinky buff
+		}
+
+		EnableGaleboundArmor: {
+			Label: Enable Galebound armor
+			Tooltip: Adds the Galebound armor recipes and lets the set's bonuses apply
+		}
+
+		EnableSetBonus: {
+			Label: Set bonus
+			Tooltip: Grants the extra ranged damage and critical strike chance when all three pieces are worn
+		}
+
+		EnableAmmoConservation: {
+			Label: Ammo conservation
+			Tooltip: Grants the breastplate's 20% chance not to consume ammo
+		}
+
+		EnableMovementSpeedBonus: {
+			Label: Movement speed bonus
+			Tooltip: Grants the leggings' 10% increased movement speed
+		}
+	}
+}
