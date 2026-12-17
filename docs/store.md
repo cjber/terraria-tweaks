@@ -84,4 +84,4 @@ Settings switch the feature off, scale top speed and braking from 0.5 to 2.0, an
 
 Built for tModLoader on Terraria 1.4.4. Works in singleplayer and multiplayer; install it on the world host and on clients. All settings are server-side, so the host's choices apply to everyone in the world and are sent to players who join. The mod saves no world data, so a world stays loadable if you uninstall it.
 
-The Galebound set and Soapy Boots add items and recipes and does not change vanilla armor, Vortex armor or stealth behaviour. The Lucky Horseshoe feature uses the vanilla Lucky Horseshoe flags, so it does not conflict with other luck or fall damage mods. The Stink changes replace only the Stinky reapply rule.
+The Galebound set and Soapy Boots add items and recipes and do not change vanilla armor, Vortex armor or stealth behaviour. The Lucky Horseshoe feature uses the vanilla Lucky Horseshoe flags, so it does not conflict with other luck or fall damage mods. The Stink changes replace only the Stinky reapply rule.
