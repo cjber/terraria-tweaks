@@ -185,6 +185,12 @@ export CAPTURE_SAVE="$save" CAPTURE_TML="$run_tml"
 export CAPTURE_WORLD="$world" CAPTURE_OUT="$out"
 clientlog=$run_tml/tModLoader-Logs/client.log
 
+# The client must run on the 1600x900 Xvfb: the offscreen driver or another mode photographs a cropped, black frame.
+display_ok() {
+  ! grep -q 'SDL Video Diver: offscreen' "$clientlog" 2>/dev/null &&
+    grep -q 'DisplayMode: {{Width:1600 Height:900' "$clientlog" 2>/dev/null
+}
+
 run_client() {
   local logfile=$1
   local player_only=$2
@@ -225,8 +231,12 @@ run_client() {
     sleep 2
   done
   wait "$pid" 2>/dev/null || true
-  grep -q 'SDL Video Diver: offscreen' "$clientlog" 2>/dev/null || break
+  display_ok && break
   done
+  if ! display_ok; then
+    echo "the client never got a 1600x900 X display" >&2
+    exit 1
+  fi
   if grep -q 'TERRARIA_TWEAKS_CAPTURE FAIL' "$clientlog" 2>/dev/null; then
     echo "capture mode reported a failure" >&2
     grep 'TERRARIA_TWEAKS_CAPTURE' "$clientlog" >&2 || true
@@ -289,6 +299,13 @@ for name in names:
     if mean < 45.0 or spread < 20.0:
         print("  rejected: dark or blank", file=sys.stderr)
         failed = True
+    quadrants = [im.crop((x, y, x + w // 2, y + h // 2)) for x in (0, w // 2) for y in (0, h // 2)]
+    for quadrant in quadrants:
+        flat = list(quadrant.getdata())
+        black = sum(1 for r, g, b in flat if r + g + b <= 6) / len(flat)
+        if black > 0.6:
+            print(f"  rejected: a quadrant is {black:.0%} pure black", file=sys.stderr)
+            failed = True
     if dark > 0.15:
         print(f"  rejected: more than 15 percent dark pixels ({dark:.2f})", file=sys.stderr)
         failed = True
