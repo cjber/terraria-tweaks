@@ -94,6 +94,7 @@ public class CaptureSystem : ModSystem
     private int hoverAttempt;
     private int hoverSettled;
     private bool configShot;
+    private int configFrames;
     private Mod tweaks;
 
     private struct StagedNpc
@@ -601,9 +602,7 @@ public class CaptureSystem : ModSystem
             phase = 1;
             timer = 0;
         }
-        if (phase == 1)
-            RemoveNotificationBar(Main.InGameUI.CurrentState);
-        return phase == 1 && timer >= 60;
+        return false;
     }
 
     /// <summary>Drops the empty "Notification:" strip, which says nothing until a setting needs a warning.</summary>
@@ -930,6 +929,17 @@ public class CaptureSystem : ModSystem
                 playerDone = true;
                 Mod.Logger.Info($"{Prefix} DONE");
                 Main.instance.Exit();
+            }
+            return;
+        }
+        if (shotIndex == ShotConfig && phase == 1 && !waitingForSave && !done)
+        {
+            // The open config pauses a single-player game and stops PostUpdateEverything, so the shot counts drawn frames.
+            RemoveNotificationBar(Main.InGameUI.CurrentState);
+            if (++configFrames >= 60)
+            {
+                configFrames = 0;
+                waitingForSave = true;
             }
             return;
         }
