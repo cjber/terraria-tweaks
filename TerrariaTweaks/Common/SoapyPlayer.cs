@@ -107,12 +107,12 @@ public sealed class SoapyPlayer : ModPlayer
             position,
             8,
             8,
-            DustID.BreatheBubble,
+            DustID.TintableDust,
             -Player.velocity.X * 0.12f,
             -0.4f,
-            0,
-            Color.White,
-            0.8f);
+            90,
+            new Color(190, 230, 255),
+            1.1f);
         dust.noGravity = true;
     }
 }

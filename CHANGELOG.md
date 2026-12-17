@@ -10,6 +10,10 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 - Soapy Boots settings: a feature switch, top speed and braking multipliers from 0.5 to 2.0, and a bubble effects toggle.
 - Bubble trail while running at speed and a soft splash with bubbles when a slide starts.
 
+### Fixed
+
+- Soapy Boots bubbles now stay visible in open air instead of vanishing the moment they spawn.
+
 ### Changed
 
 - The mod icon is now a diagonal spanner.

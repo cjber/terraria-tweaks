@@ -98,7 +98,7 @@ The full Galebound set with a Vortex Beater and the breastplate tooltip.
 
 ## Soapy Boots
 
-![A runner in Soapy Boots at full speed leaving a trail of bubbles](docs/screenshots/soapy-boots.png)
+![A runner in Soapy Boots at speed leaving a trail of bubbles](docs/screenshots/soapy-boots.png)
 
 Soapy Boots at speed, with the bubble trail behind.
 

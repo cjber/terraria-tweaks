@@ -89,7 +89,7 @@ public class CaptureSystem : ModSystem
     private int attempt;
     private int hoverType;
     private int hoverAttempt;
-    private bool hoverShot;
+    private int hoverSettled;
     private bool configShot;
     private Mod tweaks;
 
@@ -235,6 +235,7 @@ public class CaptureSystem : ModSystem
         phase = 0;
         attempt = 0;
         hoverAttempt = 0;
+        hoverSettled = 0;
         Scripted = true;
         Use = false;
         Move = 0;
@@ -242,7 +243,6 @@ public class CaptureSystem : ModSystem
         Aiming = false;
         staticFocusX = float.NaN;
         stagedNpcs.Clear();
-        hoverShot = index is ShotHorseshoe or ShotArmor;
         configShot = index == ShotConfig;
         Main.hideUI = index is ShotAmmo or ShotNinja or ShotSoapy;
         Main.playerInventory = false;
@@ -309,9 +309,8 @@ public class CaptureSystem : ModSystem
                 player.armor[4].SetDefaults(ItemID.CloudinaBottle);
                 player.armor[5].SetDefaults(ItemID.BandofRegeneration);
                 Set(player, 0, ItemID.TerraBlade);
-                Set(player, 4, ItemID.HermesBoots);
                 hoverType = ItemID.HermesBoots;
-                tweaks?.Call("AddAccessory", ItemID.HermesBoots, true);
+                ListHermesBoots();
                 Stand(player, 3f, 0.7f, 0);
                 break;
             case ShotStink:
@@ -327,7 +326,6 @@ public class CaptureSystem : ModSystem
                     ModContent.Find<ModItem>("TerrariaTweaks", "GaleboundLeggings").Type);
                 player.armor[3].SetDefaults(ItemID.CloudinaBottle);
                 Set(player, 0, ItemID.VortexBeater);
-                Set(player, 4, ModContent.Find<ModItem>("TerrariaTweaks", "GaleboundBreastplate").Type);
                 Set(player, 54, ItemID.ChlorophyteBullet, 300);
                 hoverType = ModContent.Find<ModItem>("TerrariaTweaks", "GaleboundBreastplate").Type;
                 Stand(player, 3f, 0.7f, 0);
@@ -339,6 +337,21 @@ public class CaptureSystem : ModSystem
         }
         Lighting.Clear();
         Mod.Logger.Info($"{Prefix} STAGED {ShotFiles[index]}");
+    }
+
+    /// <summary>Lists Hermes Boots in the mod's own config, as a player would in the accessory picker.</summary>
+    private void ListHermesBoots()
+    {
+        ModConfig config = tweaks?.GetConfig("TweaksConfig");
+        var list = config?.GetType().GetProperty("Accessories")?.GetValue(config) as List<ItemDefinition>;
+        if (list == null)
+        {
+            Fail("TerrariaTweaks accessory list not found");
+            return;
+        }
+        if (!list.Exists(entry => entry.Type == ItemID.HermesBoots))
+            list.Add(new ItemDefinition(ItemID.HermesBoots));
+        config.OnChanged();
     }
 
     /// <summary>Stands the player on the surface at an offset from the site centre and sets the camera.</summary>
@@ -412,7 +425,7 @@ public class CaptureSystem : ModSystem
             if (Vector2.Distance(shot.Center, player.Center) > 70f && Vector2.Distance(shot.Center, target.Center) > 50f)
                 return true;
         }
-        return timer > 1500;
+        return false;
     }
 
     private bool NinjaReady(Player player)
@@ -478,7 +491,15 @@ public class CaptureSystem : ModSystem
                 timer = 0;
             }
         }
-        return timer > 30 && player.velocity.X >= 7.2f && player.velocity.Y == 0f;
+        if (timer <= 30 || player.velocity.X < 7.9f || player.velocity.Y != 0f)
+            return false;
+        int bubbles = 0;
+        foreach (Dust dust in Main.dust)
+        {
+            if (dust.active && dust.type == DustID.TintableDust && InFrame(dust.position, 0f))
+                bubbles++;
+        }
+        return bubbles >= 4;
     }
 
     private bool TinkererReady(Player player)
@@ -502,18 +523,25 @@ public class CaptureSystem : ModSystem
         if (timer < 30)
             return false;
         Main.playerInventory = true;
-        // Hotbar slot 5: slots are 47.6 px wide starting at x=20, so the pointer rests on its centre.
-        int dx = hoverAttempt % 3 * 8 - 8;
-        int dy = hoverAttempt / 3 % 3 * 8 - 8;
-        SetMouse(234 + dx, 44 + dy);
-        if (timer < 60)
+        // Sweep the equipment column on the right of the inventory for the worn item; the tooltip then
+        // opens to its left, over the pack, and leaves the slots visible.
+        int column = hoverAttempt / 23;
+        int row = hoverAttempt % 23;
+        SetMouse(1590 - column * 20, 130 + row * 20);
+        if (timer < 40)
             return false;
-        if (Main.HoverItem.type == hoverType)
-            return timer >= 100;
-        if (timer % 12 == 0)
+        bool worn = Main.HoverItem.type == hoverType && (shotIndex != ShotArmor || Main.HoverItem.wornArmor);
+        if (worn)
+        {
+            if (hoverSettled == 0)
+                hoverSettled = timer;
+            return timer >= hoverSettled + 60;
+        }
+        hoverSettled = 0;
+        if (timer % 6 == 0)
             hoverAttempt++;
-        if (hoverAttempt > 40)
-            Fail($"could not hover item type {hoverType}");
+        if (hoverAttempt > 8 * 23)
+            Fail($"could not hover the worn item type {hoverType}");
         return false;
     }
 

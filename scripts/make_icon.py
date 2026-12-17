@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the Terraria Tweaks icons from a hand-placed pixel grid.
+"""Rebuild the Terraria Tweaks icons from a pixel grid.
 
 The 40x40 grid is the native drawing. icon.png is a 2x nearest-neighbour copy, media/icon-400.png
 is a 10x nearest-neighbour copy, and icon_small.png is the central 30x30 crop at native scale.
