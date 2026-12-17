@@ -11,7 +11,12 @@ public static class TweaksConditions
     public static readonly LocalizedText GaleboundArmor =
         Language.GetOrRegister("Mods.TerrariaTweaks.Conditions.GaleboundArmor", () => "Galebound armor is turned on in the mod settings");
 
+    public static readonly LocalizedText SoapyBoots =
+        Language.GetOrRegister("Mods.TerrariaTweaks.Conditions.SoapyBoots", () => "Soapy Boots are turned on in the mod settings");
+
     public static bool GreaterStinkEnabled() => TweaksConfig.Instance.EnableGreaterStinkPotion;
 
     public static bool GaleboundEnabled() => TweaksConfig.Instance.EnableGaleboundArmor;
+
+    public static bool SoapyBootsEnabled() => TweaksConfig.Instance.EnableSoapyBoots;
 }

@@ -4,4 +4,6 @@ Terraria Tweaks contains no third-party code, assets or data. The Greater Stink 
 
 The Greater Stink Potion feature was built from the peon.gg request [Add Greater Stink Potion](https://peon.gg/requests/22). The Lucky Horseshoe accessory list was built from the peon.gg request [Give accessories Lucky Horseshoe luck](https://peon.gg/requests/118).
 
+The Soapy Boots feature, its sprites and its code come from cjber's standalone Soapy Boots mod, which is folded into this bundle.
+
 Terraria Tweaks was built by cjber.

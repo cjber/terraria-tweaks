@@ -1,6 +1,6 @@
 # Terraria Tweaks
 
-Six gameplay changes for [tModLoader](https://tmodloader.net) on Terraria 1.4.4 in one mod: Master Ninja Gear dash i-frames, preserved ammo effects on converted shots, tiered Goblin Tinkerer reforges, Lucky Horseshoe accessories, the Greater Stink Potion and the optional Galebound ranger armor set. Each has its own config section and a switch to turn it off.
+Seven gameplay changes for [tModLoader](https://tmodloader.net) on Terraria 1.4.4 in one mod: Master Ninja Gear dash i-frames, preserved ammo effects on converted shots, tiered Goblin Tinkerer reforges, Lucky Horseshoe accessories, the Greater Stink Potion, the optional Galebound ranger armor set and slippery Soapy Boots. Each has its own config section and a switch to turn it off.
 
 [![CI](https://github.com/cjber/terraria-tweaks/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/terraria-tweaks/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/terraria-tweaks)](https://github.com/cjber/terraria-tweaks/releases)
@@ -92,9 +92,25 @@ Craft the pieces at an Ancient Manipulator from Luminite Bars and Vortex Fragmen
 
 The full Galebound set with a Vortex Beater and the breastplate tooltip.
 
+## Soapy Boots
+
+Slippery, momentum-driven boots. You start from a standstill, build up to top speed over a couple of seconds and keep sliding when you let go of the movement keys. Craft **Soapy Boots** at a Work Bench from 15 Gel, 5 Silk and 1 Bottled Water, equip them in an accessory slot and hold left or right; the Stopwatch shows your speed.
+
+| Accessory | Top speed | Acceleration | Braking | How it feels |
+| --- | --- | --- | --- | --- |
+| **Soapy Boots** | 40 mph | 0.06 px/tick^2 | 0.06 px/tick^2 | Builds speed over about 2.2 seconds and slides about 33 tiles when you let go. |
+| **Grippy Soapy Boots** | 40 mph | 0.08 px/tick^2 | 0.14 px/tick^2 | Accelerates faster and brakes much harder, cutting the slide to about 14 tiles. |
+| **Turbo Soapy Boots** | 50 mph | 0.12 px/tick^2 | 0.05 px/tick^2 | Reaches 50 mph quickly and slides about 62 tiles when stopping. |
+
+Upgrade at a Tinkerer's Workshop: Grippy Soapy Boots from 1 Soapy Boots, 10 Cobweb and 3 Silk, Turbo Soapy Boots from 1 Soapy Boots, 5 Feather and 1 Swiftness Potion. Throwing either upgrade into Shimmer gives back Soapy Boots, so you can try the other branch. Pushing the other way brakes first and then builds speed in the new direction, and equipping several tiers uses the best one.
+
+The boots drive movement on foot. Mounts, grapples, ropes, liquids, Shimmer, movement debuffs, sitting, sleeping and crowd control keep their normal handling. Running at speed leaves small bubbles, and letting go at speed starts a slide with a soft splash.
+
+Settings switch the feature off, scale top speed and braking from 0.5 to 2.0 and toggle the bubble effects. Turning it off stops the boots driving movement and hides their recipes; boots you already own stay as plain accessories.
+
 ## Compatibility
 
-Works in singleplayer and multiplayer with tModLoader for Terraria 1.4.4; install it on the host and every client. All settings are server-side, so the host's settings apply to everyone and reach clients on join. The mod adds items only for the Greater Stink Potion and Galebound set and stores no world data, so worlds load after uninstalling it.
+Works in singleplayer and multiplayer with tModLoader for Terraria 1.4.4; install it on the host and every client. All settings are server-side, so the host's settings apply to everyone and reach clients on join. The mod adds items only for the Greater Stink Potion, Galebound set and Soapy Boots and stores no world data, so worlds load after uninstalling it.
 
 ## Development
 

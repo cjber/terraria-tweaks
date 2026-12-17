@@ -570,5 +570,260 @@ Check("each recipe needs both lunar materials",
     RangerArmorStats.BreastplateLuminiteBars > 0 && RangerArmorStats.BreastplateVortexFragments > 0 &&
     RangerArmorStats.LeggingsLuminiteBars > 0 && RangerArmorStats.LeggingsVortexFragments > 0);
 
+// Soapy Boots rules.
+{
+    void CheckNear(string name, float actual, float expected, float tolerance = 0.0005f) =>
+        Check($"{name} (expected {expected}, got {actual})", Math.Abs(actual - expected) <= tolerance);
+
+    int TicksToAccelerate(SoapyMovementProfile profile)
+    {
+        float velocity = 0f;
+        int ticks = 0;
+        while (velocity < profile.MaxSpeed - 1e-4f && ticks < 10000)
+        {
+            velocity = SoapyMovement.Step(velocity, 1, profile);
+            ticks++;
+        }
+        return ticks;
+    }
+
+    int TicksToStop(SoapyMovementProfile profile, float startVelocity, out float distance)
+    {
+        float velocity = startVelocity;
+        int ticks = 0;
+        distance = 0f;
+        while (velocity > 1e-4f && ticks < 10000)
+        {
+            velocity = SoapyMovement.Step(velocity, 0, profile);
+            distance += velocity;
+            ticks++;
+        }
+        return ticks;
+    }
+
+    // Tier profiles
+    var none = SoapyMovement.Profile(SoapyBootsTier.None);
+    var soapy = SoapyMovement.Profile(SoapyBootsTier.Soapy);
+    var grippy = SoapyMovement.Profile(SoapyBootsTier.Grippy);
+    var turbo = SoapyMovement.Profile(SoapyBootsTier.Turbo);
+
+    Check("no tier has no movement profile", none == default);
+    Check("base boots top speed is 8 px per tick", soapy.MaxSpeed == 8.0f);
+    Check("base boots accelerate and decelerate at the same rate", soapy.Acceleration == soapy.Deceleration);
+    Check("base boots rate is 0.06", soapy.Acceleration == 0.06f && soapy.Deceleration == 0.06f);
+    Check("grippy upgrades braking", grippy.Deceleration > soapy.Deceleration);
+    Check("grippy also accelerates a little faster", grippy.Acceleration > soapy.Acceleration);
+    Check("grippy keeps the base top speed", grippy.MaxSpeed == soapy.MaxSpeed);
+    Check("turbo raises top speed", turbo.MaxSpeed > soapy.MaxSpeed);
+    Check("turbo accelerates faster than base", turbo.Acceleration > soapy.Acceleration);
+    Check("turbo slides longer because it brakes lighter", turbo.Deceleration < soapy.Deceleration);
+    Check("base top speed is 40 mph", (SoapyMovement.Profile(SoapyBootsTier.Soapy).MaxSpeed * SoapyMovement.PixelsPerTickPerMph) == 40f);
+    Check("grippy top speed is 40 mph", (SoapyMovement.Profile(SoapyBootsTier.Grippy).MaxSpeed * SoapyMovement.PixelsPerTickPerMph) == 40f);
+    Check("turbo top speed is 50 mph", (SoapyMovement.Profile(SoapyBootsTier.Turbo).MaxSpeed * SoapyMovement.PixelsPerTickPerMph) == 50f);
+    Check("no tier reads 0 mph", (SoapyMovement.Profile(SoapyBootsTier.None).MaxSpeed * SoapyMovement.PixelsPerTickPerMph) == 0f);
+
+    // Config scaling
+    Check("default speed multiplier is 1", SoapyMovement.DefaultSpeedMultiplier == 1f);
+    Check("default braking multiplier is 1", SoapyMovement.DefaultBrakingMultiplier == 1f);
+    Check("min multiplier is 0.5", SoapyMovement.MinMultiplier == 0.5f);
+    Check("max multiplier is 2", SoapyMovement.MaxMultiplier == 2f);
+    Check("default config leaves a profile unchanged", SoapyMovement.Configure(soapy, 1f, 1f) == soapy);
+    var fast = SoapyMovement.Configure(soapy, 2f, 1f);
+    Check("speed multiplier scales top speed", fast.MaxSpeed == 16f);
+    Check("speed multiplier reaches 80 mph at 2x", fast.MaxSpeed * SoapyMovement.PixelsPerTickPerMph == 80f);
+    Check("speed multiplier leaves acceleration unchanged", fast.Acceleration == soapy.Acceleration);
+    Check("speed multiplier leaves braking unchanged", fast.Deceleration == soapy.Deceleration);
+    var hardBrake = SoapyMovement.Configure(soapy, 1f, 2f);
+    Check("braking multiplier scales deceleration", hardBrake.Deceleration == 0.12f);
+    Check("braking multiplier leaves top speed unchanged", hardBrake.MaxSpeed == soapy.MaxSpeed);
+    Check("braking multiplier leaves acceleration unchanged", hardBrake.Acceleration == soapy.Acceleration);
+    Check("low multiplier clamps to 0.5", SoapyMovement.Configure(soapy, 0.1f, 0.1f).MaxSpeed == 4f);
+    Check("high multiplier clamps to 2", SoapyMovement.Configure(soapy, 5f, 5f).Deceleration == 0.12f);
+    Check("NaN multiplier falls back to 1", SoapyMovement.Configure(soapy, float.NaN, 1f) == soapy);
+    Check("infinite multiplier falls back to 1", SoapyMovement.Configure(soapy, 1f, float.PositiveInfinity) == soapy);
+    Check("clamp keeps a valid multiplier", SoapyMovement.ClampMultiplier(1.25f) == 1.25f);
+    Check("no tier stays empty when configured", SoapyMovement.Configure(none, 2f, 2f) == default);
+
+    // Best-equipped tier selection
+    Check("best of none and base is base", SoapyMovement.Better(SoapyBootsTier.None, SoapyBootsTier.Soapy) == SoapyBootsTier.Soapy);
+    Check("best of base and grippy is grippy", SoapyMovement.Better(SoapyBootsTier.Soapy, SoapyBootsTier.Grippy) == SoapyBootsTier.Grippy);
+    Check("best of grippy and base is grippy", SoapyMovement.Better(SoapyBootsTier.Grippy, SoapyBootsTier.Soapy) == SoapyBootsTier.Grippy);
+    Check("best of grippy and turbo is turbo", SoapyMovement.Better(SoapyBootsTier.Grippy, SoapyBootsTier.Turbo) == SoapyBootsTier.Turbo);
+    Check("best of turbo and grippy is turbo", SoapyMovement.Better(SoapyBootsTier.Turbo, SoapyBootsTier.Grippy) == SoapyBootsTier.Turbo);
+    Check("best of none and none is none", SoapyMovement.Better(SoapyBootsTier.None, SoapyBootsTier.None) == SoapyBootsTier.None);
+
+    // Drive gating
+    bool CanDrive(
+        bool dead = false,
+        bool mounted = false,
+        bool grappling = false,
+        bool pulley = false,
+        bool tongued = false,
+        bool frozen = false,
+        bool webbed = false,
+        bool stoned = false,
+        bool wet = false,
+        bool honeyWet = false,
+        bool shimmerWet = false,
+        bool lavaWet = false,
+        bool shimmering = false,
+        bool cc = false,
+        bool sitting = false,
+        bool sleeping = false) =>
+        SoapyMovement.CanDrive(
+            dead, mounted, grappling, pulley, tongued, frozen, webbed, stoned,
+            wet, honeyWet, shimmerWet, lavaWet, shimmering, cc, sitting, sleeping);
+
+    Check("boots drive ordinary ground movement", CanDrive());
+    Check("dead players keep vanilla movement", !CanDrive(dead: true));
+    Check("mounts keep vanilla movement", !CanDrive(mounted: true));
+    Check("grappling keeps vanilla movement", !CanDrive(grappling: true));
+    Check("ropes keep vanilla movement", !CanDrive(pulley: true));
+    Check("tongued keeps vanilla movement", !CanDrive(tongued: true));
+    Check("frozen keeps vanilla movement", !CanDrive(frozen: true));
+    Check("webbed keeps vanilla movement", !CanDrive(webbed: true));
+    Check("stoned keeps vanilla movement", !CanDrive(stoned: true));
+    Check("water keeps vanilla movement", !CanDrive(wet: true));
+    Check("honey keeps vanilla movement", !CanDrive(honeyWet: true));
+    Check("shimmer water keeps vanilla movement", !CanDrive(shimmerWet: true));
+    Check("lava keeps vanilla movement", !CanDrive(lavaWet: true));
+    Check("shimmering keeps vanilla movement", !CanDrive(shimmering: true));
+    Check("crowd control keeps vanilla movement", !CanDrive(cc: true));
+    Check("sitting keeps vanilla movement", !CanDrive(sitting: true));
+    Check("sleeping keeps vanilla movement", !CanDrive(sleeping: true));
+
+    // Step behavior
+    Check("invalid profile leaves velocity alone", SoapyMovement.Step(3f, 1, default) == 3f);
+    Check("negative constants leave velocity alone", SoapyMovement.Step(3f, 1, new SoapyMovementProfile(8f, -0.1f, 0.1f)) == 3f);
+
+    // Starting from zero
+    Check("standing still at zero stays at zero", SoapyMovement.Step(0f, 0, soapy) == 0f);
+    CheckNear("first tick from rest moves at acceleration", SoapyMovement.Step(0f, 1, soapy), 0.06f);
+    CheckNear("first tick left from rest is negative acceleration", SoapyMovement.Step(0f, -1, soapy), -0.06f);
+    CheckNear("multi-direction input is normalised", SoapyMovement.Step(1f, 5, soapy), 1.06f);
+
+    // Gradual ramp to top speed, never overshooting
+    float ramp = 0f;
+    bool monotonic = true;
+    bool withinCap = true;
+    for (int i = 0; i < 300; i++)
+    {
+        float next = SoapyMovement.Step(ramp, 1, soapy);
+        if (next < ramp)
+            monotonic = false;
+        if (next > soapy.MaxSpeed + 1e-4f)
+            withinCap = false;
+        ramp = next;
+    }
+    Check("holding a direction ramps monotonically", monotonic);
+    Check("holding a direction never exceeds top speed", withinCap);
+    CheckNear("holding a direction settles at top speed", ramp, soapy.MaxSpeed);
+    float tenTicks = 0f;
+    for (int i = 0; i < 10; i++)
+        tenTicks = SoapyMovement.Step(tenTicks, 1, soapy);
+    CheckNear("ten ticks of base acceleration reach 0.6", tenTicks, 0.6f);
+    Check("ten ticks is still well below top speed", tenTicks < soapy.MaxSpeed / 4f);
+
+    int baseAccelTicks = TicksToAccelerate(soapy);
+    Check("base acceleration takes 134 ticks to reach 40 mph", baseAccelTicks == 134);
+    Check("grippy accelerates faster than base", TicksToAccelerate(grippy) < baseAccelTicks);
+    Check("turbo accelerates faster than grippy", TicksToAccelerate(turbo) < TicksToAccelerate(grippy));
+
+    // Same-rate deceleration causes a long slide on base boots
+    int baseStopTicks = TicksToStop(soapy, soapy.MaxSpeed, out float baseSlide);
+    int grippyStopTicks = TicksToStop(grippy, grippy.MaxSpeed, out float grippySlide);
+    int turboStopTicks = TicksToStop(turbo, turbo.MaxSpeed, out float turboSlide);
+    Check("base stop takes as many ticks as base acceleration", baseStopTicks == baseAccelTicks);
+    Check("base slide covers over 30 tiles", baseSlide > 480f);
+    Check("base slide stays under 35 tiles", baseSlide < 560f);
+    Check("base slide lasts over 2 seconds", baseStopTicks > 120);
+    Check("grippy stops faster than base", grippyStopTicks < baseStopTicks);
+    Check("grippy slide is shorter than base", grippySlide < baseSlide / 2f);
+    Check("turbo decelerates slower and slides farther", turboStopTicks > baseStopTicks && turboSlide > baseSlide);
+    Check("releasing at rest never moves", SoapyMovement.Step(0f, 0, grippy) == 0f);
+    CheckNear("releasing mid-ramp starts braking", SoapyMovement.Step(1.5f, 0, soapy), 1.44f);
+
+    // Stopping decays in even steps down to exactly zero
+    float stopping = soapy.MaxSpeed;
+    float previous = stopping;
+    bool evenBraking = true;
+    while (stopping > 0f)
+    {
+        float next = SoapyMovement.Step(stopping, 0, soapy);
+        if (stopping - next > soapy.Deceleration + 1e-4f)
+            evenBraking = false;
+        if (next < 0f)
+            evenBraking = false;
+        previous = next;
+        stopping = next;
+    }
+    Check("braking never drops below zero or exceeds the deceleration rate", evenBraking);
+    Check("braking reaches exactly zero", previous == 0f);
+
+    // Turning around brakes at the deceleration rate, then accelerates the other way
+    float turning = soapy.MaxSpeed;
+    float afterOneTurnTick = SoapyMovement.Step(turning, -1, soapy);
+    CheckNear("reversing brakes at deceleration first", afterOneTurnTick, soapy.MaxSpeed - soapy.Deceleration);
+    int ticksToZero = 0;
+    bool reversedDirectly = false;
+    while (turning > 0f && ticksToZero < 1000)
+    {
+        float next = SoapyMovement.Step(turning, -1, soapy);
+        if (turning > 0f && next < 0f)
+            reversedDirectly = true;
+        turning = next;
+        ticksToZero++;
+    }
+    Check("reversal passes through zero instead of jumping sign", !reversedDirectly && turning == 0f);
+    Check("reversal reaches zero after one deceleration ramp", ticksToZero == baseAccelTicks);
+    CheckNear("next tick after stopping accelerates the other way", SoapyMovement.Step(turning, -1, soapy), -soapy.Acceleration);
+    float reverseRamp = 0f;
+    for (int i = 0; i < 300; i++)
+        reverseRamp = SoapyMovement.Step(reverseRamp, -1, soapy);
+    CheckNear("holding left settles at negative top speed", reverseRamp, -soapy.MaxSpeed);
+
+    // External impulses above top speed bleed back down to the tier cap
+    float boosted = 12f;
+    int overspeedTicks = 0;
+    bool notBelowCap = true;
+    while (boosted > soapy.MaxSpeed + 1e-4f && overspeedTicks < 1000)
+    {
+        boosted = SoapyMovement.Step(boosted, 1, soapy);
+        if (boosted < soapy.MaxSpeed - 1e-4f)
+            notBelowCap = false;
+        overspeedTicks++;
+    }
+    Check("overspeed decays toward top speed", overspeedTicks > 0 && notBelowCap);
+    CheckNear("overspeed settles at top speed", boosted, soapy.MaxSpeed);
+
+    // Bubble feedback rules
+    var slideFeedback = default(SoapyFeedback);
+    Check("effects disabled emits nothing", slideFeedback.Advance(6f, 0, false, true) == SoapyEffect.None);
+    Check("first slide tick starts the slide", slideFeedback.Advance(6f, 0, true, true) == SoapyEffect.SlideStart);
+    int slideBubbles = 0;
+    for (int i = 0; i < SoapyFeedback.SlideInterval * 3; i++)
+    {
+        if (slideFeedback.Advance(6f, 0, true, true) == SoapyEffect.SlideBubble)
+            slideBubbles++;
+    }
+    Check("slide emits bubbles every interval", slideBubbles == 3);
+    Check("airborne feedback emits nothing", slideFeedback.Advance(6f, 0, true, false) == SoapyEffect.None);
+    Check("landing starts a fresh slide splash", slideFeedback.Advance(6f, 0, true, true) == SoapyEffect.SlideStart);
+    Check("slow drifting emits nothing", slideFeedback.Advance(0.5f, 0, true, true) == SoapyEffect.None);
+    Check("sprinting starts with no immediate bubble", slideFeedback.Advance(6f, 1, true, true) == SoapyEffect.None);
+    int runBubbles = 0;
+    for (int i = 0; i < SoapyFeedback.RunInterval; i++)
+    {
+        if (slideFeedback.Advance(6f, 1, true, true) == SoapyEffect.RunBubble)
+            runBubbles++;
+    }
+    Check("sprinting emits a bubble each interval", runBubbles == 1);
+    Check("walking slowly emits no run bubbles", slideFeedback.Advance(2f, 1, true, true) == SoapyEffect.None);
+    var resetFeedback = default(SoapyFeedback);
+    resetFeedback.Advance(6f, 0, true, true);
+    resetFeedback.Reset();
+    Check("reset returns to a fresh slide", resetFeedback.Advance(6f, 0, true, true) == SoapyEffect.SlideStart);
+}
+
 Console.WriteLine($"{passed} passed, {failures} failed");
 return failures == 0 ? 0 : 1;
