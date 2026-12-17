@@ -13,8 +13,8 @@
   "gallery": [
     {
       "file": "docs/screenshots/ammo-effects.png",
-      "title": "Ichor on a Shadowflame Bow shot",
-      "description": "A Shadowflame Bow firing an Ichor Arrow keeps the ammo's debuff: the zombie it hits is covered in Ichor."
+      "title": "Shadowflame arrows that apply Ichor",
+      "description": "A Shadowflame Bow firing Ichor Arrows at a Unicorn in the Hallow. The arrows keep the bow's Shadowflame, and the Ichor they carry lands with it and tints the Unicorn yellow."
     },
     {
       "file": "docs/screenshots/ninja-dash.png",

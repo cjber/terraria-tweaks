@@ -37,14 +37,7 @@ public class CaptureSystem : ModSystem
         "greater-stink-potion.png",
         "galebound-armor.png",
         "config.png",
-        "lead-ammo-sunset.png",
-        "lead-ammo-cave.png",
     };
-
-    // Shots 8 and later are lead candidates for the first gallery image; a plain run takes only the gallery.
-    private const int GalleryShots = 8;
-    private const int LeadSunset = 8;
-    private const int LeadCave = 9;
 
     private const int ShotAmmo = 0;
     private const int ShotNinja = 1;
@@ -74,11 +67,7 @@ public class CaptureSystem : ModSystem
     private string captureDir = "";
 
     private int shotIndex = -1;
-    private int fileIndex;
     private int shotTicks;
-    private int ammoVariant;
-    private int caveFloor;
-    private double skyTime = 16200.0;
     private bool hallowed;
     private List<int> plan = new();
     private int savedCount;
@@ -128,7 +117,7 @@ public class CaptureSystem : ModSystem
         for (int i = 0; i < ShotFiles.Length; i++)
         {
             string stem = Path.GetFileNameWithoutExtension(ShotFiles[i]);
-            if (only.Length == 0 ? i < GalleryShots : Array.IndexOf(only.Split(','), stem) >= 0)
+            if (only.Length == 0 || Array.IndexOf(only.Split(','), stem) >= 0)
                 plan.Add(i);
         }
         Main.OnPostDraw += OnPostDraw;
@@ -242,7 +231,7 @@ public class CaptureSystem : ModSystem
         else if (shotTicks > ShotTimeout)
         {
             // Keep the frame and the remaining shots for review, and fail the run at the end.
-            Mod.Logger.Error($"{Prefix} UNCLEAR {ShotFiles[fileIndex]} never reached a clean composition");
+            Mod.Logger.Error($"{Prefix} UNCLEAR {ShotFiles[shotIndex]} never reached a clean composition");
             unclear++;
             waitingForSave = true;
         }
@@ -252,9 +241,7 @@ public class CaptureSystem : ModSystem
 
     private void StartShot(int file)
     {
-        fileIndex = file;
-        int index = file >= GalleryShots ? ShotAmmo : file;
-        ammoVariant = file >= GalleryShots ? file - GalleryShots + 1 : 0;
+        int index = file;
         shotIndex = index;
         timer = 0;
         shotTicks = 0;
@@ -285,8 +272,6 @@ public class CaptureSystem : ModSystem
             ConvertSite(BiomeConversionID.Purity);
             hallowed = false;
         }
-        caveFloor = 0;
-        skyTime = 16200.0;
         Main.hardMode = false;
         NPC.downedBoss1 = false;
         NPC.downedBoss2 = false;
@@ -303,12 +288,7 @@ public class CaptureSystem : ModSystem
                 Wear(player, ItemID.FrostHelmet, ItemID.FrostBreastplate, ItemID.FrostLeggings);
                 Set(player, 0, ItemID.ShadowFlameBow);
                 Set(player, 54, ItemID.IchorArrow, 300);
-                if (ammoVariant == 0)
-                    StageHallowDay(player);
-                else if (ammoVariant == 1)
-                    StageHallowSunset(player);
-                else
-                    StageCave(player);
+                StageHallowDay(player);
                 break;
             case ShotNinja:
                 Wear(player, ItemID.NinjaHood, ItemID.NinjaShirt, ItemID.NinjaPants);
@@ -408,7 +388,7 @@ public class CaptureSystem : ModSystem
     private void Ambient(Player player)
     {
         Main.dayTime = true;
-        Main.time = skyTime;
+        Main.time = 16200.0;
         Main.dayRate = 0.0;
         Main.raining = false;
         Main.maxRaining = 0f;
@@ -654,59 +634,13 @@ public class CaptureSystem : ModSystem
 
     // ---- scene building ----
 
-    /// <summary>Lead candidate: a Unicorn charging across a Hallow meadow in full daylight.</summary>
+    /// <summary>A Unicorn charging across a Hallow meadow in full daylight.</summary>
     private void StageHallowDay(Player player)
     {
         ConvertSite(BiomeConversionID.Hallow);
         hallowed = true;
         Stand(player, 3f, 0.3f, -6);
         SpawnStaged(NPCID.Unicorn, baseX + 6, -1, 50000);
-    }
-
-    /// <summary>Lead candidate: a Chaos Elemental hovering over the Hallow under a sunset sky.</summary>
-    private void StageHallowSunset(Player player)
-    {
-        ConvertSite(BiomeConversionID.Hallow);
-        hallowed = true;
-        skyTime = 51500.0;
-        Stand(player, 3.2f, 0.3f, -6);
-        SpawnStaged(NPCID.ChaosElemental, baseX + 6, -1, 50000, 1);
-    }
-
-    /// <summary>Lead candidate: an Ice Golem in a torch-lit stone cavern with a long line of fire.</summary>
-    private void StageCave(Player player)
-    {
-        int floor = groundY + 15;
-        int left = baseX - 26;
-        int right = baseX + 30;
-        for (int x = left; x <= right; x++)
-        {
-            for (int y = groundY + 1; y <= floor + 8; y++)
-            {
-                Tile tile = Main.tile[x, y];
-                tile.ClearEverything();
-                tile.HasTile = true;
-                tile.TileType = TileID.Stone;
-                tile.WallType = WallID.Stone;
-            }
-        }
-        for (int x = left + 3; x <= right - 3; x++)
-        {
-            for (int y = floor - 12; y < floor; y++)
-            {
-                Tile open = Main.tile[x, y];
-                open.HasTile = false;
-            }
-        }
-        for (int x = left + 8; x <= right - 6; x += 6)
-        {
-            WorldGen.PlaceTile(x, floor - 1, TileID.Torches, mute: true, forced: true);
-            WorldGen.PlaceTile(x + 3, floor - 7, TileID.Torches, mute: true, forced: true);
-        }
-        WorldGen.RangeFrame(left - 2, groundY, right + 2, floor + 10);
-        caveFloor = floor;
-        Stand(player, 3f, 0.3f, -6);
-        SpawnStaged(NPCID.IceGolem, baseX + 6, -1, 50000);
     }
 
     private void ConvertSite(int conversion)
@@ -831,7 +765,7 @@ public class CaptureSystem : ModSystem
     }
 
     // The tinkerer hall is built on the flattened site, so everything stands on its floor.
-    private int SurfaceAt(int x) => shotIndex == ShotTinkerer ? groundY : caveFloor > 0 ? caveFloor : surface[Math.Clamp(x - surfaceLeft, 0, surface.Length - 1)];
+    private int SurfaceAt(int x) => shotIndex == ShotTinkerer ? groundY : surface[Math.Clamp(x - surfaceLeft, 0, surface.Length - 1)];
 
     /// <summary>Picks the flattest stretch of natural, wooded grassland near spawn.</summary>
     private void FindForestSite()
@@ -1001,7 +935,7 @@ public class CaptureSystem : ModSystem
         }
         if (!waitingForSave || done)
             return;
-        string name = ShotFiles[fileIndex];
+        string name = ShotFiles[shotIndex];
         try
         {
             SaveScreenshot(Path.Combine(captureDir, name));

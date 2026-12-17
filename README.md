@@ -5,9 +5,9 @@ Seven gameplay changes for [tModLoader](https://tmodloader.net) on Terraria 1.4.
 [![CI](https://github.com/cjber/terraria-tweaks/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/terraria-tweaks/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/terraria-tweaks)](https://github.com/cjber/terraria-tweaks/releases)
 
-![Shadowflame Bow firing an Ichor Arrow at a zombie with Ichor applied](docs/screenshots/ammo-effects.png)
+![Shadowflame Bow firing Ichor Arrows at a Unicorn in the Hallow](docs/screenshots/ammo-effects.png)
 
-A Shadowflame Bow firing an Ichor Arrow at a zombie, with Ichor applied.
+A Shadowflame Bow firing Ichor Arrows at a Unicorn in the Hallow. The arrows keep the bow's Shadowflame, and the Ichor they carry lands with it and tints the Unicorn yellow.
 
 ## Install
 
