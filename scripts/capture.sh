@@ -17,6 +17,10 @@ if [[ ! -f dist/terraria-tweaks.tmod ]]; then
   echo "dist/terraria-tweaks.tmod not found: run scripts/gate.sh first" >&2
   exit 1
 fi
+if [[ -n $(find TerrariaTweaks -type f -newer dist/terraria-tweaks.tmod ! -path '*/bin/*' ! -path '*/obj/*' -print -quit) ]]; then
+  echo "dist/terraria-tweaks.tmod is older than the mod sources: run scripts/gate.sh first" >&2
+  exit 1
+fi
 
 
 shots=(ammo-effects ninja-dash soapy-boots tinkerer-prefixes horseshoe-accessories greater-stink-potion galebound-armor config)
@@ -74,12 +78,50 @@ ln -sfn "$HOME/.local/share/Steam/linux64" "$save/home/.steam/sdk64"
 
 export LD_LIBRARY_PATH="$tml/Libraries/Native/Linux${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
-# tModLoader's client needs a running Steam client. Start a temporary headless one on its own Xvfb
-# when none is running, and stop only the processes started here.
 steam_display=
 steam_xvfb_pid=
 steam_start_pid=
 started_steam=0
+client_pid=
+gen_pid=
+cleanup() {
+  set +e
+  trap - EXIT
+  if [[ -n ${gen_pid:-} ]] && kill -0 "$gen_pid" 2>/dev/null; then
+    kill "$gen_pid" 2>/dev/null
+    wait "$gen_pid" 2>/dev/null
+  fi
+  if [[ -n ${client_pid:-} ]]; then
+    for _ in 1 2 3; do
+      kill -0 "$client_pid" 2>/dev/null || break
+      sleep 1
+    done
+    kill -- -"$client_pid" 2>/dev/null
+    kill "$client_pid" 2>/dev/null
+    sleep 1
+    kill -9 -- -"$client_pid" 2>/dev/null
+    wait "$client_pid" 2>/dev/null
+  fi
+  if (( started_steam )); then
+    DISPLAY=":$steam_display" steam -shutdown >/dev/null 2>&1 || true
+    sleep 4
+    if [[ -n ${steam_start_pid:-} ]]; then
+      kill -TERM -- -"$steam_start_pid" 2>/dev/null || true
+      sleep 2
+      kill -KILL -- -"$steam_start_pid" 2>/dev/null || true
+    fi
+    if [[ -n ${steam_xvfb_pid:-} ]] && kill -0 "$steam_xvfb_pid" 2>/dev/null; then
+      kill "$steam_xvfb_pid" 2>/dev/null || true
+      wait "$steam_xvfb_pid" 2>/dev/null || true
+    fi
+  fi
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+# tModLoader's client needs a running Steam client. Start a temporary headless one on its own Xvfb
+# when none is running, and stop only the processes started here.
 if ! ps -eo comm= | grep -qx steamwebhelper; then
   started_steam=1
   for n in $(seq 150 199); do
@@ -113,41 +155,6 @@ if ! ps -eo comm= | grep -qx steamwebhelper; then
   fi
 fi
 
-client_pid=
-gen_pid=
-cleanup() {
-  set +e
-  trap - EXIT INT TERM
-  if [[ -n ${gen_pid:-} ]] && kill -0 "$gen_pid" 2>/dev/null; then
-    kill "$gen_pid" 2>/dev/null
-    wait "$gen_pid" 2>/dev/null
-  fi
-  if [[ -n ${client_pid:-} ]]; then
-    for _ in 1 2 3; do
-      kill -0 "$client_pid" 2>/dev/null || break
-      sleep 1
-    done
-    kill -- -"$client_pid" 2>/dev/null
-    kill "$client_pid" 2>/dev/null
-    sleep 1
-    kill -9 -- -"$client_pid" 2>/dev/null
-    wait "$client_pid" 2>/dev/null
-  fi
-  if (( started_steam )); then
-    DISPLAY=":$steam_display" steam -shutdown >/dev/null 2>&1 || true
-    sleep 4
-    if [[ -n ${steam_start_pid:-} ]]; then
-      kill -TERM -- -"$steam_start_pid" 2>/dev/null || true
-      sleep 2
-      kill -KILL -- -"$steam_start_pid" 2>/dev/null || true
-    fi
-    if [[ -n ${steam_xvfb_pid:-} ]] && kill -0 "$steam_xvfb_pid" 2>/dev/null; then
-      kill "$steam_xvfb_pid" 2>/dev/null || true
-      wait "$steam_xvfb_pid" 2>/dev/null || true
-    fi
-  fi
-}
-trap cleanup EXIT INT TERM
 
 # Generate a fresh small world on a dedicated server so the client opens the same fixed scene.
 genlog=$save/gen.log
