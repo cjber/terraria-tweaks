@@ -676,7 +676,8 @@ public class CaptureSystem : ModSystem
         tile.TileFrameY = 0;
     }
 
-    private int SurfaceAt(int x) => surface[Math.Clamp(x - surfaceLeft, 0, surface.Length - 1)];
+    // The tinkerer hall is built on the flattened site, so everything stands on its floor.
+    private int SurfaceAt(int x) => shotIndex == ShotTinkerer ? groundY : surface[Math.Clamp(x - surfaceLeft, 0, surface.Length - 1)];
 
     /// <summary>Picks the flattest stretch of natural, wooded grassland near spawn.</summary>
     private void FindForestSite()
