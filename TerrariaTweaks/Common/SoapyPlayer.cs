@@ -102,17 +102,21 @@ public sealed class SoapyPlayer : ModPlayer
 
     private void SpawnBubble()
     {
-        Vector2 position = new(Player.Center.X - Player.direction * 4f, Player.Bottom.Y - 4f);
-        Dust dust = Dust.NewDustDirect(
-            position,
-            8,
-            8,
-            DustID.TintableDust,
-            -Player.velocity.X * 0.12f,
-            -0.4f,
-            90,
-            new Color(190, 230, 255),
-            1.1f);
-        dust.noGravity = true;
+        // A small cluster of pale blue bubbles of mixed sizes that drift up and back from the heel.
+        for (int i = 0; i < 3; i++)
+        {
+            Vector2 position = new(Player.Center.X - Player.direction * (4f + 5f * i), Player.Bottom.Y - 6f - 4f * i);
+            Dust dust = Dust.NewDustDirect(
+                position,
+                8,
+                8,
+                DustID.TintableDust,
+                -Player.velocity.X * 0.1f,
+                -0.5f - 0.3f * i,
+                70,
+                new Color(170, 225, 255),
+                1.5f + 0.4f * i);
+            dust.noGravity = true;
+        }
     }
 }

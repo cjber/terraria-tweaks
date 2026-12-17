@@ -268,7 +268,7 @@ public class CaptureSystem : ModSystem
         ClearEntities();
         InGameNotificationsTracker.Clear();
         Main.chatMonitor.Clear();
-        if (hallowed && shotIndex != ShotAmmo)
+        if (hallowed && shotIndex is not (ShotAmmo or ShotSoapy))
         {
             ConvertSite(BiomeConversionID.Purity);
             hallowed = false;
@@ -308,8 +308,10 @@ public class CaptureSystem : ModSystem
                 Wear(player, ItemID.MythrilHelmet, ItemID.MythrilChainmail, ItemID.MythrilGreaves);
                 player.armor[3].SetDefaults(ModContent.Find<ModItem>("TerrariaTweaks", "SoapyBoots").Type);
                 Set(player, 0, ItemID.Picksaw);
-                LevelRunway(baseX - 32, baseX + 30);
-                Stand(player, 3f, 0.6f, -28);
+                LevelRunway(baseX - 44, baseX + 30);
+                ConvertSite(BiomeConversionID.Hallow);
+                hallowed = true;
+                Stand(player, 3f, 0.72f, -40);
                 break;
             case ShotTinkerer:
                 Main.hardMode = true;
@@ -320,7 +322,7 @@ public class CaptureSystem : ModSystem
                 Set(player, 0, ItemID.Meowmere);
                 Stand(player, 2f, 0.45f, -3);
                 staticFocusX = (baseX + 1) * 16f + 8f;
-                SpawnStaged(NPCID.GoblinTinkerer, baseX + 4, -1, 250);
+                SpawnStaged(NPCID.GoblinTinkerer, baseX + 1, -1, 250);
                 SpawnStaged(NPCID.Guide, baseX + 14, 1, 250);
                 break;
             case ShotHorseshoe:
@@ -500,16 +502,15 @@ public class CaptureSystem : ModSystem
 
     private bool SoapyReady(Player player)
     {
-        if (phase == 0)
+        // Run the whole level strip with the right key held; the boots build speed gradually, so the
+        // shot waits for top speed with a trail of bubbles behind the player on screen.
+        Move = 1;
+        if (player.Center.X > (baseX + 26) * 16f)
         {
-            Move = 1;
-            if (player.Center.X > (baseX + 26) * 16f)
-            {
-                Move = 0;
-                player.position = new Vector2((baseX - 28) * 16f, SurfaceAt(baseX - 28) * 16f - player.height);
-                player.velocity = Vector2.Zero;
-                timer = 0;
-            }
+            player.position = new Vector2((baseX - 40) * 16f, SurfaceAt(baseX - 40) * 16f - player.height);
+            player.velocity = Vector2.Zero;
+            timer = 0;
+            return false;
         }
         if (timer <= 30 || player.velocity.X < 7.9f || player.velocity.Y != 0f)
             return false;
@@ -519,14 +520,22 @@ public class CaptureSystem : ModSystem
             if (dust.active && dust.type == DustID.TintableDust && InFrame(dust.position, 0f))
                 bubbles++;
         }
-        return bubbles >= 4;
+        return bubbles >= 10;
     }
 
     private bool TinkererReady(Player player)
     {
+        int goblin = stagedNpcs[0].Index;
+        bool open = Main.InReforgeMenu && player.talkNPC == goblin && Main.reforgeItem.type == ItemID.Meowmere;
+        if (phase == 1 && !open)
+        {
+            // The game closed the menu again: say why, then open it afresh.
+            Mod.Logger.Warn($"{Prefix} reforge menu closed: reforge={Main.InReforgeMenu} talk={player.talkNPC} item={Main.reforgeItem.type} dx={Math.Abs(player.Center.X - Main.npc[goblin].Center.X):0}");
+            phase = 0;
+            timer = 0;
+        }
         if (phase == 0 && timer >= 40)
         {
-            int goblin = stagedNpcs[0].Index;
             player.SetTalkNPC(goblin);
             Main.InReforgeMenu = true;
             Main.playerInventory = true;
@@ -535,7 +544,7 @@ public class CaptureSystem : ModSystem
             phase = 1;
             timer = 0;
         }
-        return phase == 1 && timer >= 90;
+        return phase == 1 && open && timer >= 90;
     }
 
     private bool HoverReady(Player player)
