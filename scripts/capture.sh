@@ -18,41 +18,6 @@ if [[ ! -f dist/terraria-tweaks.tmod ]]; then
   exit 1
 fi
 
-wait_for_other_captures() {
-  local deadline=$((SECONDS + 420))
-  local busy
-  while (( SECONDS < deadline )); do
-    busy=
-    for proc in /proc/[0-9]*; do
-      [[ -r $proc/cmdline ]] || continue
-      local pid=${proc#/proc/}
-      [[ $pid == "$$" ]] && continue
-      local cmd
-      cmd=$(tr '\0' ' ' < "$proc/cmdline" 2>/dev/null || true)
-      if [[ $cmd == *scripts/capture.sh* ]]; then
-        local cwd
-        cwd=$(readlink "$proc/cwd" 2>/dev/null || true)
-        if [[ -n $cwd && $cwd != "$PWD" ]]; then
-          busy="another capture script ($pid)"
-          break
-        fi
-      fi
-      if [[ $cmd == *tModLoader.dll* && $cmd != *" -server "* && $cmd != *" -build "* ]]; then
-        busy="another tModLoader client ($pid)"
-        break
-      fi
-    done
-    if [[ -z $busy ]]; then
-      return 0
-    fi
-    echo "waiting for $busy"
-    sleep 3
-  done
-  echo "timed out waiting for other capture runs" >&2
-  exit 1
-}
-
-wait_for_other_captures
 
 shots=(dash-iframes ammo-effects tinkerer-prefixes horseshoe-accessories greater-stink-potion galebound-armor config)
 save=$PWD/.cache/capture
