@@ -122,6 +122,6 @@ scripts/capture.sh           # Xvfb client captures on a fresh fixed-seed world
 python3 scripts/make_icon.py # rebuild the icons from the pixel grid
 ```
 
-The build needs a local tModLoader install (`TML_DIR` overrides the Steam path) and fails when missing. CI installs the pinned tModLoader from `scripts/tml-version.txt`, runs the gate and smoke check, and uploads `dist/terraria-tweaks.tmod`. The capture helper in `capture/TerrariaTweaksCapture/` is test-only.
+The build needs a local tModLoader install (`TML_DIR` overrides the Steam path) and fails when missing. CI installs the pinned tModLoader from `scripts/tml-version.txt`, runs the gate and smoke check, and uploads `dist/terraria-tweaks.tmod`. The capture helper in `tests/capture/TerrariaTweaksCapture/` is test-only.
 
 See [CONTRIBUTING](https://github.com/cjber/.github/blob/main/CONTRIBUTING.md) and [SECURITY](https://github.com/cjber/.github/blob/main/SECURITY.md). Licensed under [MIT](LICENSE).

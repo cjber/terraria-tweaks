@@ -19,7 +19,7 @@ if [[ ! -f dist/terraria-tweaks.tmod ]]; then
 fi
 
 
-shots=(ammo-effects tinkerer-prefixes horseshoe-accessories greater-stink-potion galebound-armor config)
+shots=(ammo-effects ninja-dash soapy-boots tinkerer-prefixes horseshoe-accessories greater-stink-potion galebound-armor config)
 save=$PWD/.cache/capture
 out=$save/out
 build_dir=$PWD/.build/TerrariaTweaksCapture
@@ -40,7 +40,7 @@ rm "$run_tml/tModLoader.dll"
 cp "$tml/tModLoader.dll" "$run_tml/tModLoader.dll"
 
 # Build the test-only capture helper mod into the capture save; it is never part of dist/.
-dotnet build capture/TerrariaTweaksCapture/TerrariaTweaksCapture.csproj -c Debug \
+dotnet build tests/capture/TerrariaTweaksCapture/TerrariaTweaksCapture.csproj -c Debug \
   -p:UseSharedCompilation=false -p:TmlDir="$tml" "-p:ExtraBuildModFlags=-tmlsavedirectory $save" > "$save/helper-build.log" 2>&1 || {
   tail -n 60 "$save/helper-build.log" >&2
   exit 1
@@ -251,6 +251,8 @@ out = Path(sys.argv[1])
 dest = Path("docs/screenshots")
 names = [
     "ammo-effects.png",
+    "ninja-dash.png",
+    "soapy-boots.png",
     "tinkerer-prefixes.png",
     "horseshoe-accessories.png",
     "greater-stink-potion.png",
@@ -269,12 +271,17 @@ for name in names:
     stat = ImageStat.Stat(im)
     mean = sum(stat.mean) / 3.0
     spread = max(stat.stddev)
-    print(f"{name}: {w}x{h} mean={mean:.1f} spread={spread:.1f}")
+    pixels = list(im.resize((160, 90)).getdata())
+    dark = sum(1 for r, g, b in pixels if (r + g + b) / 3.0 < 20) / len(pixels)
+    print(f"{name}: {w}x{h} mean={mean:.1f} spread={spread:.1f} dark={dark:.2f}")
     if w != 1600 or h != 900:
         print(f"  rejected: expected 1600x900, got {im.size}", file=sys.stderr)
         failed = True
     if mean < 45.0 or spread < 20.0:
         print("  rejected: dark or blank", file=sys.stderr)
+        failed = True
+    if dark > 0.15:
+        print(f"  rejected: more than 15 percent dark pixels ({dark:.2f})", file=sys.stderr)
         failed = True
 if failed:
     sys.exit(1)
