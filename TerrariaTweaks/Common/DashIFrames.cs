@@ -42,12 +42,12 @@ public static class DashIFrames
     }
 
     /// <summary>
-    /// Whether this tick is part of a vanilla dash that should grant i-frames. Player.dash is the active
-    /// visible dash id and is 0 when the player is not dashing. Player.dashType is the equipped dash id.
+    /// Whether this tick is part of a vanilla dash that should grant i-frames. Player.dashDelay is negative
+    /// while a dash is in progress; Player.dash and Player.dashType are the equipped dash ids.
     /// </summary>
-    public static bool IsDashActive(bool wearingTrigger, bool mounted, int dash, int dashType, bool includeOtherDashes)
+    public static bool IsDashActive(bool wearingTrigger, bool mounted, int dashDelay, int dash, int dashType, bool includeOtherDashes)
     {
-        if (!wearingTrigger || mounted || dash == 0)
+        if (!wearingTrigger || mounted || dashDelay >= 0)
             return false;
         if (includeOtherDashes)
             return true;

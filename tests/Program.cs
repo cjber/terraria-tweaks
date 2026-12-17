@@ -62,18 +62,18 @@ CheckBool("Tabi list finds Tabi when enabled", DashIFrames.WearsTriggerAccessory
 CheckBool("empty accessory list", DashIFrames.WearsTriggerAccessory(Array.Empty<int>(), true), false);
 CheckBool("null accessory list", DashIFrames.WearsTriggerAccessory(null!, true), false);
 
-CheckBool("active ninja dash", DashIFrames.IsDashActive(true, false, Ninja, Ninja, false), true);
-CheckBool("missing trigger blocks immunity", DashIFrames.IsDashActive(false, false, Ninja, Ninja, false), false);
-CheckBool("mounted blocks immunity", DashIFrames.IsDashActive(true, true, Ninja, Ninja, false), false);
-CheckBool("idle player is not dashing", DashIFrames.IsDashActive(true, false, 0, Ninja, false), false);
-CheckBool("Shield of Cthulhu dash is ignored", DashIFrames.IsDashActive(true, false, 2, 2, false), false);
-CheckBool("Solar Flare dash is ignored", DashIFrames.IsDashActive(true, false, 3, 3, false), false);
-CheckBool("Crystal Assassin dash is ignored", DashIFrames.IsDashActive(true, false, 5, 5, false), false);
-CheckBool("other dashes can be enabled", DashIFrames.IsDashActive(true, false, 2, 2, true), true);
-CheckBool("other dashes still need a trigger", DashIFrames.IsDashActive(false, false, 2, 2, true), false);
-CheckBool("other dashes still blocked when mounted", DashIFrames.IsDashActive(true, true, 2, 2, true), false);
-CheckBool("other dashes still need an active dash", DashIFrames.IsDashActive(true, false, 0, 2, true), false);
-CheckBool("ninja dash still works in other-dash mode", DashIFrames.IsDashActive(true, false, Ninja, Ninja, true), true);
+CheckBool("active ninja dash", DashIFrames.IsDashActive(true, false, -1, Ninja, Ninja, false), true);
+CheckBool("missing trigger blocks immunity", DashIFrames.IsDashActive(false, false, -1, Ninja, Ninja, false), false);
+CheckBool("mounted blocks immunity", DashIFrames.IsDashActive(true, true, -1, Ninja, Ninja, false), false);
+CheckBool("idle player is not dashing", DashIFrames.IsDashActive(true, false, 0, 0, Ninja, false), false);
+CheckBool("Shield of Cthulhu dash is ignored", DashIFrames.IsDashActive(true, false, -1, 2, 2, false), false);
+CheckBool("Solar Flare dash is ignored", DashIFrames.IsDashActive(true, false, -1, 3, 3, false), false);
+CheckBool("Crystal Assassin dash is ignored", DashIFrames.IsDashActive(true, false, -1, 5, 5, false), false);
+CheckBool("other dashes can be enabled", DashIFrames.IsDashActive(true, false, -1, 2, 2, true), true);
+CheckBool("other dashes still need a trigger", DashIFrames.IsDashActive(false, false, -1, 2, 2, true), false);
+CheckBool("other dashes still blocked when mounted", DashIFrames.IsDashActive(true, true, -1, 2, 2, true), false);
+CheckBool("other dashes still need an active dash", DashIFrames.IsDashActive(true, false, 0, 0, 2, true), false);
+CheckBool("ninja dash still works in other-dash mode", DashIFrames.IsDashActive(true, false, -1, Ninja, Ninja, true), true);
 
 CheckInt("clamp low", DashIFrames.ClampTicks(-10), DashIFrames.MinTicks);
 CheckInt("clamp high", DashIFrames.ClampTicks(999), DashIFrames.MaxTicks);
@@ -532,7 +532,7 @@ CheckText("format many minutes and one second", StinkDuration.FormatDuration(2 *
 Check("format int max does not overflow", StinkDuration.FormatDuration(int.MaxValue).Contains("minutes"));
 Check("Gold Chest style is stocked on a zero roll", StinkLoot.ShouldStock(StinkLoot.GoldChestStyle, 0));
 Check("Gold Chest style is skipped on other rolls", !StinkLoot.ShouldStock(StinkLoot.GoldChestStyle, 1));
-Check("other chest styles are never stocked", !StinkLoot.ShouldStock(2, 0));
+Check("other chest styles are never stocked", !StinkLoot.ShouldStock(0, 0));
 Check("loot chance has more than one outcome", StinkLoot.ChanceDenominator > 1);
 CheckInt("loot stocks one potion at a time", StinkLoot.PotionStack, 1);
 

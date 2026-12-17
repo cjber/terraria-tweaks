@@ -89,11 +89,6 @@ public sealed class AmmoEffectGlobalProjectile : GlobalProjectile
             return;
         }
 
-        if (Main.netMode == NetmodeID.MultiplayerClient)
-        {
-            return;
-        }
-
         foreach (DebuffSpec spec in Profile.Debuffs)
         {
             int roll = Main.rand.Next(spec.ChanceDenominator);
@@ -181,7 +176,7 @@ public sealed class AmmoEffectGlobalProjectile : GlobalProjectile
 
     public override void OnKill(Projectile projectile, int timeLeft)
     {
-        if (Profile == null || killEffectsDone || Main.netMode == NetmodeID.MultiplayerClient)
+        if (Profile == null || killEffectsDone)
         {
             return;
         }

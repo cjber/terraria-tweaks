@@ -80,7 +80,7 @@ Drinking either Stink Potion while Stinky is active adds to the time left instea
 
 Two Greater Stink Potions stacked to 20 minutes of Stinky, with the chat line showing the total.
 
-Settings switch the feature off, toggle stacking and chat, set the cap (10 to 120 minutes) and potion duration (5 to 60 minutes). Turning it off stops the potion being used, hides its recipes and chest loot, and leaves the vanilla Stinky reapply rule.
+Settings switch the feature off, toggle stacking and chat, set the cap (10 to 120 minutes) and potion duration (5 to 60 minutes). Turning it off stops the potion being used, hides its recipes, stops it being added to chests in new worlds, and leaves the vanilla Stinky reapply rule.
 
 ## Galebound ranger armor
 

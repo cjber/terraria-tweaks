@@ -41,6 +41,7 @@ public sealed class NinjaDashPlayer : ModPlayer
         bool dashing = DashIFrames.IsDashActive(
             wearingTrigger,
             Player.mount.Active,
+            Player.dashDelay,
             Player.dash,
             Player.dashType,
             config.IncludeOtherDashes);

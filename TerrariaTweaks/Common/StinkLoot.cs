@@ -4,7 +4,7 @@ namespace TerrariaTweaks.Common;
 public static class StinkLoot
 {
     /// <summary>Style index of the vanilla Gold Chest in TileID.Containers.</summary>
-    public const int GoldChestStyle = 0;
+    public const int GoldChestStyle = 1;
     public const int ChanceDenominator = 6;
     public const int PotionStack = 1;
 
