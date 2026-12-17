@@ -68,6 +68,7 @@ public class CaptureSystem : ModSystem
 
     private int shotIndex = -1;
     private int savedCount;
+    private int unclear;
     private int timer;
     private int phase;
     private bool waitingForSave;
@@ -217,7 +218,12 @@ public class CaptureSystem : ModSystem
         if (ready)
             waitingForSave = true;
         else if (timer > ShotTimeout)
-            Fail($"{ShotFiles[shotIndex]} never reached a clean composition");
+        {
+            // Keep the frame and the remaining shots for review, and fail the run at the end.
+            Mod.Logger.Error($"{Prefix} UNCLEAR {ShotFiles[shotIndex]} never reached a clean composition");
+            unclear++;
+            waitingForSave = true;
+        }
     }
 
     // ---- staging ----
@@ -558,7 +564,12 @@ public class CaptureSystem : ModSystem
     {
         if (element == null)
             return;
-        foreach (UIElement child in element.Elements.ToArray())
+        var children = (System.Collections.IEnumerable)typeof(UIElement)
+            .GetProperty("Elements", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public)
+            ?.GetValue(element);
+        if (children == null)
+            return;
+        foreach (UIElement child in children.Cast<UIElement>().ToArray())
         {
             string text = child.GetType().GetProperty("Text")?.GetValue(child)?.ToString();
             if (text != null && text.StartsWith("Notification", StringComparison.Ordinal))
@@ -854,6 +865,12 @@ public class CaptureSystem : ModSystem
         if (++savedCount < ShotFiles.Length)
             return;
         done = true;
+        if (unclear > 0)
+        {
+            Mod.Logger.Error($"{Prefix} FAIL {unclear} shot(s) never reached a clean composition");
+            Main.instance.Exit();
+            return;
+        }
         Mod.Logger.Info($"{Prefix} DONE");
         Main.instance.Exit();
     }

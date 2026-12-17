@@ -28,6 +28,10 @@ The grouped settings screen.
 
 ## Master Ninja Gear dash i-frames
 
+![Ninja gear dash passing through a row of zombies while flickering](docs/screenshots/ninja-dash.png)
+
+A Master Ninja Gear dash through a row of zombies: the player flickers with i-frames and takes no damage.
+
 The Master Ninja Gear dash grants invincibility frames from its first frame. Enemy contact, projectiles and other damage do nothing during the window, and the player flickers like after any other hit. The window is 20 ticks by default, set from 5 to 60 ticks (60 ticks is one second).
 
 The gear works in any vanilla or modded accessory slot. Two optional settings also grant the i-frames on the Tabi dash or other equipped dashes while wearing a triggering accessory; both are off by default. The gear's dodge chance and other dash behaviour stay vanilla, and mounted dashes grant nothing.
@@ -93,6 +97,10 @@ Craft the pieces at an Ancient Manipulator from Luminite Bars and Vortex Fragmen
 The full Galebound set with a Vortex Beater and the breastplate tooltip.
 
 ## Soapy Boots
+
+![A runner in Soapy Boots at full speed leaving a trail of bubbles](docs/screenshots/soapy-boots.png)
+
+Soapy Boots at speed, with the bubble trail behind.
 
 Slippery, momentum-driven boots. You start from a standstill, build up to top speed over a couple of seconds and keep sliding when you let go of the movement keys. Craft **Soapy Boots** at a Work Bench from 15 Gel, 5 Silk and 1 Bottled Water, equip them in an accessory slot and hold left or right; the Stopwatch shows your speed.
 

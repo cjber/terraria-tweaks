@@ -22,38 +22,52 @@ PALETTE = {
     ".": BACKGROUND,
 }
 
-# A 30x30 upright open-ended wrench with a wrapped grip, centred in a 40x40 plain background.
-OBJECT = [
-    "..............................",
-    "..............................",
-    "......KKKK........KKKK........",
-    ".....KLLMMK......KMMDDK.......",
-    ".....KLMMMDK....KMMDDDK.......",
-    ".....KLMMMDK....KMMDDDK.......",
-    ".....KLMMMDK....KMMDDDK.......",
-    ".....KLMMDKKKKKKKMMDDDK.......",
-    ".....KLMMMMMMMMMMMMMDDK.......",
-    "......KMMMMMMMMMMMMMDDK.......",
-    ".......KKMMMMMMMMMMDKK........",
-    "........KKLMMMMMMMMDKK........",
-    ".........KLLMMMMMMMMK.........",
-    "..........KLLMMMMMMK..........",
-    "..........KLLMMMMMDK..........",
-    "..........KLLMMMMMDK..........",
-    "..........KLLMMMMMDK..........",
-    "..........KVVWWWWWK...........",
-    "..........KVVWWWWWK...........",
-    "..........KVVWWWWwK...........",
-    "..........KVWWWWwwK...........",
-    "..........KVWWWWwwK...........",
-    "..........KWWWWWwwK...........",
-    "..........KWWWWwwwK...........",
-    "..........KWWWWwwwK...........",
-    "...........KWWwwwK............",
-    "............KKKKK.............",
-    "..............................",
-    "..............................",
-]
+# A 30x30 diagonal spanner: a wrapped wooden grip running to an open-ended steel head, centred in a
+# 40x40 plain background. The grid is composed from filled shapes, then outlined one pixel wide.
+SIZE = 30
+HANDLE_FROM = (5.5, 24.5)
+HANDLE_TO = (18.0, 12.0)
+HEAD = (21.0, 9.0)
+HEAD_RADIUS = 7.2
+JAW_WIDTH = 2.6
+JAW_DEPTH = 6.0
+
+
+def _object() -> list[str]:
+    ax, ay = HANDLE_FROM
+    bx, by = HANDLE_TO
+    dx, dy = bx - ax, by - ay
+    length = (dx * dx + dy * dy) ** 0.5
+    ux, uy = dx / length, dy / length
+    grid = [["."] * SIZE for _ in range(SIZE)]
+    for y in range(SIZE):
+        for x in range(SIZE):
+            px, py = x + 0.5 - ax, y + 0.5 - ay
+            along = px * ux + py * uy
+            across = -px * uy + py * ux
+            if -1.5 <= along <= length and abs(across) <= 2.4:
+                # Wood grip: highlight on one edge, shadow on the other.
+                grid[y][x] = "V" if across < -1.0 else ("w" if across > 1.0 else "W")
+            hx, hy = x + 0.5 - HEAD[0], y + 0.5 - HEAD[1]
+            if hx * hx + hy * hy <= HEAD_RADIUS**2:
+                a = hx * ux + hy * uy
+                s = -hx * uy + hy * ux
+                if a > HEAD_RADIUS - JAW_DEPTH and abs(s) < JAW_WIDTH:
+                    grid[y][x] = "."
+                else:
+                    grid[y][x] = "L" if s < -2.5 else ("D" if s > 2.5 else "M")
+    outline = [row[:] for row in grid]
+    for y in range(SIZE):
+        for x in range(SIZE):
+            if grid[y][x] != ".":
+                continue
+            for ny, nx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
+                if 0 <= ny < SIZE and 0 <= nx < SIZE and grid[ny][nx] != ".":
+                    outline[y][x] = "K"
+    return ["".join(row) for row in outline]
+
+
+OBJECT = _object()
 
 
 def build() -> Image.Image:
