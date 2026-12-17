@@ -198,7 +198,7 @@ run_client() {
   local attempt pid
   for attempt in 1 2; do
   rm -f "$clientlog"
-  setsid timeout 300 xvfb-run -n $((300 + RANDOM % 600)) -a -s "-screen 0 1600x900x24 -nolisten tcp" bash -c '
+  setsid timeout "${CAPTURE_CLIENT_TIMEOUT:-900}" xvfb-run -n $((300 + RANDOM % 600)) -a -s "-screen 0 1600x900x24 -nolisten tcp" bash -c '
     export HOME="$CAPTURE_SAVE/home"
     export XDG_DATA_HOME="$CAPTURE_SAVE/home/.local/share"
     export XDG_CONFIG_HOME="$CAPTURE_SAVE/home/.config"
