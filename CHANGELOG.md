@@ -4,6 +4,12 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Added
+
+- Soapy Boots, Grippy Soapy Boots and Turbo Soapy Boots, slippery boots that build speed gradually to 40 or 50 mph and slide when you let go, with Work Bench and Tinkerer's Workshop recipes and Shimmer recycling back to Soapy Boots.
+- Soapy Boots settings: a feature switch, top speed and braking multipliers from 0.5 to 2.0, and a bubble effects toggle.
+- Bubble trail while running at speed and a soft splash with bubbles when a slide starts.
+
 ## [1.0.0] - 2026-12-17
 
 ### Added

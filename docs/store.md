@@ -1,6 +1,6 @@
 # Terraria Tweaks
 
-Six small Terraria changes in one mod, each in its own section of a single config. Turn on the ones you want and switch off the rest under Settings > Mod Configuration > Terraria Tweaks.
+Seven small Terraria changes in one mod, each in its own section of a single config. Turn on the ones you want and switch off the rest under Settings > Mod Configuration > Terraria Tweaks.
 
 ## Master Ninja Gear dash i-frames
 
@@ -68,8 +68,20 @@ With the full set the totals are 60 defense, +42% ranged damage, +18% ranged cri
 
 Craft the pieces at an Ancient Manipulator from Luminite Bars and Vortex Fragments, or exchange the matching Vortex piece for a Galebound one at the same station. Settings switch the feature off and toggle the set bonus, ammo conservation and movement speed bonus separately.
 
+## Soapy Boots
+
+Slippery boots that build speed from a standstill to a high top speed, then slide when you let go. Craft Soapy Boots at a Work Bench from 15 Gel, 5 Silk and 1 Bottled Water, equip them and hold left or right. The Stopwatch shows your speed.
+
+- **Soapy Boots:** accelerate gradually to 40 mph and brake at the same rate, so letting go slides you about 33 tiles.
+- **Grippy Soapy Boots:** accelerate faster and brake much harder at the same 40 mph, cutting the slide to about 14 tiles. Upgrade with 1 Soapy Boots, 10 Cobweb and 3 Silk at a Tinkerer's Workshop.
+- **Turbo Soapy Boots:** accelerate much faster to 50 mph and slide about 62 tiles. Upgrade with 1 Soapy Boots, 5 Feather and 1 Swiftness Potion at a Tinkerer's Workshop.
+
+Throw either upgrade into Shimmer to get Soapy Boots back and try the other branch. If you wear more than one tier, the best applies. The boots drive movement on foot only: mounts, grapples, ropes, liquids, Shimmer, movement debuffs, sitting, sleeping and crowd control behave as usual. Running at speed leaves bubbles, and letting go at speed starts a slide with a soft splash.
+
+Settings switch the feature off, scale top speed and braking from 0.5 to 2.0, and toggle the bubble effects.
+
 ## Compatibility
 
 Built for tModLoader on Terraria 1.4.4. Works in singleplayer and multiplayer; install it on the world host and on clients. All settings are server-side, so the host's choices apply to everyone in the world and are sent to players who join. The mod saves no world data, so a world stays loadable if you uninstall it.
 
-The Galebound set adds items and recipes and does not change vanilla armor, Vortex armor or stealth behaviour. The Lucky Horseshoe feature uses the vanilla Lucky Horseshoe flags, so it does not conflict with other luck or fall damage mods. The Stink changes replace only the Stinky reapply rule.
+The Galebound set and Soapy Boots add items and recipes and does not change vanilla armor, Vortex armor or stealth behaviour. The Lucky Horseshoe feature uses the vanilla Lucky Horseshoe flags, so it does not conflict with other luck or fall damage mods. The Stink changes replace only the Stinky reapply rule.

@@ -1,7 +1,39 @@
 DisplayName: Terraria Tweaks
-Description: Six switchable gameplay tweaks in one mod: dash i-frames, preserved ammo effects, tiered Goblin Tinkerer reforges, Lucky Horseshoe accessories, the Greater Stink Potion, and the optional Galebound ranger armor.
+Description: Seven switchable gameplay tweaks in one mod: dash i-frames, preserved ammo effects, tiered Goblin Tinkerer reforges, Lucky Horseshoe accessories, the Greater Stink Potion, the optional Galebound ranger armor and slippery Soapy Boots.
 
 Items: {
+	SoapyBoots: {
+		DisplayName: Soapy Boots
+		Tooltip:
+			'''
+			Builds up speed gradually from a standstill
+			Slides when you try to stop
+			Top speed 40 mph
+			'''
+	}
+
+	GrippySoapyBoots: {
+		DisplayName: Grippy Soapy Boots
+		Tooltip:
+			'''
+			Upgrade: accelerates faster and brakes much harder
+			Only slides a little when stopping
+			Top speed 40 mph
+			Shimmer restores Soapy Boots
+			'''
+	}
+
+	TurboSoapyBoots: {
+		DisplayName: Turbo Soapy Boots
+		Tooltip:
+			'''
+			Upgrade: accelerates much faster to a higher top speed
+			Slides even longer when stopping
+			Top speed 50 mph
+			Shimmer restores Soapy Boots
+			'''
+	}
+
 	GreaterStinkPotion: {
 		DisplayName: Greater Stink Potion
 		Tooltip: You will smell terrible for a long time
@@ -85,6 +117,7 @@ Requirements: {
 Conditions: {
 	GreaterStinkPotion: Greater Stink Potion is turned on in the mod settings
 	GaleboundArmor: Galebound armor is turned on in the mod settings
+	SoapyBoots: Soapy Boots are turned on in the mod settings
 }
 
 Projectiles.AmmoEffectExplosion.DisplayName: Ammo Effect Explosion
@@ -100,6 +133,7 @@ Configs: {
 			LuckyHorseshoe: Lucky Horseshoe accessories
 			GreaterStinkPotion: Greater Stink Potion
 			GaleboundArmor: Galebound ranger armor
+			SoapyBoots: Soapy Boots
 		}
 
 		EnableDashIFrames: {
@@ -245,6 +279,34 @@ Configs: {
 		EnableMovementSpeedBonus: {
 			Label: Movement speed bonus
 			Tooltip: Grants the leggings' 10% increased movement speed
+		}
+
+		EnableSoapyBoots: {
+			Label: Enable Soapy Boots
+			Tooltip: Lets the boots drive your movement and shows their recipes. Turning it off leaves any boots you own as plain accessories
+		}
+
+		SoapySpeedMultiplier: {
+			Label: Soapy Boots top speed multiplier
+			Tooltip:
+				'''
+				Scales the top speed of every Soapy Boots tier.
+				Default 1.0; 0.5 is half speed and 2.0 is double.
+				'''
+		}
+
+		SoapyBrakingMultiplier: {
+			Label: Soapy Boots braking multiplier
+			Tooltip:
+				'''
+				Scales braking and turning.
+				Default 1.0; higher values stop the slide sooner.
+				'''
+		}
+
+		SoapyBubbleEffects: {
+			Label: Bubble effects
+			Tooltip: Show bubbles and a splash sound when sliding and running at speed.
 		}
 	}
 }

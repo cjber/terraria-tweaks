@@ -17,5 +17,7 @@
     <Compile Include="../TerrariaTweaks/Common/StinkDuration.cs" Link="StinkDuration.cs" />
     <Compile Include="../TerrariaTweaks/Common/StinkLoot.cs" Link="StinkLoot.cs" />
     <Compile Include="../TerrariaTweaks/Common/RangerArmorStats.cs" Link="RangerArmorStats.cs" />
+    <Compile Include="../TerrariaTweaks/Common/SoapyMovement.cs" Link="SoapyMovement.cs" />
+    <Compile Include="../TerrariaTweaks/Common/SoapyFeedback.cs" Link="SoapyFeedback.cs" />
   </ItemGroup>
 </Project>

@@ -113,6 +113,23 @@ public sealed class TweaksConfig : ModConfig
     [DefaultValue(true)]
     public bool EnableMovementSpeedBonus { get; set; } = true;
 
+    [Header("SoapyBoots")]
+    [DefaultValue(true)]
+    public bool EnableSoapyBoots { get; set; } = true;
+
+    [DefaultValue(SoapyMovement.DefaultSpeedMultiplier)]
+    [Range(SoapyMovement.MinMultiplier, SoapyMovement.MaxMultiplier)]
+    [Increment(0.05f)]
+    public float SoapySpeedMultiplier { get; set; } = SoapyMovement.DefaultSpeedMultiplier;
+
+    [DefaultValue(SoapyMovement.DefaultBrakingMultiplier)]
+    [Range(SoapyMovement.MinMultiplier, SoapyMovement.MaxMultiplier)]
+    [Increment(0.05f)]
+    public float SoapyBrakingMultiplier { get; set; } = SoapyMovement.DefaultBrakingMultiplier;
+
+    [DefaultValue(true)]
+    public bool SoapyBubbleEffects { get; set; } = true;
+
     public override ModConfig Clone()
     {
         var clone = (TweaksConfig)MemberwiseClone();

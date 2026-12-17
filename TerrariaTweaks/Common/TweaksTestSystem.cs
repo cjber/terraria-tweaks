@@ -6,6 +6,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
 using Terraria.Utilities;
+using TerrariaTweaks.Content.Items.Accessories;
 using TerrariaTweaks.Content.Items.Armor;
 using Potion = TerrariaTweaks.Content.Items.GreaterStinkPotion;
 
@@ -124,6 +125,22 @@ public sealed class TweaksTestSystem : ModSystem
         "Mods.TerrariaTweaks.Configs.TweaksConfig.EnableAmmoConservation.Tooltip",
         "Mods.TerrariaTweaks.Configs.TweaksConfig.EnableMovementSpeedBonus.Label",
         "Mods.TerrariaTweaks.Configs.TweaksConfig.EnableMovementSpeedBonus.Tooltip",
+        "Mods.TerrariaTweaks.Items.SoapyBoots.DisplayName",
+        "Mods.TerrariaTweaks.Items.SoapyBoots.Tooltip",
+        "Mods.TerrariaTweaks.Items.GrippySoapyBoots.DisplayName",
+        "Mods.TerrariaTweaks.Items.GrippySoapyBoots.Tooltip",
+        "Mods.TerrariaTweaks.Items.TurboSoapyBoots.DisplayName",
+        "Mods.TerrariaTweaks.Items.TurboSoapyBoots.Tooltip",
+        "Mods.TerrariaTweaks.Conditions.SoapyBoots",
+        "Mods.TerrariaTweaks.Configs.TweaksConfig.Headers.SoapyBoots",
+        "Mods.TerrariaTweaks.Configs.TweaksConfig.EnableSoapyBoots.Label",
+        "Mods.TerrariaTweaks.Configs.TweaksConfig.EnableSoapyBoots.Tooltip",
+        "Mods.TerrariaTweaks.Configs.TweaksConfig.SoapySpeedMultiplier.Label",
+        "Mods.TerrariaTweaks.Configs.TweaksConfig.SoapySpeedMultiplier.Tooltip",
+        "Mods.TerrariaTweaks.Configs.TweaksConfig.SoapyBrakingMultiplier.Label",
+        "Mods.TerrariaTweaks.Configs.TweaksConfig.SoapyBrakingMultiplier.Tooltip",
+        "Mods.TerrariaTweaks.Configs.TweaksConfig.SoapyBubbleEffects.Label",
+        "Mods.TerrariaTweaks.Configs.TweaksConfig.SoapyBubbleEffects.Tooltip",
     };
 
     public override void OnWorldLoad()
@@ -186,6 +203,7 @@ public sealed class TweaksTestSystem : ModSystem
         bool savedSetBonus = config.EnableSetBonus;
         bool savedAmmoConservation = config.EnableAmmoConservation;
         bool savedMoveSpeed = config.EnableMovementSpeedBonus;
+        bool savedSoapyEnabled = config.EnableSoapyBoots;
 
         bool savedHardMode = Main.hardMode;
         bool savedSlimeKing = NPC.downedSlimeKing;
@@ -654,6 +672,34 @@ public sealed class TweaksTestSystem : ModSystem
             config.EnableGaleboundArmor = false;
             Check("turning the armor feature off hides its recipes", !TweaksConditions.GaleboundEnabled());
             config.EnableGaleboundArmor = true;
+
+            // Soapy Boots.
+            Check("Soapy Boots feature on by default", config.EnableSoapyBoots);
+            Check("default speed multiplier matches the base rules", config.SoapySpeedMultiplier == SoapyMovement.DefaultSpeedMultiplier);
+            Check("default braking multiplier matches the base rules", config.SoapyBrakingMultiplier == SoapyMovement.DefaultBrakingMultiplier);
+            Check("bubble effects default on", config.SoapyBubbleEffects);
+            Check(
+                "default config leaves the Soapy Boots profile unchanged",
+                SoapyMovement.Configure(
+                    SoapyMovement.Profile(SoapyBootsTier.Soapy),
+                    config.SoapySpeedMultiplier,
+                    config.SoapyBrakingMultiplier) == SoapyMovement.Profile(SoapyBootsTier.Soapy));
+
+            int soapyType = ModContent.ItemType<SoapyBoots>();
+            int grippyType = ModContent.ItemType<GrippySoapyBoots>();
+            int turboType = ModContent.ItemType<TurboSoapyBoots>();
+            Check("Soapy Boots recipe exists",
+                HasRecipe(soapyType, 1, TileID.WorkBenches, (ItemID.Gel, 15), (ItemID.Silk, 5), (ItemID.BottledWater, 1)));
+            Check("Grippy Soapy Boots recipe exists",
+                HasRecipe(grippyType, 1, TileID.TinkerersWorkbench, (soapyType, 1), (ItemID.Cobweb, 10), (ItemID.Silk, 3)));
+            Check("Turbo Soapy Boots recipe exists",
+                HasRecipe(turboType, 1, TileID.TinkerersWorkbench, (soapyType, 1), (ItemID.Feather, 5), (ItemID.SwiftnessPotion, 1)));
+            Check("Grippy Soapy Boots shimmer restores Soapy Boots", ItemID.Sets.ShimmerTransformToItem[grippyType] == soapyType);
+            Check("Turbo Soapy Boots shimmer restores Soapy Boots", ItemID.Sets.ShimmerTransformToItem[turboType] == soapyType);
+
+            config.EnableSoapyBoots = false;
+            Check("turning the boots off hides their recipes", !TweaksConditions.SoapyBootsEnabled());
+            config.EnableSoapyBoots = true;
         }
         catch (Exception exception)
         {
@@ -691,6 +737,7 @@ public sealed class TweaksTestSystem : ModSystem
             config.EnableSetBonus = savedSetBonus;
             config.EnableAmmoConservation = savedAmmoConservation;
             config.EnableMovementSpeedBonus = savedMoveSpeed;
+            config.EnableSoapyBoots = savedSoapyEnabled;
             HorseshoeSystem.ApplyConfig();
 
             Main.hardMode = savedHardMode;
