@@ -34,8 +34,6 @@ public static class SoapyMovement
         _ => default
     };
 
-    public static float TopSpeedMph(SoapyBootsTier tier) => Profile(tier).MaxSpeed * PixelsPerTickPerMph;
-
     /// <summary>Picks the better of two equipped tiers, so equipping several cannot weaken the boots.</summary>
     public static SoapyBootsTier Better(SoapyBootsTier current, SoapyBootsTier incoming) =>
         incoming > current ? incoming : current;

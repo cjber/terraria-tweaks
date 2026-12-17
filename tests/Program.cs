@@ -617,10 +617,10 @@ Check("each recipe needs both lunar materials",
     Check("turbo raises top speed", turbo.MaxSpeed > soapy.MaxSpeed);
     Check("turbo accelerates faster than base", turbo.Acceleration > soapy.Acceleration);
     Check("turbo slides longer because it brakes lighter", turbo.Deceleration < soapy.Deceleration);
-    Check("base top speed is 40 mph", SoapyMovement.TopSpeedMph(SoapyBootsTier.Soapy) == 40f);
-    Check("grippy top speed is 40 mph", SoapyMovement.TopSpeedMph(SoapyBootsTier.Grippy) == 40f);
-    Check("turbo top speed is 50 mph", SoapyMovement.TopSpeedMph(SoapyBootsTier.Turbo) == 50f);
-    Check("no tier reads 0 mph", SoapyMovement.TopSpeedMph(SoapyBootsTier.None) == 0f);
+    Check("base top speed is 40 mph", (SoapyMovement.Profile(SoapyBootsTier.Soapy).MaxSpeed * SoapyMovement.PixelsPerTickPerMph) == 40f);
+    Check("grippy top speed is 40 mph", (SoapyMovement.Profile(SoapyBootsTier.Grippy).MaxSpeed * SoapyMovement.PixelsPerTickPerMph) == 40f);
+    Check("turbo top speed is 50 mph", (SoapyMovement.Profile(SoapyBootsTier.Turbo).MaxSpeed * SoapyMovement.PixelsPerTickPerMph) == 50f);
+    Check("no tier reads 0 mph", (SoapyMovement.Profile(SoapyBootsTier.None).MaxSpeed * SoapyMovement.PixelsPerTickPerMph) == 0f);
 
     // Config scaling
     Check("default speed multiplier is 1", SoapyMovement.DefaultSpeedMultiplier == 1f);
