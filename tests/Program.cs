@@ -1,5 +1,5 @@
 using System.Numerics;
-using TerrariaTweaks.Common;
+using TweaksForTerraria.Common;
 
 var failures = 0;
 var passed = 0;

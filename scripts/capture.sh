@@ -13,21 +13,23 @@ if [[ ! -f $tml/tModLoader.dll || ! -f $tml/tMLMod.targets ]]; then
   echo "tModLoader not found at $tml (set TML_DIR to your tModLoader install)" >&2
   exit 1
 fi
-if [[ ! -f dist/terraria-tweaks.tmod ]]; then
-  echo "dist/terraria-tweaks.tmod not found: run scripts/gate.sh first" >&2
+if [[ ! -f dist/tweaks-for-terraria.tmod ]]; then
+  echo "dist/tweaks-for-terraria.tmod not found: run scripts/gate.sh first" >&2
   exit 1
 fi
-if [[ -n $(find TerrariaTweaks -type f -newer dist/terraria-tweaks.tmod ! -path '*/bin/*' ! -path '*/obj/*' -print -quit) ]]; then
-  echo "dist/terraria-tweaks.tmod is older than the mod sources: run scripts/gate.sh first" >&2
+if [[ -n $(find TweaksForTerraria -type f -newer dist/tweaks-for-terraria.tmod ! -path '*/bin/*' ! -path '*/obj/*' -print -quit) ]]; then
+  echo "dist/tweaks-for-terraria.tmod is older than the mod sources: run scripts/gate.sh first" >&2
   exit 1
 fi
 
 
-shots=(ammo-effects ninja-dash soapy-boots slide-strike soap-bar tinkerer-prefixes horseshoe-accessories greater-stink-potion galebound-armor config)
+shots=(ammo-effects ninja-dash soapy-boots slide-strike soap-bar tinkerer-prefixes horseshoe-accessories greater-stink-potion galebound-armor config header)
+# CAPTURE_SHOTS="slide-strike soap-bar" restages only those shots, to iterate on a scene; a full run rewrites the gallery.
+[[ -n ${CAPTURE_SHOTS:-} ]] && read -ra shots <<< "$CAPTURE_SHOTS"
 save=$PWD/.cache/capture
 out=$save/out
-build_dir=$PWD/.build/TerrariaTweaksCapture
-world=TerrariaTweaksCapture
+build_dir=$PWD/.build/TweaksForTerrariaCapture
+world=TweaksForTerrariaCapture
 rm -rf "$save" "$build_dir"
 mkdir -p "$save/Mods" "$save/Worlds" "$save/home/.steam" "$out"
 
@@ -44,18 +46,18 @@ rm "$run_tml/tModLoader.dll"
 cp "$tml/tModLoader.dll" "$run_tml/tModLoader.dll"
 
 # Build the test-only capture helper mod into the capture save; it is never part of dist/.
-dotnet build tests/capture/TerrariaTweaksCapture/TerrariaTweaksCapture.csproj -c Debug \
+dotnet build tests/capture/TweaksForTerrariaCapture/TweaksForTerrariaCapture.csproj -c Debug \
   -p:UseSharedCompilation=false -p:TmlDir="$tml" "-p:ExtraBuildModFlags=-tmlsavedirectory $save" > "$save/helper-build.log" 2>&1 || {
   tail -n 60 "$save/helper-build.log" >&2
   exit 1
 }
-if [[ ! -f $save/Mods/TerrariaTweaksCapture.tmod ]]; then
+if [[ ! -f $save/Mods/TweaksForTerrariaCapture.tmod ]]; then
   echo "capture helper did not build into $save/Mods" >&2
   exit 1
 fi
 
-cp dist/terraria-tweaks.tmod "$save/Mods/TerrariaTweaks.tmod"
-printf '[\n  "TerrariaTweaks",\n  "TerrariaTweaksCapture"\n]\n' > "$save/Mods/enabled.json"
+cp dist/tweaks-for-terraria.tmod "$save/Mods/TweaksForTerraria.tmod"
+printf '[\n  "TweaksForTerraria",\n  "TweaksForTerrariaCapture"\n]\n' > "$save/Mods/enabled.json"
 cat > "$save/config.json" <<'EOF'
 {
   "Language": "en-US",
@@ -157,7 +159,7 @@ fifo=$save/gen.stdin
 mkfifo "$fifo"
 exec 3<>"$fifo"
 port=$((20000 + (RANDOM % 20000)))
-( cd "$run_tml" && exec env -u TERRARIA_TWEAKS_CAPTURE dotnet "$run_tml/tModLoader.dll" \
+( cd "$run_tml" && exec env -u TWEAKS_FOR_TERRARIA_CAPTURE dotnet "$run_tml/tModLoader.dll" \
     -server -nosteam -tmlsavedirectory "$save" -modpath "$save/Mods" \
     -world "$save/Worlds/$world.wld" -autocreate 1 -seed terraria-tweaks-capture -worldname "$world" -port "$port" ) \
   <&3 > "$genlog" 2>&1 &
@@ -186,10 +188,13 @@ wait "$gen_pid" || true
 gen_pid=
 exec 3>&-
 rm -f "$fifo"
-printf '[\n  "TerrariaTweaks",\n  "TerrariaTweaksCapture"\n]\n' > "$save/Mods/enabled.json"
+printf '[\n  "TweaksForTerraria",\n  "TweaksForTerrariaCapture"\n]\n' > "$save/Mods/enabled.json"
 
 export CAPTURE_SAVE="$save" CAPTURE_TML="$run_tml"
 export CAPTURE_WORLD="$world" CAPTURE_OUT="$out"
+CAPTURE_SHOT_FILES=$(printf "%s.png," "${shots[@]}")
+export CAPTURE_SHOT_FILES=${CAPTURE_SHOT_FILES%,}
+if [[ -z ${CAPTURE_SHOTS:-} ]]; then CAPTURE_SHOT_FILES=; fi
 clientlog=$run_tml/tModLoader-Logs/client.log
 
 # The client must run on the 1600x900 Xvfb: the offscreen driver or another mode photographs a cropped, black frame.
@@ -211,10 +216,12 @@ run_client() {
     export XDG_CONFIG_HOME="$CAPTURE_SAVE/home/.config"
     export XDG_CACHE_HOME="$CAPTURE_SAVE/home/.cache"
     export LD_LIBRARY_PATH="$CAPTURE_TML/Libraries/Native/Linux${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-    export SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null SDL_VIDEODRIVER=x11 GDK_BACKEND=x11 XDG_SESSION_TYPE=x11
-    export TERRARIA_TWEAKS_CAPTURE=1
-    export TERRARIA_TWEAKS_CAPTURE_PLAYER_ONLY="$CAPTURE_PLAYER_ONLY"
-    export TERRARIA_TWEAKS_CAPTURE_DIR="$CAPTURE_OUT"
+    # tModLoader opens two audio devices and its bundled SDL 2.28 dummy driver allows one, so the client writes audio to /dev/null.
+    export SDL_AUDIODRIVER=disk SDL_DISKAUDIOFILE=/dev/null ALSOFT_DRIVERS=null SDL_VIDEODRIVER=x11 GDK_BACKEND=x11 XDG_SESSION_TYPE=x11
+    export TWEAKS_FOR_TERRARIA_CAPTURE=1
+    export TWEAKS_FOR_TERRARIA_CAPTURE_PLAYER_ONLY="$CAPTURE_PLAYER_ONLY"
+    export TWEAKS_FOR_TERRARIA_CAPTURE_DIR="$CAPTURE_OUT"
+    export TWEAKS_FOR_TERRARIA_CAPTURE_SHOTS="$CAPTURE_SHOT_FILES"
     unset WAYLAND_DISPLAY
     cd "$CAPTURE_TML"
     if [[ $CAPTURE_PLAYER_ONLY == 1 ]]; then
@@ -245,12 +252,12 @@ run_client() {
     echo "the client never got a 1600x900 X display" >&2
     exit 1
   fi
-  if grep -q 'TERRARIA_TWEAKS_CAPTURE FAIL' "$clientlog" 2>/dev/null; then
+  if grep -q 'TWEAKS_FOR_TERRARIA_CAPTURE FAIL' "$clientlog" 2>/dev/null; then
     echo "capture mode reported a failure" >&2
-    grep 'TERRARIA_TWEAKS_CAPTURE' "$clientlog" >&2 || true
+    grep 'TWEAKS_FOR_TERRARIA_CAPTURE' "$clientlog" >&2 || true
     exit 1
   fi
-  if ! grep -q 'TERRARIA_TWEAKS_CAPTURE DONE' "$clientlog" 2>/dev/null; then
+  if ! grep -q 'TWEAKS_FOR_TERRARIA_CAPTURE DONE' "$clientlog" 2>/dev/null; then
     echo "timed out waiting for the capture run" >&2
     tail -n 100 "$clientlog" >&2 || true
     tail -n 40 "$logfile" >&2 || true
@@ -269,7 +276,7 @@ for shot in "${shots[@]}"; do
   fi
 done
 
-python3 - "$out" <<'PY'
+python3 - "$out" "${shots[@]}" <<'PY'
 import shutil
 import sys
 from pathlib import Path
@@ -277,18 +284,7 @@ from PIL import Image, ImageStat
 
 out = Path(sys.argv[1])
 dest = Path("docs/screenshots")
-names = [
-    "ammo-effects.png",
-    "ninja-dash.png",
-    "soapy-boots.png",
-    "slide-strike.png",
-    "soap-bar.png",
-    "tinkerer-prefixes.png",
-    "horseshoe-accessories.png",
-    "greater-stink-potion.png",
-    "galebound-armor.png",
-    "config.png",
-]
+names = [f"{shot}.png" for shot in sys.argv[2:]]
 failed = False
 for name in names:
     path = out / name
@@ -325,6 +321,11 @@ if failed:
     sys.exit(1)
 dest.mkdir(parents=True, exist_ok=True)
 for name in names:
-    shutil.copyfile(out / name, dest / name)
+    if name == "header.png":
+        # The store banner is a 3:1 crop of the scene that keeps the title and the ground.
+        Path("media").mkdir(exist_ok=True)
+        Image.open(out / name).crop((0, 280, 1600, 813)).save("media/header.png")
+    else:
+        shutil.copyfile(out / name, dest / name)
 print("captured docs/screenshots/" + ", ".join(names))
 PY

@@ -1,5 +1,7 @@
 [![Source on GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/cjber/terraria-tweaks) [![Discord](https://img.shields.io/badge/help-Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/FpHugGxRJY)
 
+![Terraria Tweaks](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/media/header.png)
+
 Seven gameplay changes for Terraria in one mod, from dash i-frames and kept ammo effects to slippery Soapy Boots that ram enemies at speed. Every tweak has its own switch in one server-side config.
 
 ![A runner in Turbo Soapy Boots ramming a lathered zombie at dusk](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/docs/screenshots/slide-strike.png)
@@ -8,15 +10,13 @@ Seven gameplay changes for Terraria in one mod, from dash i-frames and kept ammo
 
 Run fast in Soapy Boots and the boots hit back. At 25 mph or faster, touching an enemy deals damage and knockback that grow with your speed: 10 damage at 25 mph, 28 at 40 mph and 40 at 50 mph. Each enemy can be struck once every 20 ticks, and a setting scales the damage from 0.5 to 2.0.
 
-The lead image shows a Turbo Soapy Boots runner at top speed launching a lathered zombie.
-
 ## Soap Bar and Lathered
 
 Craft 10 Soap Bars at a Work Bench from 5 Gel, 1 Silk and 1 Bottled Water, then throw them. The bar lathers the enemy it hits and every enemy within 64 pixels for 10 seconds. Lathered enemies take 25% more Slide Strike damage and twice the knockback.
 
-![Soap Bars bursting on a group of zombies in a forest](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/docs/screenshots/soap-bar.png)
+![A Soap Bar bursting on a group of zombies in a forest](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/docs/screenshots/soap-bar.png)
 
-A thrown Soap Bar bursts on the first zombie and lathers the two behind it.
+A thrown Soap Bar bursts on the middle zombie and lathers the two beside it.
 
 ## Soapy Boots
 
@@ -65,9 +65,9 @@ Reforging a Meowmere with the tier readout and chat announcement.
 
 List any vanilla or modded accessory in the config to give it the Lucky Horseshoe's luck and, if you want, its fall damage immunity. Grant every accessory covers the whole game, and an exclusion list skips the ones you do not want. Other mods can register accessories through `Mod.Call`: `AddAccessory`, `RemoveAccessory`, `GrantsLuck` and `GrantsFallImmunity`.
 
-![Hermes Boots in the inventory with the Lucky Horseshoe tooltip line](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/docs/screenshots/horseshoe-accessories.png)
+![Hermes Boots in the pack with the Lucky Horseshoe tooltip line](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/docs/screenshots/horseshoe-accessories.png)
 
-Hermes Boots with the added Lucky Horseshoe tooltip line.
+Hermes Boots in the pack with the added Lucky Horseshoe tooltip line.
 
 ## Greater Stink Potion
 

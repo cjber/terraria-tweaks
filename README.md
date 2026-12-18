@@ -1,4 +1,4 @@
-# Terraria Tweaks
+![Terraria Tweaks](media/header.png)
 
 Seven gameplay changes for Terraria in one mod, from dash i-frames and kept ammo effects to slippery Soapy Boots that ram enemies at speed. Every tweak has its own switch in one server-side config.
 
@@ -11,8 +11,8 @@ Seven gameplay changes for Terraria in one mod, from dash i-frames and kept ammo
 
 Requires tModLoader for Terraria 1.4.4.
 
-- **Release:** download `terraria-tweaks.tmod` from [Releases](https://github.com/cjber/terraria-tweaks/releases), copy it into your tModLoader `Mods` folder and enable **Terraria Tweaks** in Workshop > Manage Mods.
-- **From source:** clone this repo, install the .NET 8 SDK, run `scripts/gate.sh` (set `TML_DIR` if tModLoader is not at the default Steam path), then copy `dist/terraria-tweaks.tmod` into `Mods` and enable it.
+- **Release:** download `tweaks-for-terraria.tmod` from [Releases](https://github.com/cjber/terraria-tweaks/releases), copy it into your tModLoader `Mods` folder and enable **Terraria Tweaks** in Workshop > Manage Mods.
+- **From source:** clone this repo, install the .NET 8 SDK, run `scripts/gate.sh` (set `TML_DIR` if tModLoader is not at the default Steam path), then copy `dist/tweaks-for-terraria.tmod` into `Mods` and enable it.
 
 ## Quickstart
 
@@ -24,15 +24,13 @@ Requires tModLoader for Terraria 1.4.4.
 
 Run fast in Soapy Boots and the boots hit back. At 25 mph or faster, touching an enemy deals damage and knockback that grow with your speed: 10 damage at 25 mph, 28 at 40 mph and 40 at 50 mph. Each enemy can be struck once every 20 ticks, and a setting scales the damage from 0.5 to 2.0.
 
-The lead image shows a Turbo Soapy Boots runner at top speed launching a lathered zombie.
-
 ## Soap Bar and Lathered
 
 Craft 10 Soap Bars at a Work Bench from 5 Gel, 1 Silk and 1 Bottled Water, then throw them. The bar lathers the enemy it hits and every enemy within 64 pixels for 10 seconds. Lathered enemies take 25% more Slide Strike damage and twice the knockback.
 
-![Soap Bars bursting on a group of zombies in a forest](docs/screenshots/soap-bar.png)
+![A Soap Bar bursting on a group of zombies in a forest](docs/screenshots/soap-bar.png)
 
-A thrown Soap Bar bursts on the first zombie and lathers the two behind it.
+A thrown Soap Bar bursts on the middle zombie and lathers the two beside it.
 
 ## Soapy Boots
 
@@ -81,9 +79,9 @@ Reforging a Meowmere with the tier readout and chat announcement.
 
 List any vanilla or modded accessory in the config to give it the Lucky Horseshoe's luck and, if you want, its fall damage immunity. Grant every accessory covers the whole game, and an exclusion list skips the ones you do not want. Other mods can register accessories through `Mod.Call`: `AddAccessory`, `RemoveAccessory`, `GrantsLuck` and `GrantsFallImmunity`.
 
-![Hermes Boots in the inventory with the Lucky Horseshoe tooltip line](docs/screenshots/horseshoe-accessories.png)
+![Hermes Boots in the pack with the Lucky Horseshoe tooltip line](docs/screenshots/horseshoe-accessories.png)
 
-Hermes Boots with the added Lucky Horseshoe tooltip line.
+Hermes Boots in the pack with the added Lucky Horseshoe tooltip line.
 
 ## Greater Stink Potion
 
@@ -105,6 +103,10 @@ The full Galebound set with the breastplate tooltip.
 
 Each tweak has its own heading and switch under Settings > Mod Configuration > Terraria Tweaks. Turn off what you do not want; the rest keep working.
 
+![The Terraria Tweaks settings screen with feature sections](docs/screenshots/config.png)
+
+The grouped settings screen.
+
 ## Compatibility
 
 Built for tModLoader on Terraria 1.4.4. Works in singleplayer and multiplayer; install it on the host and every client. Settings are server-side, so the host's choices apply to everyone. The mod saves no world data, so worlds load after uninstalling it.
@@ -120,7 +122,7 @@ python3 scripts/make_art.py  # redraw the item, projectile and buff art
 python3 scripts/make_icon.py # rebuild the icons from the Soap Bar sprite
 ```
 
-The build needs a local tModLoader install (`TML_DIR` overrides the Steam path) and fails when missing. CI installs the pinned tModLoader from `scripts/tml-version.txt`, runs the gate and smoke check, and uploads `dist/terraria-tweaks.tmod`. The capture helper in `tests/capture/TerrariaTweaksCapture/` is test-only.
+The build needs a local tModLoader install (`TML_DIR` overrides the Steam path) and fails when missing. CI installs the pinned tModLoader from `scripts/tml-version.txt`, runs the gate and smoke check, and uploads `dist/tweaks-for-terraria.tmod`. The capture helper in `tests/capture/TweaksForTerrariaCapture/` is test-only.
 
 ## Support
 

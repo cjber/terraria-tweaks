@@ -104,9 +104,9 @@ def save(grid: list[str], path: Path, size: tuple[int, int]) -> None:
 
 
 def main() -> None:
-    save(ITEM, ROOT / "TerrariaTweaks/Content/Items/SoapBar.png", (24, 16))
-    save(PROJECTILE, ROOT / "TerrariaTweaks/Content/Projectiles/SoapBarProjectile.png", (14, 14))
-    save(BUFF, ROOT / "TerrariaTweaks/Content/Buffs/Lathered.png", (32, 32))
+    save(ITEM, ROOT / "TweaksForTerraria/Content/Items/SoapBar.png", (24, 16))
+    save(PROJECTILE, ROOT / "TweaksForTerraria/Content/Projectiles/SoapBarProjectile.png", (14, 14))
+    save(BUFF, ROOT / "TweaksForTerraria/Content/Buffs/Lathered.png", (32, 32))
     print("wrote Soap Bar, SoapBarProjectile and Lathered")
 
 

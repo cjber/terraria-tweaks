@@ -19,7 +19,7 @@
     {
       "file": "docs/screenshots/soap-bar.png",
       "title": "Soap Bar and Lathered",
-      "description": "A thrown Soap Bar bursts on the first zombie and lathers the two behind it."
+      "description": "A thrown Soap Bar bursts on the middle zombie and lathers the two beside it."
     },
     {
       "file": "docs/screenshots/soapy-boots.png",
@@ -44,7 +44,7 @@
     {
       "file": "docs/screenshots/horseshoe-accessories.png",
       "title": "Lucky Horseshoe on any accessory",
-      "description": "Hermes Boots listed in the config gain the Lucky Horseshoe tooltip line and its luck bonus."
+      "description": "Hermes Boots listed in the config gain the Lucky Horseshoe tooltip line, with its luck and fall damage immunity."
     },
     {
       "file": "docs/screenshots/greater-stink-potion.png",

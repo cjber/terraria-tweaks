@@ -15,12 +15,12 @@ if [[ ! -f $tml/tMLMod.targets || ! -f $tml/tModLoader.dll ]]; then
 fi
 # Package into a repo-local save directory so the build never writes to your own tModLoader data.
 save=$PWD/.tml-save
-dotnet build TerrariaTweaks/TerrariaTweaks.csproj -p:TmlDir="$tml" "-p:ExtraBuildModFlags=-tmlsavedirectory $save"
-tmod="$save/Mods/TerrariaTweaks.tmod"
+dotnet build TweaksForTerraria/TweaksForTerraria.csproj -p:TmlDir="$tml" "-p:ExtraBuildModFlags=-tmlsavedirectory $save"
+tmod="$save/Mods/TweaksForTerraria.tmod"
 if [[ ! -f $tmod ]]; then
-  echo "TerrariaTweaks.tmod was not produced at $tmod" >&2
+  echo "TweaksForTerraria.tmod was not produced at $tmod" >&2
   exit 1
 fi
 mkdir -p dist
-cp "$tmod" dist/terraria-tweaks.tmod
-echo "packaged dist/terraria-tweaks.tmod"
+cp "$tmod" dist/tweaks-for-terraria.tmod
+echo "packaged dist/tweaks-for-terraria.tmod"

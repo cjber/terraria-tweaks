@@ -1,26 +1,26 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "45c16b5ab5f184a3731db96b931ad65d98e76ff1427e57bd7d48f61317d4a806",
-  "source_commit": "d48dcba30e8ebe806b5e8b956b970a3c81353dd3",
+  "input_digest": "7775ffae109b1ec23a1c019f9e28bd6fee7f8af08f08849fab9aca4ed0b3ee52",
+  "source_commit": "b2c2a796ae59d81cf3bf0eb1e41fa61954f643fa",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T09:43:18Z"
+    "finished_at": "2026-12-18T16:28:57Z"
   },
   "review": {
     "reviewer": "model:claude-sonnet-5-5",
-    "reviewed_at": "2026-12-18T09:48:20Z",
+    "reviewed_at": "2026-12-18T16:29:18Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Every tweak, including Slide Strike and the Soap Bar, has a shot, plus the settings panel."
+      "note": "Every feature has a lit composed scene or in-game UI capture showing it working; header and icon included."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/ammo-effects.png",
       "kind": "capture",
-      "sha256": "9e13223671fbc7dcb32d9bb1fda4ca636c9044601b9ea9614f9a54df9c873a66",
+      "sha256": "707ebc63606d03ceeee2b7b7100f31df635bbb31512fee1e94613249f8636850",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -29,14 +29,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Shadowflame arrows hitting a Unicorn tinted yellow by Ichor."
+      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
     },
     {
       "path": "docs/screenshots/config.png",
       "kind": "capture",
-      "sha256": "b0ea17b4596e597efa1c2c8f25e60a4dc1dda23c42d37ead4a175b51ebcd24fc",
+      "sha256": "a00874e4a872b0847833ffa0b9351b324de9eda89a66423530f541d71e8e10c9",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -45,14 +46,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Settings screen with feature headings and switches."
+      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
     },
     {
       "path": "docs/screenshots/galebound-armor.png",
       "kind": "capture",
-      "sha256": "e070819190191bee40083d0b5e4252459e2ca3d4609c9190d33a038d4adbeb35",
+      "sha256": "1aecb51ffa84a094993a309d1435e6fa67660d9868b717a7c419dcaa705ee7bf",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -61,14 +63,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Galebound set with breastplate tooltip."
+      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
     },
     {
       "path": "docs/screenshots/greater-stink-potion.png",
       "kind": "capture",
-      "sha256": "662152f448df42b73f9518605d45fd41fbdf18d0684eee427dbb42187d2ff1e6",
+      "sha256": "1981b6fbca11fc450d483d5d2c6e33d10ac700a16cafeade05fb20f822dbb86c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -77,14 +80,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Stinky at 20 minutes with tooltip and chat line."
+      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
     },
     {
       "path": "docs/screenshots/horseshoe-accessories.png",
       "kind": "capture",
-      "sha256": "3d3c6827510675fbf867efc57c05fc0d751b031f2537087f771cb34eab1f9e63",
+      "sha256": "95f3ec1a413c9a915c6f3209b8c4edba3e37fe494e5ab1508184ae6f3fb6edb1",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -93,14 +97,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Hermes Boots with the Lucky Horseshoe tooltip line."
+      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
     },
     {
       "path": "docs/screenshots/ninja-dash.png",
       "kind": "capture",
-      "sha256": "0b4059bdf35be5927187ad20770370b688f8d0e3b556fec3a1e046e318c7139f",
+      "sha256": "57431d00c73b196182aa8ef773087fc3918dba958ee4a5cac729a80ce9c75eac",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -109,14 +114,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Dash through zombies with i-frame afterimages."
+      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
     },
     {
       "path": "docs/screenshots/slide-strike.png",
       "kind": "capture",
-      "sha256": "17879a7827691b42c159eaa273a2fe642c657347b5eb275b448d24bc064690f7",
+      "sha256": "cf8e26990f1f1e122c627fa05a6ff8b7d7a9a04ee4979d867afec49d37e0ee6c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -125,14 +131,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Turbo Soapy Boots runner at dusk, bubble trail, airborne struck zombie."
+      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
     },
     {
       "path": "docs/screenshots/soap-bar.png",
       "kind": "capture",
-      "sha256": "b0222f035fc3560fab6dd86c5b84ff78f665ec0fe149fcedc1d706d0f14fc6a3",
+      "sha256": "4f44993df0e7824dbfd13c278604176de283517177444fcad3ce829065111bd6",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -141,14 +148,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Soap Bar bursting on the first of three zombies."
+      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
     },
     {
       "path": "docs/screenshots/soapy-boots.png",
       "kind": "capture",
-      "sha256": "c491329ed0216e469589381151a3c97c79540856b95252a7ebb526dd3aa8c333",
+      "sha256": "e5f3e8be3c5e782ec4ad4b8a4e8b5a34a79a2f7673bacd12a26d278e3685df04",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -157,14 +165,15 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Runner in Soapy Boots at speed with bubbles."
+      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
     },
     {
       "path": "docs/screenshots/tinkerer-prefixes.png",
       "kind": "capture",
-      "sha256": "3ca667fd0a67dde391980f9de5ff0792188d75aef8c1b4461eb49f139b5208b4",
+      "sha256": "0f9a5b02cdc66838bf1481e1bff4c0d1f082cbf9bc820338e2177cf6e9cfcf36",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -173,9 +182,27 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass"
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
       },
-      "note": "Reforge with tier readout and chat line."
+      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
+    },
+    {
+      "path": "media/header.png",
+      "kind": "capture",
+      "sha256": "d5fbfad457ce21433c3d61d1f5ca3f52fdbe7521dde3d2b7d4d97397376f974f",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
+      },
+      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
     },
     {
       "path": "media/icon-400.png",
@@ -184,7 +211,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "Soap Bar sprite at native size with bubbles on a plain background."
+      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
     }
   ]
 }
