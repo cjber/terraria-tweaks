@@ -16,7 +16,7 @@ Craft 10 Soap Bars at a Work Bench from 5 Gel, 1 Silk and 1 Bottled Water, then 
 
 ![A Soap Bar bursting on a group of zombies in a forest](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/docs/screenshots/soap-bar.png)
 
-A thrown Soap Bar bursts on the middle zombie and lathers the two beside it.
+A thrown Soap Bar bursts on the first zombie and lathers the two behind it.
 
 ## Soapy Boots
 
