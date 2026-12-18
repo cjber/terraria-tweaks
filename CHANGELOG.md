@@ -14,7 +14,7 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 - Soapy Boots bubbles now stay visible in open air instead of vanishing the moment they spawn.
 - Soapy Boots bubbles and the slide splash now appear while running and sliding on the ground.
-- The Soapy Boots trail is now a larger cluster of soap bubbles of mixed sizes, so it reads clearly at speed.
+- The Soapy Boots trail is now a denser stream of larger blue and white bubbles, so it reads clearly at speed.
 
 ### Changed
 

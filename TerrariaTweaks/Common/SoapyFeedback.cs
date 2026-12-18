@@ -20,7 +20,7 @@ public struct SoapyFeedback
     public const float MinSlideSpeed = 1.0f;
     public const float MinRunSpeed = 4.0f;
     public const int SlideInterval = 4;
-    public const int RunInterval = 7;
+    public const int RunInterval = 3;
 
     private bool sliding;
     private int slideTicks;
