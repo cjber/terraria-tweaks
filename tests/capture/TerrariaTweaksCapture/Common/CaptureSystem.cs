@@ -518,7 +518,7 @@ public class CaptureSystem : ModSystem
         int bubbles = 0;
         foreach (Dust dust in Main.dust)
         {
-            if (dust.active && dust.type == DustID.TintableDust && InFrame(dust.position, 0f))
+            if (dust.active && dust.type is DustID.BubbleBurst_Blue or DustID.BubbleBurst_White && InFrame(dust.position, 0f))
                 bubbles++;
         }
         return timer > 30 && player.velocity.X >= 7.9f && player.velocity.Y == 0f && bubbles >= 8;

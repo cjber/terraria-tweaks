@@ -102,7 +102,7 @@ public sealed class SoapyPlayer : ModPlayer
 
     private void SpawnBubble()
     {
-        // A small cluster of pale blue bubbles of mixed sizes that drift up and back from the heel.
+        // A small cluster of blue and white soap bubbles of mixed sizes that drift up and back from the heel.
         for (int i = 0; i < 3; i++)
         {
             Vector2 position = new(Player.Center.X - Player.direction * (4f + 5f * i), Player.Bottom.Y - 6f - 4f * i);
@@ -110,12 +110,12 @@ public sealed class SoapyPlayer : ModPlayer
                 position,
                 8,
                 8,
-                DustID.TintableDust,
+                i == 1 ? DustID.BubbleBurst_White : DustID.BubbleBurst_Blue,
                 -Player.velocity.X * 0.1f,
                 -0.5f - 0.3f * i,
-                70,
-                new Color(170, 225, 255),
-                1.5f + 0.4f * i);
+                0,
+                default,
+                1.4f + 0.4f * i);
             dust.noGravity = true;
         }
     }
