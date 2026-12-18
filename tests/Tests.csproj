@@ -7,6 +7,7 @@
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="capture/**" />
     <Compile Include="../TerrariaTweaks/Common/DashIFrames.cs" Link="DashIFrames.cs" />
     <Compile Include="../TerrariaTweaks/Common/AmmoEffectTable.cs" Link="AmmoEffectTable.cs" />
     <Compile Include="../TerrariaTweaks/Common/PrefixProgression.cs" Link="PrefixProgression.cs" />

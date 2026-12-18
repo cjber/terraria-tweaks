@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the Terraria Tweaks icons from a hand-placed pixel grid.
+"""Rebuild the Terraria Tweaks icons from a pixel grid.
 
 The 40x40 grid is the native drawing. icon.png is a 2x nearest-neighbour copy, media/icon-400.png
 is a 10x nearest-neighbour copy, and icon_small.png is the central 30x30 crop at native scale.
@@ -22,38 +22,51 @@ PALETTE = {
     ".": BACKGROUND,
 }
 
-# A 30x30 upright open-ended wrench with a wrapped grip, centred in a 40x40 plain background.
-OBJECT = [
-    "..............................",
-    "..............................",
-    "......KKKK........KKKK........",
-    ".....KLLMMK......KMMDDK.......",
-    ".....KLMMMDK....KMMDDDK.......",
-    ".....KLMMMDK....KMMDDDK.......",
-    ".....KLMMMDK....KMMDDDK.......",
-    ".....KLMMDKKKKKKKMMDDDK.......",
-    ".....KLMMMMMMMMMMMMMDDK.......",
-    "......KMMMMMMMMMMMMMDDK.......",
-    ".......KKMMMMMMMMMMDKK........",
-    "........KKLMMMMMMMMDKK........",
-    ".........KLLMMMMMMMMK.........",
-    "..........KLLMMMMMMK..........",
-    "..........KLLMMMMMDK..........",
-    "..........KLLMMMMMDK..........",
-    "..........KLLMMMMMDK..........",
-    "..........KVVWWWWWK...........",
-    "..........KVVWWWWWK...........",
-    "..........KVVWWWWwK...........",
-    "..........KVWWWWwwK...........",
-    "..........KVWWWWwwK...........",
-    "..........KWWWWWwwK...........",
-    "..........KWWWWwwwK...........",
-    "..........KWWWWwwwK...........",
-    "...........KWWwwwK............",
-    "............KKKKK.............",
-    "..............................",
-    "..............................",
-]
+# A 30x30 diagonal spanner: a wrapped wooden grip running to an open-ended steel head, centred in a
+# 40x40 plain background. The grid is composed from filled shapes, then outlined one pixel wide.
+SIZE = 30
+HANDLE_FROM = (5.5, 24.5)
+HANDLE_TO = (17.0, 13.0)
+HEAD_LENGTH = 8.0
+HEAD_HALF_WIDTH = 5.0
+JAW_HALF_WIDTH = 3.0
+JAW_DEPTH = 5.5
+
+
+def _object() -> list[str]:
+    ax, ay = HANDLE_FROM
+    bx, by = HANDLE_TO
+    dx, dy = bx - ax, by - ay
+    length = (dx * dx + dy * dy) ** 0.5
+    ux, uy = dx / length, dy / length
+    grid = [["."] * SIZE for _ in range(SIZE)]
+    for y in range(SIZE):
+        for x in range(SIZE):
+            px, py = x + 0.5 - ax, y + 0.5 - ay
+            along = px * ux + py * uy
+            across = -px * uy + py * ux
+            if -1.5 <= along <= length and abs(across) <= 2.4:
+                # Wood grip: highlight on one edge, shadow on the other.
+                grid[y][x] = "V" if across < -1.0 else ("w" if across > 1.0 else "W")
+            if length - 1.0 <= along <= length + HEAD_LENGTH and abs(across) <= HEAD_HALF_WIDTH:
+                if abs(across) > HEAD_HALF_WIDTH - 1.2 and along > length + HEAD_LENGTH - 1.2:
+                    continue  # round off the jaw tips
+                if along > length + HEAD_LENGTH - JAW_DEPTH and abs(across) < JAW_HALF_WIDTH:
+                    grid[y][x] = "."
+                else:
+                    grid[y][x] = "L" if across < -2.0 else ("D" if across > 2.0 else "M")
+    outline = [row[:] for row in grid]
+    for y in range(SIZE):
+        for x in range(SIZE):
+            if grid[y][x] != ".":
+                continue
+            for ny, nx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
+                if 0 <= ny < SIZE and 0 <= nx < SIZE and grid[ny][nx] != ".":
+                    outline[y][x] = "K"
+    return ["".join(row) for row in outline]
+
+
+OBJECT = _object()
 
 
 def build() -> Image.Image:

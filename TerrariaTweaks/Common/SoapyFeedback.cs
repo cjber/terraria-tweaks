@@ -20,7 +20,7 @@ public struct SoapyFeedback
     public const float MinSlideSpeed = 1.0f;
     public const float MinRunSpeed = 4.0f;
     public const int SlideInterval = 4;
-    public const int RunInterval = 7;
+    public const int RunInterval = 3;
 
     private bool sliding;
     private int slideTicks;
@@ -29,7 +29,7 @@ public struct SoapyFeedback
     /// <summary>
     /// Returns the effect to show for this tick. Releasing the keys at speed starts a slide with a
     /// splash, then drops bubbles every few ticks; holding a direction above the run threshold drops
-    /// a bubble on a slower interval. Effects off, airborne or slow movement clear the state.
+    /// a bubble on a faster interval. Effects off, airborne or slow movement clear the state.
     /// </summary>
     public SoapyEffect Advance(float velocityX, int direction, bool enabled, bool grounded)
     {

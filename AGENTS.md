@@ -2,7 +2,7 @@
 
 tModLoader (Terraria) mod. Terraria Tweaks bundles seven switchable gameplay tweaks: Master Ninja Gear dash i-frames, preserved ammo effects on converted shots, tiered Goblin Tinkerer reforges, Lucky Horseshoe accessories, the Greater Stink Potion, the optional Galebound ranger armor set and slippery Soapy Boots.
 
-Mod sources live in `TerrariaTweaks/`. Terraria-free rules live in `TerrariaTweaks/Common/` and are tested by `tests/` (a console project). One server-side `TweaksConfig` in `Common/TweaksConfig.cs` holds every setting, grouped with `[Header]` sections. The test-only capture helper lives in `capture/TerrariaTweaksCapture/` and is not shipped.
+Mod sources live in `TerrariaTweaks/`. Terraria-free rules live in `TerrariaTweaks/Common/` and are tested by `tests/` (a console project). One server-side `TweaksConfig` in `Common/TweaksConfig.cs` holds every setting, grouped with `[Header]` sections. The test-only capture helper lives in `tests/capture/TerrariaTweaksCapture/` and is not shipped.
 
 ## Commands
 
@@ -11,7 +11,7 @@ Mod sources live in `TerrariaTweaks/`. Terraria-free rules live in `TerrariaTwea
 - Tests only: `dotnet run --project tests`.
 - Load smoke: `scripts/smoke.sh` after the gate (headless server on a small world, running the `TERRARIA_TWEAKS_TEST=1` checks in `TweaksTestSystem`).
 - Captures: `scripts/capture.sh` after the gate (Xvfb client with the helper mod on a fresh fixed-seed world; writes `docs/screenshots/`).
-- Icon: `python3 scripts/make_icon.py` (rebuilds the three icons from the hand-placed pixel grid).
+- Icon: `python3 scripts/make_icon.py` (rebuilds the three icons from its pixel grid).
 - Release: push a signed `vX.Y.Z` tag on `main` matching `TerrariaTweaks/build.txt`; `release.yml` checks the tag, builds with the tModLoader pinned in `scripts/tml-version.txt` and attaches the `.tmod` and CHANGELOG notes to the GitHub release. Publish to the Steam Workshop from tModLoader's Mod Sources menu.
 
 ## Conventions

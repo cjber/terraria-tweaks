@@ -86,7 +86,7 @@ public sealed class SoapyPlayer : ModPlayer
             Player.velocity.X,
             direction,
             effectsEnabled,
-            Player.velocity.Y == 0f);
+            Player.oldVelocity.Y == 0f);
         switch (effect)
         {
             case SoapyEffect.SlideStart:
@@ -102,17 +102,21 @@ public sealed class SoapyPlayer : ModPlayer
 
     private void SpawnBubble()
     {
-        Vector2 position = new(Player.Center.X - Player.direction * 4f, Player.Bottom.Y - 4f);
-        Dust dust = Dust.NewDustDirect(
-            position,
-            8,
-            8,
-            DustID.BreatheBubble,
-            -Player.velocity.X * 0.12f,
-            -0.4f,
-            0,
-            Color.White,
-            0.8f);
-        dust.noGravity = true;
+        // A cluster of blue and white soap bubbles of mixed sizes that drift up and back from the heel.
+        for (int i = 0; i < 4; i++)
+        {
+            Vector2 position = new(Player.Center.X - Player.direction * (2f + 6f * i), Player.Bottom.Y - 8f - 6f * i);
+            Dust dust = Dust.NewDustDirect(
+                position,
+                8,
+                8,
+                i % 2 == 1 ? DustID.BubbleBurst_White : DustID.BubbleBurst_Blue,
+                -Player.velocity.X * 0.12f,
+                -0.5f - 0.3f * i,
+                0,
+                default,
+                2f + 0.5f * i);
+            dust.noGravity = true;
+        }
     }
 }

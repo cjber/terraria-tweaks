@@ -5,9 +5,9 @@ Seven gameplay changes for [tModLoader](https://tmodloader.net) on Terraria 1.4.
 [![CI](https://github.com/cjber/terraria-tweaks/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/terraria-tweaks/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/terraria-tweaks)](https://github.com/cjber/terraria-tweaks/releases)
 
-![Shadowflame Bow firing an Ichor Arrow at a zombie with Ichor applied](docs/screenshots/ammo-effects.png)
+![Shadowflame Bow firing Ichor Arrows at a Unicorn in the Hallow](docs/screenshots/ammo-effects.png)
 
-A Shadowflame Bow firing an Ichor Arrow at a zombie, with Ichor applied.
+A Shadowflame Bow turns Ichor Arrows into Shadowflame arrows, and they still apply Ichor, tinting the Unicorn yellow.
 
 ## Install
 
@@ -27,6 +27,10 @@ Requires tModLoader for Terraria 1.4.4.
 The grouped settings screen.
 
 ## Master Ninja Gear dash i-frames
+
+![Ninja gear dash passing through a row of zombies while flickering](docs/screenshots/ninja-dash.png)
+
+A Master Ninja Gear dash through a row of zombies: the player flickers with i-frames and takes no damage.
 
 The Master Ninja Gear dash grants invincibility frames from its first frame. Enemy contact, projectiles and other damage do nothing during the window, and the player flickers like after any other hit. The window is 20 ticks by default, set from 5 to 60 ticks (60 ticks is one second).
 
@@ -49,7 +53,7 @@ Goblin Tinkerer reforges roll from a pool that opens with world progression. A f
 
 A readout beside the reforge menu shows the tier and available vanilla prefix count, and chat announces the first opening at a new tier. Only Goblin Tinkerer reforge rolls are filtered; natural loot rolls and other paths stay vanilla. Prefixes from other mods are allowed by default.
 
-![Reforging a Meowmere at the Goblin Tinkerer with the tier readout](docs/screenshots/tinkerer-prefixes.png)
+![Reforging a Meowmere at the Goblin Tinkerer with the tier readout and chat announcement](docs/screenshots/tinkerer-prefixes.png)
 
 Reforging a Meowmere at the Goblin Tinkerer with the tier readout and chat announcement.
 
@@ -94,6 +98,10 @@ The full Galebound set with a Vortex Beater and the breastplate tooltip.
 
 ## Soapy Boots
 
+![A runner in Soapy Boots at speed leaving a trail of bubbles](docs/screenshots/soapy-boots.png)
+
+Soapy Boots at speed, with the bubble trail behind.
+
 Slippery, momentum-driven boots. You start from a standstill, build up to top speed over a couple of seconds and keep sliding when you let go of the movement keys. Craft **Soapy Boots** at a Work Bench from 15 Gel, 5 Silk and 1 Bottled Water, equip them in an accessory slot and hold left or right; the Stopwatch shows your speed.
 
 | Accessory | Top speed | Acceleration | Braking | How it feels |
@@ -122,6 +130,6 @@ scripts/capture.sh           # Xvfb client captures on a fresh fixed-seed world
 python3 scripts/make_icon.py # rebuild the icons from the pixel grid
 ```
 
-The build needs a local tModLoader install (`TML_DIR` overrides the Steam path) and fails when missing. CI installs the pinned tModLoader from `scripts/tml-version.txt`, runs the gate and smoke check, and uploads `dist/terraria-tweaks.tmod`. The capture helper in `capture/TerrariaTweaksCapture/` is test-only.
+The build needs a local tModLoader install (`TML_DIR` overrides the Steam path) and fails when missing. CI installs the pinned tModLoader from `scripts/tml-version.txt`, runs the gate and smoke check, and uploads `dist/terraria-tweaks.tmod`. The capture helper in `tests/capture/TerrariaTweaksCapture/` is test-only.
 
 See [CONTRIBUTING](https://github.com/cjber/.github/blob/main/CONTRIBUTING.md) and [SECURITY](https://github.com/cjber/.github/blob/main/SECURITY.md). Licensed under [MIT](LICENSE).

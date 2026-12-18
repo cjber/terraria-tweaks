@@ -1,6 +1,55 @@
 {
   "name": "Terraria Tweaks",
   "summary": "Seven switchable gameplay tweaks in one mod: dash i-frames, converted ammo effects, tiered Goblin Tinkerer reforges, Lucky Horseshoe accessories, the Greater Stink Potion, the optional Galebound ranger armor set and Soapy Boots.",
-  "categories": ["Gameplay", "Utility", "Quality of Life", "Equipment"],
-  "game_versions": ["1.4.4"]
+  "categories": [
+    "Gameplay",
+    "Utility",
+    "Quality of Life",
+    "Equipment"
+  ],
+  "game_versions": [
+    "1.4.4"
+  ],
+  "gallery": [
+    {
+      "file": "docs/screenshots/ammo-effects.png",
+      "title": "Shadowflame arrows that apply Ichor",
+      "description": "A Shadowflame Bow turns Ichor Arrows into Shadowflame arrows, and they still apply Ichor, tinting the Unicorn yellow."
+    },
+    {
+      "file": "docs/screenshots/ninja-dash.png",
+      "title": "Master Ninja Gear dash i-frames",
+      "description": "A Master Ninja Gear dash passes straight through a row of zombies, flickering with invincibility frames and taking no damage."
+    },
+    {
+      "file": "docs/screenshots/soapy-boots.png",
+      "title": "Soapy Boots at speed",
+      "description": "Soapy Boots leave a trail of bubbles as you run."
+    },
+    {
+      "file": "docs/screenshots/tinkerer-prefixes.png",
+      "title": "Goblin Tinkerer prefix tiers",
+      "description": "Reforging a Meowmere at the Goblin Tinkerer, with the tier readout beside the menu and the chat announcement below."
+    },
+    {
+      "file": "docs/screenshots/horseshoe-accessories.png",
+      "title": "Lucky Horseshoe on any accessory",
+      "description": "Hermes Boots listed in the config gain the Lucky Horseshoe tooltip line and its luck bonus."
+    },
+    {
+      "file": "docs/screenshots/greater-stink-potion.png",
+      "title": "Greater Stink Potion",
+      "description": "Drinking Greater Stink Potions stacks Stinky to 20 minutes, and the buff tooltip shows the time left and the cap."
+    },
+    {
+      "file": "docs/screenshots/galebound-armor.png",
+      "title": "Galebound ranger armor",
+      "description": "The full Galebound set worn with the breastplate tooltip showing the set bonus, with no stealth mode."
+    },
+    {
+      "file": "docs/screenshots/config.png",
+      "title": "One config for every tweak",
+      "description": "Each tweak has its own section in Settings > Mod Configuration > Terraria Tweaks."
+    }
+  ]
 }

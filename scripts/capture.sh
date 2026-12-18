@@ -17,9 +17,13 @@ if [[ ! -f dist/terraria-tweaks.tmod ]]; then
   echo "dist/terraria-tweaks.tmod not found: run scripts/gate.sh first" >&2
   exit 1
 fi
+if [[ -n $(find TerrariaTweaks -type f -newer dist/terraria-tweaks.tmod ! -path '*/bin/*' ! -path '*/obj/*' -print -quit) ]]; then
+  echo "dist/terraria-tweaks.tmod is older than the mod sources: run scripts/gate.sh first" >&2
+  exit 1
+fi
 
 
-shots=(ammo-effects tinkerer-prefixes horseshoe-accessories greater-stink-potion galebound-armor config)
+shots=(ammo-effects ninja-dash soapy-boots tinkerer-prefixes horseshoe-accessories greater-stink-potion galebound-armor config)
 save=$PWD/.cache/capture
 out=$save/out
 build_dir=$PWD/.build/TerrariaTweaksCapture
@@ -40,7 +44,7 @@ rm "$run_tml/tModLoader.dll"
 cp "$tml/tModLoader.dll" "$run_tml/tModLoader.dll"
 
 # Build the test-only capture helper mod into the capture save; it is never part of dist/.
-dotnet build capture/TerrariaTweaksCapture/TerrariaTweaksCapture.csproj -c Debug \
+dotnet build tests/capture/TerrariaTweaksCapture/TerrariaTweaksCapture.csproj -c Debug \
   -p:UseSharedCompilation=false -p:TmlDir="$tml" "-p:ExtraBuildModFlags=-tmlsavedirectory $save" > "$save/helper-build.log" 2>&1 || {
   tail -n 60 "$save/helper-build.log" >&2
   exit 1
@@ -67,19 +71,52 @@ cat > "$save/config.json" <<'EOF'
   "ShowItemText": true,
   "SeenFirstLaunchModderWelcomeMessage": true,
   "ShowFirstLaunchWelcomeMessage": false,
-  "BetaUpgradeWelcomed144": true
+  "BetaUpgradeWelcomed144": true,
+  "LastLaunchedTModLoaderVersion": "2026.10.3.1"
 }
 EOF
 ln -sfn "$HOME/.local/share/Steam/linux64" "$save/home/.steam/sdk64"
 
 export LD_LIBRARY_PATH="$tml/Libraries/Native/Linux${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
-# tModLoader's client needs a running Steam client. Start a temporary headless one on its own Xvfb
-# when none is running, and stop only the processes started here.
 steam_display=
 steam_xvfb_pid=
 steam_start_pid=
 started_steam=0
+gen_pid=
+client_pid=
+cleanup() {
+  set +e
+  trap - EXIT
+  if [[ -n ${gen_pid:-} ]] && kill -0 "$gen_pid" 2>/dev/null; then
+    kill "$gen_pid" 2>/dev/null
+    wait "$gen_pid" 2>/dev/null
+  fi
+  if [[ -n ${client_pid:-} ]]; then
+    kill -TERM -- -"$client_pid" 2>/dev/null || true
+    sleep 2
+    kill -KILL -- -"$client_pid" 2>/dev/null || true
+  fi
+  if (( started_steam )); then
+    DISPLAY=":$steam_display" steam -shutdown >/dev/null 2>&1 || true
+    sleep 4
+    if [[ -n ${steam_start_pid:-} ]]; then
+      kill -TERM -- -"$steam_start_pid" 2>/dev/null || true
+      sleep 2
+      kill -KILL -- -"$steam_start_pid" 2>/dev/null || true
+    fi
+    if [[ -n ${steam_xvfb_pid:-} ]] && kill -0 "$steam_xvfb_pid" 2>/dev/null; then
+      kill "$steam_xvfb_pid" 2>/dev/null || true
+      wait "$steam_xvfb_pid" 2>/dev/null || true
+    fi
+  fi
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+# tModLoader's client needs a running Steam client. Start a temporary headless one on its own Xvfb
+# when none is running, and stop only the processes started here.
 if ! ps -eo comm= | grep -qx steamwebhelper; then
   started_steam=1
   for n in $(seq 150 199); do
@@ -113,41 +150,6 @@ if ! ps -eo comm= | grep -qx steamwebhelper; then
   fi
 fi
 
-client_pid=
-gen_pid=
-cleanup() {
-  set +e
-  trap - EXIT INT TERM
-  if [[ -n ${gen_pid:-} ]] && kill -0 "$gen_pid" 2>/dev/null; then
-    kill "$gen_pid" 2>/dev/null
-    wait "$gen_pid" 2>/dev/null
-  fi
-  if [[ -n ${client_pid:-} ]]; then
-    for _ in 1 2 3; do
-      kill -0 "$client_pid" 2>/dev/null || break
-      sleep 1
-    done
-    kill -- -"$client_pid" 2>/dev/null
-    kill "$client_pid" 2>/dev/null
-    sleep 1
-    kill -9 -- -"$client_pid" 2>/dev/null
-    wait "$client_pid" 2>/dev/null
-  fi
-  if (( started_steam )); then
-    DISPLAY=":$steam_display" steam -shutdown >/dev/null 2>&1 || true
-    sleep 4
-    if [[ -n ${steam_start_pid:-} ]]; then
-      kill -TERM -- -"$steam_start_pid" 2>/dev/null || true
-      sleep 2
-      kill -KILL -- -"$steam_start_pid" 2>/dev/null || true
-    fi
-    if [[ -n ${steam_xvfb_pid:-} ]] && kill -0 "$steam_xvfb_pid" 2>/dev/null; then
-      kill "$steam_xvfb_pid" 2>/dev/null || true
-      wait "$steam_xvfb_pid" 2>/dev/null || true
-    fi
-  fi
-}
-trap cleanup EXIT INT TERM
 
 # Generate a fresh small world on a dedicated server so the client opens the same fixed scene.
 genlog=$save/gen.log
@@ -190,12 +192,20 @@ export CAPTURE_SAVE="$save" CAPTURE_TML="$run_tml"
 export CAPTURE_WORLD="$world" CAPTURE_OUT="$out"
 clientlog=$run_tml/tModLoader-Logs/client.log
 
+# The client must run on the 1600x900 Xvfb: the offscreen driver or another mode photographs a cropped, black frame.
+display_ok() {
+  ! grep -q 'SDL Video Diver: offscreen' "$clientlog" 2>/dev/null &&
+    grep -q 'DisplayMode: {{Width:1600 Height:900' "$clientlog" 2>/dev/null
+}
+
 run_client() {
   local logfile=$1
   local player_only=$2
-  rm -f "$clientlog"
   export CAPTURE_PLAYER_ONLY="$player_only"
-  timeout 300 xvfb-run -a -s "-screen 0 1600x900x24 -nolisten tcp" bash -c '
+  local attempt
+  for attempt in 1 2; do
+  rm -f "$clientlog"
+  setsid timeout "${CAPTURE_CLIENT_TIMEOUT:-900}" xvfb-run -n $((300 + RANDOM % 600)) -a -s "-screen 0 1600x900x24 -nolisten tcp" bash -c '
     export HOME="$CAPTURE_SAVE/home"
     export XDG_DATA_HOME="$CAPTURE_SAVE/home/.local/share"
     export XDG_CONFIG_HOME="$CAPTURE_SAVE/home/.config"
@@ -215,7 +225,26 @@ run_client() {
         -tmlsavedirectory "$CAPTURE_SAVE" -modpath "$CAPTURE_SAVE/Mods" \
         -skipselect "Capture:$CAPTURE_WORLD"
     fi
-  ' > "$logfile" 2>&1 || true
+  ' > "$logfile" 2>&1 &
+  client_pid=$!
+  # An Xvfb that died under the client leaves tModLoader on the offscreen driver and never loads mods: retry once.
+  while kill -0 "$client_pid" 2>/dev/null; do
+    if grep -q 'SDL Video Diver: offscreen' "$clientlog" 2>/dev/null; then
+      kill -TERM -- -"$client_pid" 2>/dev/null || true
+      sleep 2
+      kill -KILL -- -"$client_pid" 2>/dev/null || true
+      break
+    fi
+    sleep 2
+  done
+  wait "$client_pid" 2>/dev/null || true
+  client_pid=
+  display_ok && break
+  done
+  if ! display_ok; then
+    echo "the client never got a 1600x900 X display" >&2
+    exit 1
+  fi
   if grep -q 'TERRARIA_TWEAKS_CAPTURE FAIL' "$clientlog" 2>/dev/null; then
     echo "capture mode reported a failure" >&2
     grep 'TERRARIA_TWEAKS_CAPTURE' "$clientlog" >&2 || true
@@ -232,7 +261,6 @@ run_client() {
 # First client pass creates the Capture player at PostSetupContent, then exits from the main menu.
 run_client "$save/player.stdout.log" 1
 run_client "$save/client.stdout.log" 0
-trap - EXIT INT TERM
 
 for shot in "${shots[@]}"; do
   if [[ ! -s "$out/$shot.png" ]]; then
@@ -251,6 +279,8 @@ out = Path(sys.argv[1])
 dest = Path("docs/screenshots")
 names = [
     "ammo-effects.png",
+    "ninja-dash.png",
+    "soapy-boots.png",
     "tinkerer-prefixes.png",
     "horseshoe-accessories.png",
     "greater-stink-potion.png",
@@ -269,12 +299,25 @@ for name in names:
     stat = ImageStat.Stat(im)
     mean = sum(stat.mean) / 3.0
     spread = max(stat.stddev)
-    print(f"{name}: {w}x{h} mean={mean:.1f} spread={spread:.1f}")
+    pixels = list(im.resize((160, 90)).getdata())
+    dark = sum(1 for r, g, b in pixels if (r + g + b) / 3.0 < 20) / len(pixels)
+    print(f"{name}: {w}x{h} mean={mean:.1f} spread={spread:.1f} dark={dark:.2f}")
     if w != 1600 or h != 900:
         print(f"  rejected: expected 1600x900, got {im.size}", file=sys.stderr)
         failed = True
-    if mean < 45.0 or spread < 20.0:
+    # The indoor inventory shots are deliberately dim, so only near-black or flat frames count as blank.
+    if mean < 30.0 or spread < 20.0:
         print("  rejected: dark or blank", file=sys.stderr)
+        failed = True
+    quadrants = [im.crop((x, y, x + w // 2, y + h // 2)) for x in (0, w // 2) for y in (0, h // 2)]
+    for quadrant in quadrants:
+        flat = list(quadrant.getdata())
+        black = sum(1 for r, g, b in flat if r + g + b <= 6) / len(flat)
+        if black > 0.6:
+            print(f"  rejected: a quadrant is {black:.0%} pure black", file=sys.stderr)
+            failed = True
+    if dark > 0.15:
+        print(f"  rejected: more than 15 percent dark pixels ({dark:.2f})", file=sys.stderr)
         failed = True
 if failed:
     sys.exit(1)
