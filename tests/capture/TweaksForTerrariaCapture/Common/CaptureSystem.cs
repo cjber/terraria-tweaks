@@ -352,9 +352,9 @@ public class CaptureSystem : ModSystem
                 Set(player, 0, ModContent.Find<ModItem>("TweaksForTerraria", "SoapBar").Type, 99);
                 LevelRunway(baseX - 14, baseX + 14);
                 Stand(player, 4.5f, 0.25f, -6, 0.76f);
-                SpawnStaged(NPCID.Zombie, baseX - 2, -1, 50000);
+                SpawnStaged(NPCID.Zombie, baseX - 1, -1, 50000);
                 SpawnStaged(NPCID.Zombie, baseX + 1, -1, 50000);
-                SpawnStaged(NPCID.Zombie, baseX + 4, -1, 50000);
+                SpawnStaged(NPCID.Zombie, baseX + 3, -1, 50000);
                 break;
             case ShotRink:
                 Wear(player, ItemID.MythrilHelmet, ItemID.MythrilChainmail, ItemID.MythrilGreaves);
