@@ -1,26 +1,26 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "80b0680afca073ed44081e491bf32d76394cac64889978625a91ddd8ee7f56ed",
-  "source_commit": "7e3d900f19116678782396c5d86321cb45355c11",
+  "input_digest": "45c16b5ab5f184a3731db96b931ad65d98e76ff1427e57bd7d48f61317d4a806",
+  "source_commit": "d48dcba30e8ebe806b5e8b956b970a3c81353dd3",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T03:36:46Z"
+    "finished_at": "2026-12-18T09:43:18Z"
   },
   "review": {
-    "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-18T03:37:01Z",
+    "reviewer": "model:claude-sonnet-5-5",
+    "reviewed_at": "2026-12-18T09:48:20Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Every tweak in the mod has a shot, plus the settings panel."
+      "note": "Every tweak, including Slide Strike and the Soap Bar, has a shot, plus the settings panel."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/ammo-effects.png",
       "kind": "capture",
-      "sha256": "1122c900066ddc9dc43884ee93a00805cf4a4825b4aa026df3bdb1510d4961e3",
+      "sha256": "9e13223671fbc7dcb32d9bb1fda4ca636c9044601b9ea9614f9a54df9c873a66",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -31,12 +31,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Lead: a player in hallowed armour fires a Shadowflame arrow that applies Ichor to a golden unicorn; the sparkle effects are clear against a bright Hallow."
+      "note": "Shadowflame arrows hitting a Unicorn tinted yellow by Ichor."
     },
     {
       "path": "docs/screenshots/config.png",
       "kind": "capture",
-      "sha256": "bd6f6ec72ea64442618c9c352f43326a5a2e86ca2520145c44bd1cae0a19c9ef",
+      "sha256": "b0ea17b4596e597efa1c2c8f25e60a4dc1dda23c42d37ead4a175b51ebcd24fc",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -47,12 +47,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The mod's settings panel, readable over a lit house; the vanilla hearts, mana star and the empty Notification strip are standard tModLoader config chrome."
+      "note": "Settings screen with feature headings and switches."
     },
     {
       "path": "docs/screenshots/galebound-armor.png",
       "kind": "capture",
-      "sha256": "14fc581b705c95cc182beefd1c4c69fa80165a4b9b8eb7a69ad8d42651ea540b",
+      "sha256": "e070819190191bee40083d0b5e4252459e2ca3d4609c9190d33a038d4adbeb35",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -63,12 +63,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The Galebound Breastplate tooltip with its set bonus, the armour worn by the player; no cursor."
+      "note": "Galebound set with breastplate tooltip."
     },
     {
       "path": "docs/screenshots/greater-stink-potion.png",
       "kind": "capture",
-      "sha256": "4a297b7b8a84f53156eeef9b94c81b59ac39714547e3468762ce284bfd831ae3",
+      "sha256": "662152f448df42b73f9518605d45fd41fbdf18d0684eee427dbb42187d2ff1e6",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -79,12 +79,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The Stinky buff tooltip shows 20 minutes, with the stink cloud on the player and the mod's chat line; no cursor."
+      "note": "Stinky at 20 minutes with tooltip and chat line."
     },
     {
       "path": "docs/screenshots/horseshoe-accessories.png",
       "kind": "capture",
-      "sha256": "37a64f859488f4d16a5d1eb57d5ff3fcbb64f40af8ce41771d7d659b329996b0",
+      "sha256": "3d3c6827510675fbf867efc57c05fc0d751b031f2537087f771cb34eab1f9e63",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -95,12 +95,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The Hermes Boots tooltip shows the Lucky Horseshoe effect, in a lit room; no cursor."
+      "note": "Hermes Boots with the Lucky Horseshoe tooltip line."
     },
     {
       "path": "docs/screenshots/ninja-dash.png",
       "kind": "capture",
-      "sha256": "ad21d79f42bc37d78bd7527aa2a9e144136829af297e3d9e8718057936bb18e5",
+      "sha256": "0b4059bdf35be5927187ad20770370b688f8d0e3b556fec3a1e046e318c7139f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -111,12 +111,44 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The Master Ninja Gear dash passes through a line of zombies, with the dust trail showing the dash in a bright forest."
+      "note": "Dash through zombies with i-frame afterimages."
+    },
+    {
+      "path": "docs/screenshots/slide-strike.png",
+      "kind": "capture",
+      "sha256": "17879a7827691b42c159eaa273a2fe642c657347b5eb275b448d24bc064690f7",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Turbo Soapy Boots runner at dusk, bubble trail, airborne struck zombie."
+    },
+    {
+      "path": "docs/screenshots/soap-bar.png",
+      "kind": "capture",
+      "sha256": "b0222f035fc3560fab6dd86c5b84ff78f665ec0fe149fcedc1d706d0f14fc6a3",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Soap Bar bursting on the first of three zombies."
     },
     {
       "path": "docs/screenshots/soapy-boots.png",
       "kind": "capture",
-      "sha256": "7c25dc19883fcb020cb6863c3e07f52b72b44406fae643b1f4fec347cf2b6653",
+      "sha256": "c491329ed0216e469589381151a3c97c79540856b95252a7ebb526dd3aa8c333",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -127,12 +159,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Soapy Boots at speed in the Hallow, with a long bubble trail behind the player."
+      "note": "Runner in Soapy Boots at speed with bubbles."
     },
     {
       "path": "docs/screenshots/tinkerer-prefixes.png",
       "kind": "capture",
-      "sha256": "8a53a0388cf5fdaa8af2b72cca7a57a0c97818c3d85b63a031b40acfe8f2848c",
+      "sha256": "3ca667fd0a67dde391980f9de5ff0792188d75aef8c1b4461eb49f139b5208b4",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -143,16 +175,16 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The reforge panel with the mod's tier readout and chat line, the Goblin Tinkerer in a lit house; no cursor."
+      "note": "Reforge with tier readout and chat line."
     },
     {
       "path": "media/icon-400.png",
       "kind": "icon",
-      "sha256": "494c86b54eecdea719c50f10c52d05f0b15e46feca34edcb47dda5b0430cae7c",
+      "sha256": "8a3b8cccce91a419c49a98d08054816ef59230018e2ff39e965b01da38b57da6",
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "An open-jaw spanner with an orange handle on a dark ground, in the game's pixel style; readable at 64 px, with no text."
+      "note": "Soap Bar sprite at native size with bubbles on a plain background."
     }
   ]
 }

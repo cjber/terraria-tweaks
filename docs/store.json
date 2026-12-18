@@ -1,6 +1,6 @@
 {
   "name": "Terraria Tweaks",
-  "summary": "Seven switchable gameplay tweaks in one mod: dash i-frames, converted ammo effects, tiered Goblin Tinkerer reforges, Lucky Horseshoe accessories, the Greater Stink Potion, the optional Galebound ranger armor set and Soapy Boots.",
+  "summary": "Seven switchable gameplay tweaks in one mod: dash i-frames, converted ammo effects, tiered Goblin Tinkerer reforges, Lucky Horseshoe accessories, the Greater Stink Potion, the optional Galebound ranger armor set and Soapy Boots with Slide Strike and thrown Soap Bars.",
   "categories": [
     "Gameplay",
     "Utility",
@@ -12,9 +12,19 @@
   ],
   "gallery": [
     {
-      "file": "docs/screenshots/ammo-effects.png",
-      "title": "Shadowflame arrows that apply Ichor",
-      "description": "A Shadowflame Bow turns Ichor Arrows into Shadowflame arrows, and they still apply Ichor, tinting the Unicorn yellow."
+      "file": "docs/screenshots/slide-strike.png",
+      "title": "Slide Strike",
+      "description": "A Turbo Soapy Boots runner at top speed launches a lathered zombie, with damage and knockback that grow with speed."
+    },
+    {
+      "file": "docs/screenshots/soap-bar.png",
+      "title": "Soap Bar and Lathered",
+      "description": "A thrown Soap Bar bursts on the first zombie and lathers the two behind it."
+    },
+    {
+      "file": "docs/screenshots/soapy-boots.png",
+      "title": "Soapy Boots at speed",
+      "description": "Soapy Boots leave a trail of bubbles as you run."
     },
     {
       "file": "docs/screenshots/ninja-dash.png",
@@ -22,9 +32,9 @@
       "description": "A Master Ninja Gear dash passes straight through a row of zombies, flickering with invincibility frames and taking no damage."
     },
     {
-      "file": "docs/screenshots/soapy-boots.png",
-      "title": "Soapy Boots at speed",
-      "description": "Soapy Boots leave a trail of bubbles as you run."
+      "file": "docs/screenshots/ammo-effects.png",
+      "title": "Shadowflame arrows that apply Ichor",
+      "description": "A Shadowflame Bow turns Ichor Arrows into Shadowflame arrows, and they still apply Ichor, tinting the Unicorn yellow."
     },
     {
       "file": "docs/screenshots/tinkerer-prefixes.png",

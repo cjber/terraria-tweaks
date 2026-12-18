@@ -100,6 +100,31 @@ public sealed class SoapyPlayer : ModPlayer
         }
     }
 
+    public override void PostUpdate()
+    {
+        if (!CanDrive || Player.whoAmI != Main.myPlayer)
+            return;
+        TweaksConfig config = TweaksConfig.Instance;
+        if (!config.EnableSlideStrike || !SlideStrike.Triggers(Player.velocity.X))
+            return;
+
+        int latheredType = ModContent.BuffType<Content.Buffs.Lathered>();
+        foreach (NPC npc in Main.npc)
+        {
+            if (!npc.active || npc.friendly || npc.dontTakeDamage || npc.immortal || npc.immune[Player.whoAmI] > 0
+                || !Player.Hitbox.Intersects(npc.Hitbox))
+                continue;
+            bool lathered = npc.HasBuff(latheredType);
+            int damage = SlideStrike.Damage(Player.velocity.X, lathered, config.SlideStrikeDamageMultiplier);
+            float knockback = SlideStrike.Knockback(Player.velocity.X, lathered);
+            int hitDirection = Player.velocity.X > 0f ? 1 : -1;
+            Player.ApplyDamageToNPC(npc, damage, knockback, hitDirection, false);
+            npc.immune[Player.whoAmI] = SlideStrike.CooldownTicks;
+            if (Main.netMode != NetmodeID.Server)
+                SoundEngine.PlaySound(SoundID.Item1 with { Pitch = -0.3f, Volume = 0.6f }, npc.Center);
+        }
+    }
+
     private void SpawnBubble()
     {
         // A cluster of blue and white soap bubbles of mixed sizes that drift up and back from the heel.

@@ -1,5 +1,5 @@
 DisplayName: Terraria Tweaks
-Description: Seven switchable gameplay tweaks in one mod: dash i-frames, preserved ammo effects, tiered Goblin Tinkerer reforges, Lucky Horseshoe accessories, the Greater Stink Potion, the optional Galebound ranger armor and slippery Soapy Boots.
+Description: Seven switchable gameplay tweaks in one mod: dash i-frames, preserved ammo effects, tiered Goblin Tinkerer reforges, Lucky Horseshoe accessories, the Greater Stink Potion, the optional Galebound ranger armor and slippery Soapy Boots with Slide Strike and thrown Soap Bars.
 
 Items: {
 	SoapyBoots: {
@@ -31,6 +31,15 @@ Items: {
 			Slides even longer when stopping
 			Top speed 50 mph
 			Shimmer restores Soapy Boots
+			'''
+	}
+
+	SoapBar: {
+		DisplayName: Soap Bar
+		Tooltip:
+			'''
+			Throw it to lather the enemy it hits and any nearby
+			Lathered enemies take more from a Slide Strike and fly twice as far
 			'''
 	}
 
@@ -114,13 +123,24 @@ Requirements: {
 	MechanicalBoss: Defeat any Mechanical Boss
 }
 
+Buffs: {
+	Lathered: {
+		DisplayName: Lathered
+		Description: Soap-slick: takes more from Slide Strikes and flies twice as far
+	}
+}
+
 Conditions: {
+	SlideStrike: Slide Strike is turned on in the mod settings
 	GreaterStinkPotion: Greater Stink Potion is turned on in the mod settings
 	GaleboundArmor: Galebound armor is turned on in the mod settings
 	SoapyBoots: Soapy Boots are turned on in the mod settings
 }
 
-Projectiles.AmmoEffectExplosion.DisplayName: Ammo Effect Explosion
+Projectiles: {
+	AmmoEffectExplosion.DisplayName: Ammo Effect Explosion
+	SoapBarProjectile.DisplayName: Soap Bar
+}
 
 Configs: {
 	TweaksConfig: {
@@ -307,6 +327,20 @@ Configs: {
 		SoapyBubbleEffects: {
 			Label: Bubble effects
 			Tooltip: Show bubbles and a splash sound when sliding and running at speed.
+		}
+
+		EnableSlideStrike: {
+			Label: Enable Slide Strike
+			Tooltip: Running into an enemy at 25 mph or faster in Soapy Boots hits it. Also enables the Soap Bar.
+		}
+
+		SlideStrikeDamageMultiplier: {
+			Label: Slide Strike damage multiplier
+			Tooltip:
+				'''
+				Scales Slide Strike damage.
+				Default 1.0; 0.5 is half and 2.0 is double.
+				'''
 		}
 	}
 }

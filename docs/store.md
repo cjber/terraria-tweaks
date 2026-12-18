@@ -1,87 +1,106 @@
-# Terraria Tweaks
+[![Source on GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/cjber/terraria-tweaks) [![Discord](https://img.shields.io/badge/help-Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/FpHugGxRJY)
 
-Seven small Terraria changes in one mod, each in its own section of a single config. Turn on the ones you want and switch off the rest under Settings > Mod Configuration > Terraria Tweaks.
+Seven gameplay changes for Terraria in one mod, from dash i-frames and kept ammo effects to slippery Soapy Boots that ram enemies at speed. Every tweak has its own switch in one server-side config.
 
-## Master Ninja Gear dash i-frames
+![A runner in Turbo Soapy Boots ramming a lathered zombie at dusk](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/docs/screenshots/slide-strike.png)
 
-The Master Ninja Gear dash grants brief invincibility frames from the first frame of the dash. Enemy contact and attacks do nothing while the window lasts, and the player flickers like after any other hit. The window is 20 ticks by default and can be set from 5 to 60 ticks. It works from any vanilla or modded accessory slot.
+## Slide Strike
 
-Two optional settings also grant the i-frames on the Tabi dash, or on other equipped dashes while wearing a triggering accessory. Both are off by default. The gear's separate dodge chance is unchanged.
+Run fast in Soapy Boots and the boots hit back. At 25 mph or faster, touching an enemy deals damage and knockback that grow with your speed: 10 damage at 25 mph, 28 at 40 mph and 40 at 50 mph. Each enemy can be struck once every 20 ticks, and a setting scales the damage from 0.5 to 2.0.
 
-## Converted ammo effects
+The lead image shows a Turbo Soapy Boots runner at top speed launching a lathered zombie.
 
-Converting bows and guns such as the Marrow, Ice Bow, Shadowflame Bow, Blood Rain Bow, Pulse Bow and Pew-matic Horn replace the ammo's projectile but normally drop the rest of its effects. This keeps them:
+## Soap Bar and Lathered
 
-- Debuffs: Flaming Arrow, Frostburn Arrow, Cursed Arrow and Bullet, Ichor Arrow and Bullet, Venom Arrow and Bullet, Nano Bullet and Golden Bullet.
-- Piercing: Unholy Arrow, Jester's Arrow, Meteor Shot, High Velocity Bullet, Bone Arrow, Luminite Arrow and Bullet.
-- Bouncing and homing: Chlorophyte Arrow, Nano Bullet and Chlorophyte Bullet. Homing shots lead moving targets.
-- Impact effects: Explosive Bullet and Hellfire Arrow explosions, Crystal Bullet shards, Holy Arrow stars and the Luminite Arrow trail.
+Craft 10 Soap Bars at a Work Bench from 5 Gel, 1 Silk and 1 Bottled Water, then throw them. The bar lathers the enemy it hits and every enemy within 64 pixels for 10 seconds. Lathered enemies take 25% more Slide Strike damage and twice the knockback.
 
-The settings switch the whole feature off or turn off debuffs, piercing, bouncing and homing, and impact effects separately. Shots that already fire the ammo's own projectile are left alone.
+![Soap Bars bursting on a group of zombies in a forest](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/docs/screenshots/soap-bar.png)
 
-## Goblin Tinkerer prefixes
-
-Goblin Tinkerer reforges roll from a prefix pool that opens with world progression:
-
-- Early Game: a fresh world, 45 of 84 vanilla prefixes. Drawbacks and small bonuses such as Keen, Quick, Light and Jagged can roll.
-- Pre-Hardmode: after any pre-hardmode boss, 64 of 84. Savage, Sighted, Rapid and Murderous join.
-- Hardmode: after the Wall of Flesh, 74 of 84. Superior, Deadly, Ruthless, Celestial and Lucky join.
-- Mechanical Bosses: after any Mechanical Boss or later boss, including Queen Slime, all 84. Godly, Demonic, Legendary, Unreal, Mythical, Warding, Menacing and Violent join.
-
-A readout beside the reforge menu shows the current tier and how many vanilla prefixes are available. The first time the menu opens at a new tier, the mod announces it in chat. Natural loot rolls and other prefix paths stay vanilla. Prefixes from other mods still roll by default.
-
-Settings switch the feature or readout off, toggle the chat announcement and modded prefixes, and shift the tier from -3 to 3 so prefixes open sooner or are held back.
-
-## Lucky Horseshoe accessories
-
-List any accessory in the config to give it the Lucky Horseshoe's luck and, if you want, its fall damage immunity. Vanilla and modded accessories appear in the picker. Hermes Boots, for example, then show a tooltip line and raise luck by 0.05 while equipped.
-
-Turn on Grant every accessory to cover the whole game, and use the exclusion list for any you want to leave out. The luck uses the vanilla Lucky Horseshoe flag, so it does not stack with a real horseshoe or with several listed accessories, and it is shared with nearby teammates like the vanilla item.
-
-The feature has its own switch, a fall immunity toggle and a tooltip toggle. Other mods can register accessories through the Mod.Call API with no hard dependency:
-
-```csharp
-if (ModLoader.TryGetMod("TerrariaTweaks", out Mod tweaks))
-    tweaks.Call("AddAccessory", ModContent.ItemType<MyLuckyCharm>(), true);
-```
-
-The commands are `AddAccessory` (item type and optional fall immunity), `RemoveAccessory`, `GrantsLuck` and `GrantsFallImmunity`. Command names ignore case; bad arguments throw an `ArgumentException` naming the problem.
-
-## Greater Stink Potion
-
-A Greater Stink Potion grants Stinky for 10 minutes by default, compared with 4 minutes for the vanilla Stink Potion. Craft it from 1 Stink Potion, 1 Deathweed and 1 Fallen Star at a Placed Bottle or Alchemy Table. An Alchemy Table also turns 3 Stink Potions, 2 Deathweed and 2 Fallen Stars into 3 Greater Stink Potions.
-
-Drinking a Stink Potion or Greater Stink Potion while Stinky is active adds to the time left instead of resetting it, up to 30 minutes by default. A chat line reports the new total unless turned off. The Stinky buff tooltip shows the time left and the stacking cap, and both potion tooltips mention the cap. Generated Gold Chests have a 1 in 6 chance to contain one.
-
-Settings switch the feature off, toggle duration stacking and the chat line, set the stacking cap from 10 to 120 minutes and set the potion's duration from 5 to 60 minutes.
-
-## Galebound ranger armor
-
-An optional end-game ranger set with no stealth mode, no stealth meter and no crouch bonus. Every bonus applies immediately, even while moving.
-
-- Galebound Helmet (20 defense): +12% ranged damage, +8% ranged critical strike chance.
-- Galebound Breastplate (22 defense): +10% ranged damage, +5% ranged critical strike chance, 20% chance not to consume ammo.
-- Galebound Leggings (18 defense): +8% ranged damage, +10% movement speed.
-- Set bonus: +12% ranged damage and +5% ranged critical strike chance.
-
-With the full set the totals are 60 defense, +42% ranged damage, +18% ranged critical strike chance, a 20% chance not to consume ammo and +10% movement speed.
-
-Craft the pieces at an Ancient Manipulator from Luminite Bars and Vortex Fragments, or exchange the matching Vortex piece for a Galebound one at the same station. Settings switch the feature off and toggle the set bonus, ammo conservation and movement speed bonus separately.
+A thrown Soap Bar bursts on the first zombie and lathers the two behind it.
 
 ## Soapy Boots
 
-Slippery boots that build speed from a standstill to a high top speed, then slide when you let go. Craft Soapy Boots at a Work Bench from 15 Gel, 5 Silk and 1 Bottled Water, equip them and hold left or right. The Stopwatch shows your speed.
+Slippery boots that build speed from a standstill and keep you sliding when you let go. Craft them at a Work Bench from 15 Gel, 5 Silk and 1 Bottled Water, equip them and hold left or right. The Stopwatch shows your speed.
 
-- **Soapy Boots:** accelerate gradually to 40 mph and brake at the same rate, so letting go slides you about 33 tiles.
-- **Grippy Soapy Boots:** accelerate faster and brake much harder at the same 40 mph, cutting the slide to about 14 tiles. Upgrade with 1 Soapy Boots, 10 Cobweb and 3 Silk at a Tinkerer's Workshop.
-- **Turbo Soapy Boots:** accelerate much faster to 50 mph and slide about 62 tiles. Upgrade with 1 Soapy Boots, 5 Feather and 1 Swiftness Potion at a Tinkerer's Workshop.
+- **Soapy Boots:** reach 40 mph and slide about 33 tiles.
+- **Grippy Soapy Boots:** the same top speed with harder braking, a slide of about 14 tiles. Upgrade with 1 Soapy Boots, 10 Cobweb and 3 Silk at a Tinkerer's Workshop.
+- **Turbo Soapy Boots:** reach 50 mph and slide about 62 tiles. Upgrade with 1 Soapy Boots, 5 Feather and 1 Swiftness Potion.
 
-Throw either upgrade into Shimmer to get Soapy Boots back and try the other branch. If you wear more than one tier, the best applies. The boots drive movement on foot only: mounts, grapples, ropes, liquids, Shimmer, movement debuffs, sitting, sleeping and crowd control behave as usual. Running at speed leaves bubbles, and letting go at speed starts a slide with a soft splash.
+Throw an upgrade into Shimmer to get Soapy Boots back. The boots drive movement on foot only; mounts, grapples, liquids and crowd control behave as usual.
 
-Settings switch the feature off, scale top speed and braking from 0.5 to 2.0, and toggle the bubble effects.
+![A runner in Soapy Boots at speed leaving a trail of bubbles](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/docs/screenshots/soapy-boots.png)
+
+Soapy Boots at speed, with the bubble trail behind.
+
+## Master Ninja Gear dash i-frames
+
+The Master Ninja Gear dash grants invincibility frames from its first frame, so contact and attacks do nothing while the window lasts. The window is 20 ticks by default, set from 5 to 60. Two optional settings extend it to the Tabi and other dashes.
+
+![Ninja gear dash passing through a row of zombies while flickering](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/docs/screenshots/ninja-dash.png)
+
+A Master Ninja Gear dash through a row of zombies: the player flickers with i-frames and takes no damage.
+
+## Converted ammo effects
+
+Converting weapons such as the Marrow, Ice Bow, Shadowflame Bow and Pulse Bow replace the ammo's projectile and normally drop its other effects. This carries them onto the new shot:
+
+- Debuffs from Flaming, Frostburn, Cursed, Ichor, Venom, Nano and Golden ammo.
+- Piercing from Unholy, Jester's, Bone and Luminite ammo, Meteor Shot and High Velocity Bullets.
+- Bouncing and homing from Chlorophyte and Nano ammo.
+- Explosions, shards, stars and trails from Explosive, Crystal, Hellfire, Holy and Luminite ammo.
+
+![Shadowflame Bow firing Ichor Arrows at a Unicorn in the Hallow](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/docs/screenshots/ammo-effects.png)
+
+A Shadowflame Bow turns Ichor Arrows into Shadowflame arrows, and they still apply Ichor, tinting the Unicorn yellow.
+
+## Goblin Tinkerer prefixes
+
+Reforges roll from a pool that opens with world progression. A fresh world offers 45 of 84 vanilla prefixes, any early boss opens 64, the Wall of Flesh opens 74 and a Mechanical Boss opens all 84. A readout beside the reforge menu shows the tier, and settings shift it from -3 to 3.
+
+![Reforging a Meowmere at the Goblin Tinkerer with the tier readout and chat announcement](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/docs/screenshots/tinkerer-prefixes.png)
+
+Reforging a Meowmere with the tier readout and chat announcement.
+
+## Lucky Horseshoe accessories
+
+List any vanilla or modded accessory in the config to give it the Lucky Horseshoe's luck and, if you want, its fall damage immunity. Grant every accessory covers the whole game, and an exclusion list skips the ones you do not want. Other mods can register accessories through `Mod.Call`: `AddAccessory`, `RemoveAccessory`, `GrantsLuck` and `GrantsFallImmunity`.
+
+![Hermes Boots in the inventory with the Lucky Horseshoe tooltip line](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/docs/screenshots/horseshoe-accessories.png)
+
+Hermes Boots with the added Lucky Horseshoe tooltip line.
+
+## Greater Stink Potion
+
+Grants Stinky for 10 minutes against 4 for the vanilla potion. Craft it from 1 Stink Potion, 1 Deathweed and 1 Fallen Star, or find one in a Gold Chest. Drinking while Stinky adds to the time left, up to 30 minutes by default.
+
+![Stinky active for 20 minutes with a chat message showing the stacked time](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/docs/screenshots/greater-stink-potion.png)
+
+Two Greater Stink Potions stacked to 20 minutes of Stinky.
+
+## Galebound ranger armor
+
+An optional end-game ranger set with no stealth mode: every bonus applies while moving. The full set gives 60 defense, +42% ranged damage, +18% ranged critical strike chance, a 20% chance not to consume ammo and +10% movement speed. Craft the pieces at an Ancient Manipulator from Luminite Bars and Vortex Fragments.
+
+![The full Galebound set worn with the breastplate tooltip showing the set bonus](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/docs/screenshots/galebound-armor.png)
+
+The full Galebound set with the breastplate tooltip.
+
+## One config for every tweak
+
+Each tweak has its own heading and switch under Settings > Mod Configuration > Terraria Tweaks. Turn off what you do not want; the rest keep working.
+
+![The Terraria Tweaks settings screen with feature sections](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/docs/screenshots/config.png)
+
+The grouped settings screen.
 
 ## Compatibility
 
-Built for tModLoader on Terraria 1.4.4. Works in singleplayer and multiplayer; install it on the world host and on clients. All settings are server-side, so the host's choices apply to everyone in the world and are sent to players who join. The mod saves no world data, so a world stays loadable if you uninstall it.
+Built for tModLoader on Terraria 1.4.4. Works in singleplayer and multiplayer; install it on the host and every client. Settings are server-side, so the host's choices apply to everyone. The mod saves no world data, so worlds load after uninstalling it.
 
-The Galebound set and Soapy Boots add items and recipes and do not change vanilla armor, Vortex armor or stealth behaviour. The Lucky Horseshoe feature uses the vanilla Lucky Horseshoe flags, so it does not conflict with other luck or fall damage mods. The Stink changes replace only the Stinky reapply rule.
+## Support
+
+Free, with nothing locked behind it. If it saves you time, you can [sponsor me on GitHub](https://github.com/sponsors/cjber), which takes no fees, or [buy me a coffee on Ko-fi](https://ko-fi.com/cjber). For help or bug reports, [join me on Discord](https://discord.gg/FpHugGxRJY) or [open an issue](https://github.com/cjber/terraria-tweaks/issues).
+
+[![Join me on Discord](https://raw.githubusercontent.com/cjber/forever-core/main/docs/discord-button.png)](https://discord.gg/FpHugGxRJY) [![Sponsor me on GitHub](https://raw.githubusercontent.com/cjber/forever-core/main/docs/github-sponsors-button.png)](https://github.com/sponsors/cjber) [![Support me on Ko-fi](https://raw.githubusercontent.com/cjber/forever-core/main/docs/kofi-button.png)](https://ko-fi.com/cjber)
+
+Made by Cillian Berragan · [cillian.dev](https://cillian.dev/) · [GitHub](https://github.com/cjber)

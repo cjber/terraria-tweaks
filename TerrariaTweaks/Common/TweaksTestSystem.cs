@@ -131,6 +131,16 @@ public sealed class TweaksTestSystem : ModSystem
         "Mods.TerrariaTweaks.Items.GrippySoapyBoots.Tooltip",
         "Mods.TerrariaTweaks.Items.TurboSoapyBoots.DisplayName",
         "Mods.TerrariaTweaks.Items.TurboSoapyBoots.Tooltip",
+        "Mods.TerrariaTweaks.Items.SoapBar.DisplayName",
+        "Mods.TerrariaTweaks.Items.SoapBar.Tooltip",
+        "Mods.TerrariaTweaks.Buffs.Lathered.DisplayName",
+        "Mods.TerrariaTweaks.Buffs.Lathered.Description",
+        "Mods.TerrariaTweaks.Projectiles.SoapBarProjectile.DisplayName",
+        "Mods.TerrariaTweaks.Conditions.SlideStrike",
+        "Mods.TerrariaTweaks.Configs.TweaksConfig.EnableSlideStrike.Label",
+        "Mods.TerrariaTweaks.Configs.TweaksConfig.EnableSlideStrike.Tooltip",
+        "Mods.TerrariaTweaks.Configs.TweaksConfig.SlideStrikeDamageMultiplier.Label",
+        "Mods.TerrariaTweaks.Configs.TweaksConfig.SlideStrikeDamageMultiplier.Tooltip",
         "Mods.TerrariaTweaks.Conditions.SoapyBoots",
         "Mods.TerrariaTweaks.Configs.TweaksConfig.Headers.SoapyBoots",
         "Mods.TerrariaTweaks.Configs.TweaksConfig.EnableSoapyBoots.Label",
@@ -204,6 +214,7 @@ public sealed class TweaksTestSystem : ModSystem
         bool savedAmmoConservation = config.EnableAmmoConservation;
         bool savedMoveSpeed = config.EnableMovementSpeedBonus;
         bool savedSoapyEnabled = config.EnableSoapyBoots;
+        bool savedSlideEnabled = config.EnableSlideStrike;
 
         bool savedHardMode = Main.hardMode;
         bool savedSlimeKing = NPC.downedSlimeKing;
@@ -700,6 +711,33 @@ public sealed class TweaksTestSystem : ModSystem
             config.EnableSoapyBoots = false;
             Check("turning the boots off hides their recipes", !TweaksConditions.SoapyBootsEnabled());
             config.EnableSoapyBoots = true;
+
+            // Slide Strike and the Soap Bar.
+            int soapBarType = ModContent.ItemType<Content.Items.SoapBar>();
+            Check("Soap Bar recipe exists",
+                HasRecipe(soapBarType, 10, TileID.WorkBenches, (ItemID.Gel, 5), (ItemID.Silk, 1), (ItemID.BottledWater, 1)));
+            Check("Slide Strike on by default", config.EnableSlideStrike);
+            Check("Slide Strike damage multiplier defaults to 1", config.SlideStrikeDamageMultiplier == SlideStrike.DefaultMultiplier);
+            Check("Soap Bar throws its own projectile", new Item(soapBarType).shoot == ModContent.ProjectileType<Content.Projectiles.SoapBarProjectile>());
+            Check("Lathered is a debuff", Main.debuff[ModContent.BuffType<Content.Buffs.Lathered>()]);
+            config.EnableSlideStrike = false;
+            Check("turning Slide Strike off hides the Soap Bar recipe and use",
+                !TweaksConditions.SlideStrikeEnabled() && !new Item(soapBarType).ModItem.CanUseItem(new Player()));
+            config.EnableSlideStrike = true;
+
+            // Lathered damage lands: the strike damage for a lathered Zombie is applied through the player damage path.
+            int zombie = NPC.NewNPC(new Terraria.DataStructures.EntitySource_Misc("test"), 400, 400, NPCID.Zombie);
+            Check("the test Zombie spawned", zombie < Main.maxNPCs);
+            NPC target = Main.npc[zombie];
+            target.AddBuff(ModContent.BuffType<Content.Buffs.Lathered>(), 600);
+            Check("Lathered applies to an NPC", target.HasBuff(ModContent.BuffType<Content.Buffs.Lathered>()));
+            int expected = SlideStrike.Damage(8f, true, 1f);
+            int before = target.life;
+            Player striker = new();
+            striker.whoAmI = 0;
+            striker.ApplyDamageToNPC(target, expected, SlideStrike.Knockback(8f, true), 1, false);
+            Check("lathered Slide Strike damage hurts the enemy", before - target.life > 0 || !target.active);
+            target.active = false;
         }
         catch (Exception exception)
         {
@@ -738,6 +776,7 @@ public sealed class TweaksTestSystem : ModSystem
             config.EnableAmmoConservation = savedAmmoConservation;
             config.EnableMovementSpeedBonus = savedMoveSpeed;
             config.EnableSoapyBoots = savedSoapyEnabled;
+            config.EnableSlideStrike = savedSlideEnabled;
             HorseshoeSystem.ApplyConfig();
 
             Main.hardMode = savedHardMode;

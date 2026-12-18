@@ -32,6 +32,8 @@ public class CaptureSystem : ModSystem
         "ammo-effects.png",
         "ninja-dash.png",
         "soapy-boots.png",
+        "slide-strike.png",
+        "soap-bar.png",
         "tinkerer-prefixes.png",
         "horseshoe-accessories.png",
         "greater-stink-potion.png",
@@ -42,11 +44,13 @@ public class CaptureSystem : ModSystem
     private const int ShotAmmo = 0;
     private const int ShotNinja = 1;
     private const int ShotSoapy = 2;
-    private const int ShotTinkerer = 3;
-    private const int ShotHorseshoe = 4;
-    private const int ShotStink = 5;
-    private const int ShotArmor = 6;
-    private const int ShotConfig = 7;
+    private const int ShotStrike = 3;
+    private const int ShotSoapBar = 4;
+    private const int ShotTinkerer = 5;
+    private const int ShotHorseshoe = 6;
+    private const int ShotStink = 7;
+    private const int ShotArmor = 8;
+    private const int ShotConfig = 9;
 
     // Share of the frame height above the ground line, which leaves only a few daylit tiles below it.
     private const float GroundLine = 0.86f;
@@ -216,6 +220,8 @@ public class CaptureSystem : ModSystem
             ShotTinkerer => TinkererReady(player),
             ShotHorseshoe or ShotArmor => HoverReady(player),
             ShotStink => StinkReady(player),
+            ShotStrike => StrikeReady(player),
+            ShotSoapBar => SoapBarReady(player),
             _ => ConfigReady(),
         };
         if (ready)
@@ -248,7 +254,7 @@ public class CaptureSystem : ModSystem
         Aiming = false;
         staticFocusX = float.NaN;
         stagedNpcs.Clear();
-        Main.hideUI = index is ShotAmmo or ShotNinja or ShotSoapy;
+        Main.hideUI = index is ShotAmmo or ShotNinja or ShotSoapy or ShotStrike or ShotSoapBar;
         Main.playerInventory = false;
         Main.InReforgeMenu = false;
         Main.HoverItem = new Item();
@@ -302,6 +308,27 @@ public class CaptureSystem : ModSystem
                 ConvertSite(BiomeConversionID.Hallow);
                 hallowed = true;
                 Stand(player, 3f, 0.72f, -40);
+                break;
+            case ShotStrike:
+                Wear(player, ItemID.MythrilHelmet, ItemID.MythrilChainmail, ItemID.MythrilGreaves);
+                player.armor[3].SetDefaults(ModContent.Find<ModItem>("TerrariaTweaks", "TurboSoapyBoots").Type);
+                Set(player, 0, ItemID.Picksaw);
+                ClearTrees(baseX - 70, baseX + 50);
+                LevelRunway(baseX - 50, baseX + 34);
+                runStart = new Vector2((baseX - 42) * 16f + 8f - player.width / 2f, SurfaceAt(baseX - 42) * 16f - player.height);
+                Stand(player, 2.6f, 0.3f, -42);
+                SpawnStrikeZombies();
+                break;
+            case ShotSoapBar:
+                Wear(player, ItemID.MythrilHelmet, ItemID.MythrilChainmail, ItemID.MythrilGreaves);
+                player.armor[3].SetDefaults(ModContent.Find<ModItem>("TerrariaTweaks", "SoapyBoots").Type);
+                Set(player, 0, ModContent.Find<ModItem>("TerrariaTweaks", "SoapBar").Type, 99);
+                ClearTrees(baseX - 40, baseX + 40);
+                LevelRunway(baseX - 14, baseX + 14);
+                Stand(player, 3f, 0.3f, -6);
+                SpawnStaged(NPCID.Zombie, baseX + 2, -1, 50000);
+                SpawnStaged(NPCID.Zombie, baseX + 4, -1, 50000);
+                SpawnStaged(NPCID.Zombie, baseX + 6, -1, 50000);
                 break;
             case ShotTinkerer:
                 Main.hardMode = true;
@@ -381,7 +408,7 @@ public class CaptureSystem : ModSystem
     private void Ambient(Player player)
     {
         Main.dayTime = true;
-        Main.time = 16200.0;
+        Main.time = shotIndex == ShotStrike ? 41000.0 : 16200.0;
         Main.dayRate = 0.0;
         Main.raining = false;
         Main.maxRaining = 0f;
@@ -391,11 +418,11 @@ public class CaptureSystem : ModSystem
         Main.snowMoon = false;
         Main.invasionType = 0;
         Main.UIScale = 1f;
-        Main.hideUI = shotIndex is ShotAmmo or ShotNinja or ShotSoapy;
+        Main.hideUI = shotIndex is ShotAmmo or ShotNinja or ShotSoapy or ShotStrike or ShotSoapBar;
         player.statMana = player.statManaMax2;
         if (shotIndex != ShotNinja)
             player.statLife = player.statLifeMax2;
-        for (int i = 0; i < Main.combatText.Length; i++)
+        for (int i = 0; i < Main.combatText.Length && shotIndex != ShotStrike; i++)
             Main.combatText[i].active = false;
         for (int i = 0; i < Main.popupText.Length; i++)
             Main.popupText[i].active = false;
@@ -407,6 +434,8 @@ public class CaptureSystem : ModSystem
         {
             NPC npc = Main.npc[staged.Index];
             if (!npc.active)
+                continue;
+            if (shotIndex == ShotStrike)
                 continue;
             npc.velocity = Vector2.Zero;
             npc.position = staged.Position;
@@ -488,6 +517,64 @@ public class CaptureSystem : ModSystem
                 Fail("the ninja dash never framed cleanly");
         }
         return false;
+    }
+
+    private void SpawnStrikeZombies()
+    {
+        stagedNpcs.Clear();
+        foreach (NPC old in Main.npc)
+            old.active = false;
+        int lathered = ModContent.Find<ModBuff>("TerrariaTweaks", "Lathered").Type;
+        foreach (int offset in new[] { -12, -2, 8, 18 })
+        {
+            SpawnStaged(NPCID.Zombie, baseX + offset, -1, 50000);
+            NPC npc = Main.npc[stagedNpcs[stagedNpcs.Count - 1].Index];
+            npc.knockBackResist = 1f;
+            npc.AddBuff(lathered, 3600);
+        }
+    }
+
+    private bool StrikeReady(Player player)
+    {
+        Move = 1;
+        if (player.Center.X > (baseX + 20) * 16f || timer > 600)
+        {
+            player.position = runStart;
+            player.velocity = Vector2.Zero;
+            timer = 0;
+            SpawnStrikeZombies();
+            return false;
+        }
+        bool struck = false;
+        int visible = 0;
+        foreach (StagedNpc staged in stagedNpcs)
+        {
+            NPC npc = Main.npc[staged.Index];
+            if (npc.active && npc.immune[player.whoAmI] > 10 && Math.Abs(npc.velocity.X) > 3f && InFrame(npc.Center, 60f))
+                struck = true;
+            if (npc.active && InFrame(npc.Center, 60f))
+                visible++;
+        }
+        return struck && visible >= 2 && player.velocity.X >= 6.5f && InFrame(player.Center, 60f);
+    }
+
+    private bool SoapBarReady(Player player)
+    {
+        NPC target = Main.npc[stagedNpcs[1].Index];
+        Aiming = true;
+        AimPoint = target.Center;
+        Use = timer >= 30 && timer % 40 < 6;
+        int lathered = ModContent.Find<ModBuff>("TerrariaTweaks", "Lathered").Type;
+        int bubbles = 0;
+        foreach (Dust dust in Main.dust)
+        {
+            if (dust.active && dust.type is DustID.BubbleBurst_Blue or DustID.BubbleBurst_White && InFrame(dust.position, 0f))
+                bubbles++;
+        }
+        bool all = true;
+        foreach (StagedNpc staged in stagedNpcs)
+            all &= Main.npc[staged.Index].HasBuff(lathered);
+        return all && bubbles >= 8;
     }
 
     private bool SoapyReady(Player player)
@@ -634,6 +721,21 @@ public class CaptureSystem : ModSystem
     }
 
     /// <summary>Cuts the natural ground between two columns to one level so a runner never meets a step.</summary>
+    /// <summary>Fells every tree in a stretch of the surface so the staged scene is not hidden behind trunks.</summary>
+    private void ClearTrees(int from, int to)
+    {
+        for (int x = from; x <= to; x++)
+        {
+            for (int y = groundY - 45; y < groundY; y++)
+            {
+                Tile tile = Main.tile[x, y];
+                if (tile.HasTile && tile.TileType == TileID.Trees)
+                    tile.HasTile = false;
+            }
+        }
+        WorldGen.RangeFrame(from, groundY - 45, to, groundY);
+    }
+
     private void LevelRunway(int from, int to)
     {
         for (int x = from; x <= to; x++)
