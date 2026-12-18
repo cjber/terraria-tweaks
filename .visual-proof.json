@@ -1,26 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "7775ffae109b1ec23a1c019f9e28bd6fee7f8af08f08849fab9aca4ed0b3ee52",
-  "source_commit": "b2c2a796ae59d81cf3bf0eb1e41fa61954f643fa",
+  "input_digest": "c68414f6519b31e85514cef8535e2afe09b5a73a75c7ba22a10ad056de5df02a",
+  "digest_scheme": 3,
+  "source_commit": "ad04f942f830350df2778d9f4d2c1bfea067ffdf",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T16:28:57Z"
+    "finished_at": "2026-12-18T19:20:00Z"
   },
   "review": {
     "reviewer": "model:claude-sonnet-5-5",
-    "reviewed_at": "2026-12-18T16:29:18Z",
+    "reviewed_at": "2026-12-18T19:20:08Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Every feature has a lit composed scene or in-game UI capture showing it working; header and icon included."
+      "note": "Every feature, including the Slick Soap rink with Momentum and the Soap Bar Launcher, has a lit composed capture showing it working; header and icon included."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/ammo-effects.png",
       "kind": "capture",
-      "sha256": "707ebc63606d03ceeee2b7b7100f31df635bbb31512fee1e94613249f8636850",
+      "sha256": "38a6085d92ee64de21781b58d24ddd1482653df5d7086731753fcb0fdcf93c7b",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -32,12 +33,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
     },
     {
       "path": "docs/screenshots/config.png",
       "kind": "capture",
-      "sha256": "a00874e4a872b0847833ffa0b9351b324de9eda89a66423530f541d71e8e10c9",
+      "sha256": "6a40140666796f766dd665ef990351143d6cf63e31bfc5a3d554d9c5458cdc43",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -49,12 +50,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
     },
     {
       "path": "docs/screenshots/galebound-armor.png",
       "kind": "capture",
-      "sha256": "1aecb51ffa84a094993a309d1435e6fa67660d9868b717a7c419dcaa705ee7bf",
+      "sha256": "83c43f45437eaa462a1702e9f27d274fab58ecea3b51f13cd5a9257a9ed135a1",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -66,12 +67,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
     },
     {
       "path": "docs/screenshots/greater-stink-potion.png",
       "kind": "capture",
-      "sha256": "1981b6fbca11fc450d483d5d2c6e33d10ac700a16cafeade05fb20f822dbb86c",
+      "sha256": "a413714dded88f8b74e1a4e70ef38bc7614674a4cb53db8ad8b6f50b3afc6b34",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -83,12 +84,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
     },
     {
       "path": "docs/screenshots/horseshoe-accessories.png",
       "kind": "capture",
-      "sha256": "95f3ec1a413c9a915c6f3209b8c4edba3e37fe494e5ab1508184ae6f3fb6edb1",
+      "sha256": "5650c9636ff117abdc8d334fda2f6c97108bd07ead2b970801a3731793abd2ce",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -100,12 +101,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
     },
     {
       "path": "docs/screenshots/ninja-dash.png",
       "kind": "capture",
-      "sha256": "57431d00c73b196182aa8ef773087fc3918dba958ee4a5cac729a80ce9c75eac",
+      "sha256": "a004f6029e9d31d7f28818d2d91f27e9810d1136d0ea3598d23ed4a96f0fc1bf",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -117,12 +118,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
     },
     {
       "path": "docs/screenshots/slide-strike.png",
       "kind": "capture",
-      "sha256": "cf8e26990f1f1e122c627fa05a6ff8b7d7a9a04ee4979d867afec49d37e0ee6c",
+      "sha256": "f0532b15a513072f8ffa0c4f6a41ad35c3c9886d9da95e2a7d6543af70470377",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -134,12 +135,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
     },
     {
       "path": "docs/screenshots/soap-bar.png",
       "kind": "capture",
-      "sha256": "4f44993df0e7824dbfd13c278604176de283517177444fcad3ce829065111bd6",
+      "sha256": "c332b64c13ac9449f48d79777dc7faadf2cf09bef87626e458b9e9269afbf19d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -151,12 +152,29 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
+    },
+    {
+      "path": "docs/screenshots/soap-launcher.png",
+      "kind": "capture",
+      "sha256": "e365bd3daf9a1e8cfe34e27235cff5c8a7aad397a64c6b7f7bd83ab96d0646de",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
+      },
+      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
     },
     {
       "path": "docs/screenshots/soapy-boots.png",
       "kind": "capture",
-      "sha256": "e5f3e8be3c5e782ec4ad4b8a4e8b5a34a79a2f7673bacd12a26d278e3685df04",
+      "sha256": "02345bec62f77a1a07c915f08dcad86be00744de371d4e18f6cbed915cab32e2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -168,12 +186,29 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
+    },
+    {
+      "path": "docs/screenshots/suds-rink.png",
+      "kind": "capture",
+      "sha256": "5c5409f37ca8dc70ec68e1de0ebfb0b26dbd71d1dee9771cb9e18ea61c9ddd17",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass",
+        "LOOK-9": "pass"
+      },
+      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
     },
     {
       "path": "docs/screenshots/tinkerer-prefixes.png",
       "kind": "capture",
-      "sha256": "0f9a5b02cdc66838bf1481e1bff4c0d1f082cbf9bc820338e2177cf6e9cfcf36",
+      "sha256": "f14069f63159aa4aec951cddab0172f73cda394050395322be4b807d6cb836c7",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -185,12 +220,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
     },
     {
       "path": "media/header.png",
       "kind": "capture",
-      "sha256": "d5fbfad457ce21433c3d61d1f5ca3f52fdbe7521dde3d2b7d4d97397376f974f",
+      "sha256": "9a8e19d3adc7f463a6fcc0e42232ac57adc0703d423445f9f66d6f0f8e336243",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -202,16 +237,25 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
     },
     {
       "path": "media/icon-400.png",
       "kind": "icon",
       "sha256": "8a3b8cccce91a419c49a98d08054816ef59230018e2ff39e965b01da38b57da6",
       "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass",
+        "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
-      "note": "Judged by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
     }
   ]
 }

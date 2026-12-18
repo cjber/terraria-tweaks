@@ -1,6 +1,6 @@
 # AGENTS.md
 
-tModLoader (Terraria) mod. Terraria Tweaks bundles seven switchable gameplay tweaks: Master Ninja Gear dash i-frames, preserved ammo effects on converted shots, tiered Goblin Tinkerer reforges, Lucky Horseshoe accessories, the Greater Stink Potion, the optional Galebound ranger armor set and slippery Soapy Boots with Slide Strike and thrown Soap Bars.
+tModLoader (Terraria) mod. Terraria Tweaks bundles eight switchable gameplay tweaks: Master Ninja Gear dash i-frames, preserved ammo effects on converted shots, tiered Goblin Tinkerer reforges, Lucky Horseshoe accessories, the Greater Stink Potion, the optional Galebound ranger armor set and slippery Soapy Boots with Slide Strike and thrown Soap Bars, and the Suds Rink of Slick Soap tiles, Momentum and the Soap Bar Launcher.
 
 Mod sources live in `TweaksForTerraria/`. Terraria-free rules live in `TweaksForTerraria/Common/` and are tested by `tests/` (a console project). One server-side `TweaksConfig` in `Common/TweaksConfig.cs` holds every setting, grouped with `[Header]` sections. The test-only capture helper lives in `tests/capture/TweaksForTerrariaCapture/` and is not shipped.
 

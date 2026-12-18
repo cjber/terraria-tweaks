@@ -40,6 +40,8 @@ public class CaptureSystem : ModSystem
         "galebound-armor.png",
         "config.png",
         "header.png",
+        "suds-rink.png",
+        "soap-launcher.png",
     };
 
     private const int ShotAmmo = 0;
@@ -53,6 +55,8 @@ public class CaptureSystem : ModSystem
     private const int ShotArmor = 8;
     private const int ShotConfig = 9;
     private const int ShotHeader = 10;
+    private const int ShotRink = 11;
+    private const int ShotLauncher = 12;
 
     // Pack slot in the bottom row, so the tooltip opens over the world and not over other slots.
     private const int HorseshoeSlot = 43;
@@ -60,7 +64,7 @@ public class CaptureSystem : ModSystem
     // The tinkerer hall is built last: it stays in the world, so every shot after it would sit in front of its wall.
     private static readonly int[] ShotOrder =
     {
-        ShotAmmo, ShotNinja, ShotSoapy, ShotHeader, ShotStrike, ShotSoapBar, ShotHorseshoe, ShotStink, ShotArmor, ShotTinkerer, ShotConfig,
+        ShotAmmo, ShotNinja, ShotSoapy, ShotHeader, ShotStrike, ShotSoapBar, ShotRink, ShotLauncher, ShotHorseshoe, ShotStink, ShotArmor, ShotTinkerer, ShotConfig,
     };
 
     private const int ShotTimeout = 3600;
@@ -103,6 +107,7 @@ public class CaptureSystem : ModSystem
     private float lastFloor;
 
     private readonly List<StagedNpc> stagedNpcs = new();
+    private readonly HashSet<int> struckZombies = new();
     private Vector2 runStart;
     private int attempt;
     private int hoverType;
@@ -241,6 +246,8 @@ public class CaptureSystem : ModSystem
             ShotStink => StinkReady(player),
             ShotStrike => StrikeReady(player),
             ShotSoapBar => SoapBarReady(player),
+            ShotRink => RinkReady(player),
+            ShotLauncher => LauncherReady(player),
             _ => ConfigReady(),
         };
         if (ready)
@@ -273,7 +280,8 @@ public class CaptureSystem : ModSystem
         Aiming = false;
         staticFocusX = float.NaN;
         stagedNpcs.Clear();
-        Main.hideUI = index is ShotAmmo or ShotNinja or ShotSoapy or ShotHeader or ShotStrike or ShotSoapBar;
+        struckZombies.Clear();
+        Main.hideUI = index is ShotAmmo or ShotNinja or ShotSoapy or ShotHeader or ShotStrike or ShotSoapBar or ShotLauncher;
         Main.playerInventory = false;
         Main.InReforgeMenu = false;
         Main.HoverItem = new Item();
@@ -336,7 +344,7 @@ public class CaptureSystem : ModSystem
                 LevelRunway(baseX - 50, baseX + 34);
                 runStart = new Vector2((baseX - 42) * 16f + 8f - player.width / 2f, SurfaceAt(baseX - 42) * 16f - player.height);
                 Stand(player, 4f, 0.3f, -42, 0.76f);
-                SpawnStrikeZombies();
+                SpawnStrikeZombies(-8, -1, 6, 13);
                 break;
             case ShotSoapBar:
                 Wear(player, ItemID.MythrilHelmet, ItemID.MythrilChainmail, ItemID.MythrilGreaves);
@@ -344,9 +352,31 @@ public class CaptureSystem : ModSystem
                 Set(player, 0, ModContent.Find<ModItem>("TweaksForTerraria", "SoapBar").Type, 99);
                 LevelRunway(baseX - 14, baseX + 14);
                 Stand(player, 4.5f, 0.25f, -6, 0.76f);
-                SpawnStaged(NPCID.Zombie, baseX - 2, -1, 50000);
+                SpawnStaged(NPCID.Zombie, baseX - 1, -1, 50000);
                 SpawnStaged(NPCID.Zombie, baseX + 1, -1, 50000);
-                SpawnStaged(NPCID.Zombie, baseX + 4, -1, 50000);
+                SpawnStaged(NPCID.Zombie, baseX + 3, -1, 50000);
+                break;
+            case ShotRink:
+                Wear(player, ItemID.MythrilHelmet, ItemID.MythrilChainmail, ItemID.MythrilGreaves);
+                player.armor[3].SetDefaults(ModContent.Find<ModItem>("TweaksForTerraria", "TurboSoapyBoots").Type);
+                Set(player, 0, ItemID.Picksaw);
+                LevelRunway(baseX - 40, baseX + 34);
+                BuildRink(baseX - 40, baseX + 34);
+                runStart = new Vector2((baseX - 32) * 16f + 8f - player.width / 2f, SurfaceAt(baseX - 32) * 16f - player.height);
+                Stand(player, 4f, 0.3f, -32, 0.76f);
+                SpawnStrikeZombies(-18, -11, -4, 3, 10, 17);
+                break;
+            case ShotLauncher:
+                Main.hardMode = true;
+                Wear(player, ItemID.HallowedHelmet, ItemID.HallowedPlateMail, ItemID.HallowedGreaves);
+                Set(player, 0, ModContent.Find<ModItem>("TweaksForTerraria", "SoapBarLauncher").Type);
+                Set(player, 54, ModContent.Find<ModItem>("TweaksForTerraria", "SoapBar").Type, 300);
+                LevelRunway(baseX - 14, baseX + 18);
+                BuildRink(baseX - 14, baseX + 18);
+                Stand(player, 4f, 0.25f, -6, 0.76f);
+                SpawnStaged(NPCID.Zombie, baseX + 2, -1, 50000);
+                SpawnStaged(NPCID.Zombie, baseX + 5, -1, 50000);
+                SpawnStaged(NPCID.Zombie, baseX + 8, -1, 50000);
                 break;
             case ShotTinkerer:
                 Main.hardMode = true;
@@ -427,7 +457,7 @@ public class CaptureSystem : ModSystem
     private void Ambient(Player player)
     {
         Main.dayTime = true;
-        Main.time = shotIndex == ShotStrike ? 41000.0 : 16200.0;
+        Main.time = shotIndex is ShotStrike or ShotRink ? 41000.0 : 16200.0;
         Main.dayRate = 0.0;
         Main.raining = false;
         Main.maxRaining = 0f;
@@ -437,11 +467,11 @@ public class CaptureSystem : ModSystem
         Main.snowMoon = false;
         Main.invasionType = 0;
         Main.UIScale = 1f;
-        Main.hideUI = shotIndex is ShotAmmo or ShotNinja or ShotSoapy or ShotHeader or ShotStrike or ShotSoapBar;
+        Main.hideUI = shotIndex is ShotAmmo or ShotNinja or ShotSoapy or ShotHeader or ShotStrike or ShotSoapBar or ShotLauncher;
         player.statMana = player.statManaMax2;
         if (shotIndex != ShotNinja)
             player.statLife = player.statLifeMax2;
-        for (int i = 0; i < Main.combatText.Length && shotIndex != ShotStrike; i++)
+        for (int i = 0; i < Main.combatText.Length && shotIndex is not (ShotStrike or ShotRink); i++)
             Main.combatText[i].active = false;
         for (int i = 0; i < Main.popupText.Length; i++)
             Main.popupText[i].active = false;
@@ -454,14 +484,30 @@ public class CaptureSystem : ModSystem
             NPC npc = Main.npc[staged.Index];
             if (!npc.active)
                 continue;
-            if (shotIndex == ShotStrike)
+            if (shotIndex is ShotStrike or ShotRink)
                 continue;
             npc.velocity = Vector2.Zero;
             npc.position = staged.Position;
             npc.direction = staged.Direction;
             npc.spriteDirection = staged.Direction;
-            if (shotIndex == ShotAmmo)
+            if (shotIndex is ShotAmmo or ShotLauncher)
                 npc.life = npc.lifeMax;
+        }
+        if (shotIndex is ShotRink or ShotLauncher)
+        {
+            foreach (Item item in Main.item)
+                item.active = false;
+            InGameNotificationsTracker.Clear();
+        }
+        if (shotIndex == ShotRink)
+        {
+            foreach (StagedNpc staged in stagedNpcs)
+            {
+                NPC npc = Main.npc[staged.Index];
+                if (npc.active && npc.immune[Main.myPlayer] > 0)
+                    struckZombies.Add(staged.Index);
+                npc.life = npc.lifeMax;
+            }
         }
         // Idle shots keep the player exactly where the camera expects him.
         if (shotIndex is ShotTinkerer or ShotHorseshoe or ShotArmor or ShotStink or ShotConfig)
@@ -538,13 +584,13 @@ public class CaptureSystem : ModSystem
         return false;
     }
 
-    private void SpawnStrikeZombies()
+    private void SpawnStrikeZombies(params int[] offsets)
     {
         stagedNpcs.Clear();
         foreach (NPC old in Main.npc)
             old.active = false;
         int lathered = ModContent.Find<ModBuff>("TweaksForTerraria", "Lathered").Type;
-        foreach (int offset in new[] { -8, -1, 6, 13 })
+        foreach (int offset in offsets)
         {
             SpawnStaged(NPCID.Zombie, baseX + offset, -1, 50000);
             NPC npc = Main.npc[stagedNpcs[stagedNpcs.Count - 1].Index];
@@ -561,7 +607,7 @@ public class CaptureSystem : ModSystem
             player.position = runStart;
             player.velocity = Vector2.Zero;
             timer = 0;
-            SpawnStrikeZombies();
+            SpawnStrikeZombies(-8, -1, 6, 13);
             return false;
         }
         bool struck = false;
@@ -575,6 +621,83 @@ public class CaptureSystem : ModSystem
                 visible++;
         }
         return struck && visible >= 2 && player.velocity.X >= 6.5f && InFrame(player.Center, 60f);
+    }
+
+    /// <summary>Slick Soap Blocks for the floor and a short run of Slick Soap Platforms overhead.</summary>
+    private void BuildRink(int from, int to)
+    {
+        int block = ModContent.Find<ModTile>("TweaksForTerraria", "SlickSoapBlock").Type;
+        int platform = ModContent.Find<ModTile>("TweaksForTerraria", "SlickSoapPlatform").Type;
+        // Trees and plants over the rink would break and drop loose wood across the frame.
+        for (int x = from - 4; x <= to + 4; x++)
+        {
+            for (int y = groundY - 40; y < groundY; y++)
+            {
+                Tile tile = Main.tile[x, y];
+                if (tile.HasTile && !Main.tileSolid[tile.TileType])
+                    tile.HasTile = false;
+            }
+        }
+        for (int x = from; x <= to; x++)
+        {
+            Tile floor = Main.tile[x, groundY];
+            floor.HasTile = true;
+            floor.TileType = (ushort)block;
+            floor.Slope = SlopeType.Solid;
+            floor.IsHalfBlock = false;
+        }
+        for (int x = from + 8; x <= to - 8; x++)
+        {
+            Tile ledge = Main.tile[x, groundY - 7];
+            ledge.HasTile = true;
+            ledge.TileType = (ushort)platform;
+            ledge.Slope = SlopeType.Solid;
+            ledge.IsHalfBlock = false;
+        }
+        WorldGen.RangeFrame(from - 2, groundY - 10, to + 2, groundY + 2);
+    }
+
+    private bool RinkReady(Player player)
+    {
+        Move = 1;
+        if (player.Center.X > (baseX + 24) * 16f || timer > 900)
+        {
+            player.position = runStart;
+            player.velocity = Vector2.Zero;
+            player.ClearBuff(ModContent.Find<ModBuff>("TweaksForTerraria", "Momentum").Type);
+            timer = 0;
+            struckZombies.Clear();
+            SpawnStrikeZombies(-18, -11, -4, 3, 10, 17);
+            return false;
+        }
+        int struck = struckZombies.Count;
+        int flying = 0;
+        foreach (StagedNpc staged in stagedNpcs)
+        {
+            NPC npc = Main.npc[staged.Index];
+            if (!npc.active)
+                continue;
+            if (npc.immune[player.whoAmI] > 10 && Math.Abs(npc.velocity.X) > 3f && InFrame(npc.Center, 60f))
+                flying++;
+        }
+        bool momentum = player.HasBuff(ModContent.Find<ModBuff>("TweaksForTerraria", "Momentum").Type);
+        return momentum && struck >= 3 && flying >= 1 && player.velocity.X >= 8f && InFrame(player.Center, 60f);
+    }
+
+    private bool LauncherReady(Player player)
+    {
+        NPC target = Main.npc[stagedNpcs[0].Index];
+        Aiming = true;
+        AimPoint = target.Center;
+        Use = timer >= 30 && timer % 25 < 6;
+        int shotType = ModContent.Find<ModProjectile>("TweaksForTerraria", "SoapBarShot").Type;
+        foreach (Projectile shot in Main.projectile)
+        {
+            if (shot.active && shot.type == shotType && shot.owner == player.whoAmI && InFrame(shot.Center, 0f)
+                && Vector2.Distance(shot.Center, player.Center) > 60f && Vector2.Distance(shot.Center, target.Center) > 24f)
+                return true;
+        }
+        return false;
     }
 
     private bool SoapBarReady(Player player)
@@ -1071,7 +1194,7 @@ public class CaptureSystem : ModSystem
     {
         Main.spriteBatch.Begin();
         Utils.DrawBorderStringBig(Main.spriteBatch, "Terraria Tweaks", new Vector2(520f, 370f), Color.White, 2.2f, 0.5f, 0.5f);
-        Utils.DrawBorderStringBig(Main.spriteBatch, "Seven switchable gameplay tweaks", new Vector2(520f, 450f), new Color(255, 240, 160), 0.8f, 0.5f, 0.5f);
+        Utils.DrawBorderStringBig(Main.spriteBatch, "Eight switchable gameplay tweaks", new Vector2(520f, 450f), new Color(255, 240, 160), 0.8f, 0.5f, 0.5f);
         Main.spriteBatch.End();
     }
 

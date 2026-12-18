@@ -11,6 +11,10 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 ### Added
 
 - A 480x480 Workshop icon.
+- Suds Rink, a build-and-fight system around Soapy Boots, with a "Suds Rink" settings section:
+  - Slick Soap Blocks (5 Soap Bars and 10 Stone Blocks make 10) and Slick Soap Platforms. Soapy Boots speed up twice as fast on them and never brake while you hold a direction. Non-boss enemies standing on them stay Lathered and slide when hit.
+  - Momentum: each Slide Strike on a different enemy builds a stack, up to 5. Each stack adds 4% Slide Strike damage and 2 mph top speed, and stacks fall one at a time after 3 seconds without a strike. The buff shows the stack count.
+  - The Soap Bar Launcher, a Hardmode ranged weapon crafted from 12 Hallowed Bars and 20 Soap Bars at a Mythril or Orichalcum Anvil. It fires Soap Bars for 30 damage, lathers what it hits and bounces once off Slick Soap.
 
 ## [1.0.0] - 2026-12-18
 

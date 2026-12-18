@@ -14,6 +14,7 @@ public sealed class SoapBar : ModItem
         Item.height = 16;
         Item.maxStack = Item.CommonMaxStack;
         Item.consumable = true;
+        Item.ammo = Item.type;
         Item.damage = 9;
         Item.DamageType = DamageClass.Throwing;
         Item.knockBack = 2f;

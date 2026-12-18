@@ -138,6 +138,16 @@ public sealed class TweaksConfig : ModConfig
     [Increment(0.05f)]
     public float SlideStrikeDamageMultiplier { get; set; } = SlideStrike.DefaultMultiplier;
 
+    [Header("SudsRink")]
+    [DefaultValue(true)]
+    public bool EnableSlickSoap { get; set; } = true;
+
+    [DefaultValue(true)]
+    public bool EnableMomentum { get; set; } = true;
+
+    [DefaultValue(true)]
+    public bool EnableSoapLauncher { get; set; } = true;
+
     public override ModConfig Clone()
     {
         var clone = (TweaksConfig)MemberwiseClone();
