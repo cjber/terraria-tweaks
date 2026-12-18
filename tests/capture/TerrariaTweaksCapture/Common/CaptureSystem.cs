@@ -521,8 +521,6 @@ public class CaptureSystem : ModSystem
             if (dust.active && dust.type is DustID.BubbleBurst_Blue or DustID.BubbleBurst_White && InFrame(dust.position, 0f))
                 bubbles++;
         }
-        if (timer % 30 == 0 && player.velocity.X > 7f)
-            Mod.Logger.Info($"{Prefix} soapy pose legY={player.legFrame.Y} bodyY={player.bodyFrame.Y} dir={player.direction} bubbles={bubbles} right={player.controlRight}");
         return timer > 30 && player.velocity.X >= 7.9f && player.velocity.Y == 0f && bubbles >= 8;
     }
 
