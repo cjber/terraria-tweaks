@@ -298,7 +298,8 @@ for name in names:
     if w != 1600 or h != 900:
         print(f"  rejected: expected 1600x900, got {im.size}", file=sys.stderr)
         failed = True
-    if mean < 45.0 or spread < 20.0:
+    # The indoor inventory shots are deliberately dim, so only near-black or flat frames count as blank.
+    if mean < 30.0 or spread < 20.0:
         print("  rejected: dark or blank", file=sys.stderr)
         failed = True
     quadrants = [im.crop((x, y, x + w // 2, y + h // 2)) for x in (0, w // 2) for y in (0, h // 2)]
