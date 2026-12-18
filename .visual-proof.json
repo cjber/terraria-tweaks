@@ -1,16 +1,16 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "147b6a862ab40ffe4f569b2445b8d66341d37db1d632c20349a539e4876fbc3a",
-  "source_commit": "9066114d0284762a3f7707003cd9b8e822b58269",
+  "input_digest": "45c16b5ab5f184a3731db96b931ad65d98e76ff1427e57bd7d48f61317d4a806",
+  "source_commit": "d48dcba30e8ebe806b5e8b956b970a3c81353dd3",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T09:31:36Z"
+    "finished_at": "2026-12-18T09:43:18Z"
   },
   "review": {
     "reviewer": "model:claude-sonnet-5-5",
-    "reviewed_at": "2026-12-18T09:36:27Z",
+    "reviewed_at": "2026-12-18T09:48:20Z",
     "coverage": {
       "verdict": "pass",
       "note": "Every tweak, including Slide Strike and the Soap Bar, has a shot, plus the settings panel."
@@ -20,7 +20,7 @@
     {
       "path": "docs/screenshots/ammo-effects.png",
       "kind": "capture",
-      "sha256": "e5760f52782cb08c6000218af8fc31b5fccc152fbf13e8a4dd27308958f384c5",
+      "sha256": "9e13223671fbc7dcb32d9bb1fda4ca636c9044601b9ea9614f9a54df9c873a66",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -31,12 +31,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Shadowflame arrows hitting a Unicorn tinted yellow by Ichor, archer at left."
+      "note": "Shadowflame arrows hitting a Unicorn tinted yellow by Ichor."
     },
     {
       "path": "docs/screenshots/config.png",
       "kind": "capture",
-      "sha256": "3ba28a2dbe67cab7f6b1f6810c36f37c77a8d9a916d5cf27ded28b8cd52383a6",
+      "sha256": "b0ea17b4596e597efa1c2c8f25e60a4dc1dda23c42d37ead4a175b51ebcd24fc",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -47,12 +47,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The settings screen with feature headings and switches, readable."
+      "note": "Settings screen with feature headings and switches."
     },
     {
       "path": "docs/screenshots/galebound-armor.png",
       "kind": "capture",
-      "sha256": "d130346171ccb7941993a9acf3870721da202e61965ad7a2ff91a9a0718a2032",
+      "sha256": "e070819190191bee40083d0b5e4252459e2ca3d4609c9190d33a038d4adbeb35",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -63,12 +63,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Full Galebound set worn with the breastplate tooltip and set bonus."
+      "note": "Galebound set with breastplate tooltip."
     },
     {
       "path": "docs/screenshots/greater-stink-potion.png",
       "kind": "capture",
-      "sha256": "7a4432149ba6b0abe726ae5f6e546c1c8fef1cba349b432c8be556ff6b9688c0",
+      "sha256": "662152f448df42b73f9518605d45fd41fbdf18d0684eee427dbb42187d2ff1e6",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -79,12 +79,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Stinky at 20 minutes with the buff tooltip and chat line."
+      "note": "Stinky at 20 minutes with tooltip and chat line."
     },
     {
       "path": "docs/screenshots/horseshoe-accessories.png",
       "kind": "capture",
-      "sha256": "719ef1ac7ee8d55463f69a8403445a4b859212b8dec0b99d04f28a5f4139563f",
+      "sha256": "3d3c6827510675fbf867efc57c05fc0d751b031f2537087f771cb34eab1f9e63",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -95,12 +95,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Hermes Boots tooltip with the Lucky Horseshoe line."
+      "note": "Hermes Boots with the Lucky Horseshoe tooltip line."
     },
     {
       "path": "docs/screenshots/ninja-dash.png",
       "kind": "capture",
-      "sha256": "9afb7b1cc1efe65df7ee2142decda835a123c37c4857be1af3c5fdf3c2d35fc3",
+      "sha256": "0b4059bdf35be5927187ad20770370b688f8d0e3b556fec3a1e046e318c7139f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -111,12 +111,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Dash through a row of zombies with the flickering i-frame afterimages."
+      "note": "Dash through zombies with i-frame afterimages."
     },
     {
       "path": "docs/screenshots/slide-strike.png",
       "kind": "capture",
-      "sha256": "29997079537d764607cb47d24382bb0ff029312602be20685ede8d739f4bd022",
+      "sha256": "17879a7827691b42c159eaa273a2fe642c657347b5eb275b448d24bc064690f7",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -127,12 +127,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Turbo Soapy Boots runner at dusk with a bubble trail and an airborne struck zombie."
+      "note": "Turbo Soapy Boots runner at dusk, bubble trail, airborne struck zombie."
     },
     {
       "path": "docs/screenshots/soap-bar.png",
       "kind": "capture",
-      "sha256": "157e26b4508c9ca7e4074219713c16d8d1431196d529d61956a8dcd4b418105c",
+      "sha256": "b0222f035fc3560fab6dd86c5b84ff78f665ec0fe149fcedc1d706d0f14fc6a3",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -143,12 +143,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "A Soap Bar bursting on the first of three zombies."
+      "note": "Soap Bar bursting on the first of three zombies."
     },
     {
       "path": "docs/screenshots/soapy-boots.png",
       "kind": "capture",
-      "sha256": "2a8e99f60d0b0534d070dad83dbee3029733bbd24f69c89ce99380ec4173f26c",
+      "sha256": "c491329ed0216e469589381151a3c97c79540856b95252a7ebb526dd3aa8c333",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -159,12 +159,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Runner in Soapy Boots at speed with bubbles in the Hallow."
+      "note": "Runner in Soapy Boots at speed with bubbles."
     },
     {
       "path": "docs/screenshots/tinkerer-prefixes.png",
       "kind": "capture",
-      "sha256": "9d0e6ee30f12d7f5bfe87a221c3a5201899e6a5955304363639a2afa79fbcc2c",
+      "sha256": "3ca667fd0a67dde391980f9de5ff0792188d75aef8c1b4461eb49f139b5208b4",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -175,7 +175,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Reforge at the Goblin Tinkerer with tier readout and chat line."
+      "note": "Reforge with tier readout and chat line."
     },
     {
       "path": "media/icon-400.png",
@@ -184,7 +184,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "The Soap Bar sprite at native size with bubbles on a plain background."
+      "note": "Soap Bar sprite at native size with bubbles on a plain background."
     }
   ]
 }
