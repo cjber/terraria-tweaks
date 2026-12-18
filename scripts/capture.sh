@@ -211,9 +211,8 @@ run_client() {
     export XDG_CONFIG_HOME="$CAPTURE_SAVE/home/.config"
     export XDG_CACHE_HOME="$CAPTURE_SAVE/home/.cache"
     export LD_LIBRARY_PATH="$CAPTURE_TML/Libraries/Native/Linux${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-    # tModLoader appends pulseaudio to the dummy driver list; with a reachable PulseAudio server the client dies with "Audio device already open".
-    export PULSE_SERVER=unix:/nonexistent
-    export SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null SDL_VIDEODRIVER=x11 GDK_BACKEND=x11 XDG_SESSION_TYPE=x11
+    # tModLoader opens two audio devices and its bundled SDL 2.28 dummy driver allows one, so the client writes audio to /dev/null.
+    export SDL_AUDIODRIVER=disk SDL_DISKAUDIOFILE=/dev/null ALSOFT_DRIVERS=null SDL_VIDEODRIVER=x11 GDK_BACKEND=x11 XDG_SESSION_TYPE=x11
     export TWEAKS_FOR_TERRARIA_CAPTURE=1
     export TWEAKS_FOR_TERRARIA_CAPTURE_PLAYER_ONLY="$CAPTURE_PLAYER_ONLY"
     export TWEAKS_FOR_TERRARIA_CAPTURE_DIR="$CAPTURE_OUT"
