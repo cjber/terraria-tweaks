@@ -130,6 +130,14 @@ public sealed class TweaksConfig : ModConfig
     [DefaultValue(true)]
     public bool SoapyBubbleEffects { get; set; } = true;
 
+    [DefaultValue(true)]
+    public bool EnableSlideStrike { get; set; } = true;
+
+    [DefaultValue(SlideStrike.DefaultMultiplier)]
+    [Range(SlideStrike.MinMultiplier, SlideStrike.MaxMultiplier)]
+    [Increment(0.05f)]
+    public float SlideStrikeDamageMultiplier { get; set; } = SlideStrike.DefaultMultiplier;
+
     public override ModConfig Clone()
     {
         var clone = (TweaksConfig)MemberwiseClone();

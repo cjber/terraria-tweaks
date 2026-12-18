@@ -20,5 +20,6 @@
     <Compile Include="../TerrariaTweaks/Common/RangerArmorStats.cs" Link="RangerArmorStats.cs" />
     <Compile Include="../TerrariaTweaks/Common/SoapyMovement.cs" Link="SoapyMovement.cs" />
     <Compile Include="../TerrariaTweaks/Common/SoapyFeedback.cs" Link="SoapyFeedback.cs" />
+    <Compile Include="../TerrariaTweaks/Common/SlideStrike.cs" Link="SlideStrike.cs" />
   </ItemGroup>
 </Project>

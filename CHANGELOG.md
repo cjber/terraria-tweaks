@@ -4,6 +4,10 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ## [Unreleased]
 
+- Slide Strike: running into an enemy at 25 mph or faster in Soapy Boots hits it for damage and knockback that grow with speed.
+- Soap Bar: a thrown item that lathers the enemy it hits and enemies near it. Lathered enemies take 25% more Slide Strike damage and fly twice as far.
+- New icon drawn from the Soap Bar.
+
 ### Added
 
 - Soapy Boots, Grippy Soapy Boots and Turbo Soapy Boots, slippery boots that build speed gradually to 40 or 50 mph and slide when you let go, with Work Bench and Tinkerer's Workshop recipes and Shimmer recycling back to Soapy Boots.

@@ -825,5 +825,22 @@ Check("each recipe needs both lunar materials",
     Check("reset returns to a fresh slide", resetFeedback.Advance(6f, 0, true, true) == SoapyEffect.SlideStart);
 }
 
+// Slide Strike rules.
+{
+    float V(float mph) => mph / SoapyMovement.PixelsPerTickPerMph;
+    Check("slide strike needs 25 mph", !SlideStrike.Triggers(V(24.9f)) && SlideStrike.Triggers(V(25f)));
+    Check("slide strike works in either direction", SlideStrike.Triggers(-V(30f)));
+    Check("below the threshold deals nothing", SlideStrike.Damage(V(10f), false, 1f) == 0);
+    Check("25 mph deals the base damage", SlideStrike.Damage(V(25f), false, 1f) == 10);
+    Check("40 mph deals 28", SlideStrike.Damage(V(40f), false, 1f) == 28);
+    Check("50 mph deals 40", SlideStrike.Damage(V(50f), false, 1f) == 40);
+    Check("lathered adds 25 percent", SlideStrike.Damage(V(40f), true, 1f) == 35);
+    Check("damage multiplier scales", SlideStrike.Damage(V(40f), false, 2f) == 56);
+    Check("multiplier clamps low", SlideStrike.Damage(V(25f), false, 0.1f) == 5);
+    Check("NaN multiplier falls back to 1", SlideStrike.Damage(V(25f), false, float.NaN) == 10);
+    Check("knockback grows with speed", SlideStrike.Knockback(V(50f), false) > SlideStrike.Knockback(V(25f), false));
+    Check("lathered doubles knockback", SlideStrike.Knockback(V(40f), true) == SlideStrike.Knockback(V(40f), false) * 2f);
+}
+
 Console.WriteLine($"{passed} passed, {failures} failed");
 return failures == 0 ? 0 : 1;
