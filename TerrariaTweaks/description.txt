@@ -1,3 +1,3 @@
-A bundle of seven switchable gameplay tweaks: Master Ninja Gear dash i-frames, preserved ammo effects on converted shots, Goblin Tinkerer prefix progression, Lucky Horseshoe accessories, the Greater Stink Potion with duration stacking, the optional Galebound ranger armor set and slippery Soapy Boots.
+A bundle of seven switchable gameplay tweaks: Master Ninja Gear dash i-frames, preserved ammo effects on converted shots, Goblin Tinkerer prefix progression, Lucky Horseshoe accessories, the Greater Stink Potion with duration stacking, the optional Galebound ranger armor set and slippery Soapy Boots with Slide Strike and thrown Soap Bars.
 
 Open Settings, Mod Configuration, Terraria Tweaks to switch any tweak off or adjust its options. All settings are server-side and apply to everyone on the world.
