@@ -92,7 +92,6 @@ public class CaptureSystem : ModSystem
     private int hoverType;
     private int hoverAttempt;
     private int hoverSettled;
-    private bool configShot;
     private int configFrames;
     private Mod tweaks;
 
@@ -183,10 +182,7 @@ public class CaptureSystem : ModSystem
         }
         foreach (GameInterfaceLayer layer in layers)
         {
-            bool hide = layer.Name == "Vanilla: Cursor" || layer.Name == "Vanilla: Settings Button";
-            if (configShot)
-                hide |= layer.Name is "Vanilla: Resource Bars" or "Vanilla: Hotbar" or "Vanilla: Info Accessories Bar" or "Vanilla: Map / Minimap" or "Vanilla: Inventory";
-            if (hide)
+            if (layer.Name == "Vanilla: Cursor" || layer.Name == "Vanilla: Settings Button")
                 layer.Active = false;
         }
     }
@@ -249,7 +245,6 @@ public class CaptureSystem : ModSystem
         Aiming = false;
         staticFocusX = float.NaN;
         stagedNpcs.Clear();
-        configShot = index == ShotConfig;
         Main.hideUI = index is ShotAmmo or ShotNinja or ShotSoapy;
         Main.playerInventory = false;
         Main.InReforgeMenu = false;
@@ -608,26 +603,6 @@ public class CaptureSystem : ModSystem
         return false;
     }
 
-    /// <summary>Drops the empty "Notification:" strip, which says nothing until a setting needs a warning.</summary>
-    private static void RemoveNotificationBar(UIElement element)
-    {
-        if (element == null)
-            return;
-        var children = (System.Collections.IEnumerable)typeof(UIElement)
-            .GetProperty("Elements", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public)
-            ?.GetValue(element);
-        if (children == null)
-            return;
-        foreach (UIElement child in children.Cast<UIElement>().ToArray())
-        {
-            string text = child.GetType().GetProperty("Text")?.GetValue(child)?.ToString();
-            if (text != null && text.StartsWith("Notification", StringComparison.Ordinal))
-                element.RemoveChild(child);
-            else
-                RemoveNotificationBar(child);
-        }
-    }
-
     private bool InFrame(Vector2 point, float margin)
     {
         Vector2 onScreen = (point - Main.screenPosition - new Vector2(Main.screenWidth, Main.screenHeight) / 2f) * zoom;
@@ -938,7 +913,7 @@ public class CaptureSystem : ModSystem
         if (shotIndex == ShotConfig && phase == 1 && !waitingForSave && !done)
         {
             // The open config pauses a single-player game and stops PostUpdateEverything, so the shot counts drawn frames.
-            RemoveNotificationBar(Main.InGameUI.CurrentState);
+            SetMouse(-50, -50);
             if (++configFrames >= 60)
             {
                 configFrames = 0;

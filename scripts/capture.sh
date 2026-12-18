@@ -84,12 +84,18 @@ steam_xvfb_pid=
 steam_start_pid=
 started_steam=0
 gen_pid=
+client_pid=
 cleanup() {
   set +e
   trap - EXIT
   if [[ -n ${gen_pid:-} ]] && kill -0 "$gen_pid" 2>/dev/null; then
     kill "$gen_pid" 2>/dev/null
     wait "$gen_pid" 2>/dev/null
+  fi
+  if [[ -n ${client_pid:-} ]]; then
+    kill -TERM -- -"$client_pid" 2>/dev/null || true
+    sleep 2
+    kill -KILL -- -"$client_pid" 2>/dev/null || true
   fi
   if (( started_steam )); then
     DISPLAY=":$steam_display" steam -shutdown >/dev/null 2>&1 || true
@@ -196,7 +202,7 @@ run_client() {
   local logfile=$1
   local player_only=$2
   export CAPTURE_PLAYER_ONLY="$player_only"
-  local attempt pid
+  local attempt
   for attempt in 1 2; do
   rm -f "$clientlog"
   setsid timeout "${CAPTURE_CLIENT_TIMEOUT:-900}" xvfb-run -n $((300 + RANDOM % 600)) -a -s "-screen 0 1600x900x24 -nolisten tcp" bash -c '
@@ -220,18 +226,19 @@ run_client() {
         -skipselect "Capture:$CAPTURE_WORLD"
     fi
   ' > "$logfile" 2>&1 &
-  pid=$!
+  client_pid=$!
   # An Xvfb that died under the client leaves tModLoader on the offscreen driver and never loads mods: retry once.
-  while kill -0 "$pid" 2>/dev/null; do
+  while kill -0 "$client_pid" 2>/dev/null; do
     if grep -q 'SDL Video Diver: offscreen' "$clientlog" 2>/dev/null; then
-      kill -TERM -- -"$pid" 2>/dev/null || true
+      kill -TERM -- -"$client_pid" 2>/dev/null || true
       sleep 2
-      kill -KILL -- -"$pid" 2>/dev/null || true
+      kill -KILL -- -"$client_pid" 2>/dev/null || true
       break
     fi
     sleep 2
   done
-  wait "$pid" 2>/dev/null || true
+  wait "$client_pid" 2>/dev/null || true
+  client_pid=
   display_ok && break
   done
   if ! display_ok; then

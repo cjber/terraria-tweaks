@@ -29,7 +29,7 @@ public struct SoapyFeedback
     /// <summary>
     /// Returns the effect to show for this tick. Releasing the keys at speed starts a slide with a
     /// splash, then drops bubbles every few ticks; holding a direction above the run threshold drops
-    /// a bubble on a slower interval. Effects off, airborne or slow movement clear the state.
+    /// a bubble on a faster interval. Effects off, airborne or slow movement clear the state.
     /// </summary>
     public SoapyEffect Advance(float velocityX, int direction, bool enabled, bool grounded)
     {

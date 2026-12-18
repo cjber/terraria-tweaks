@@ -26,11 +26,11 @@ PALETTE = {
 # 40x40 plain background. The grid is composed from filled shapes, then outlined one pixel wide.
 SIZE = 30
 HANDLE_FROM = (5.5, 24.5)
-HANDLE_TO = (18.0, 12.0)
-HEAD = (21.0, 9.0)
-HEAD_RADIUS = 7.2
-JAW_WIDTH = 2.6
-JAW_DEPTH = 6.0
+HANDLE_TO = (17.0, 13.0)
+HEAD_LENGTH = 8.0
+HEAD_HALF_WIDTH = 5.0
+JAW_HALF_WIDTH = 3.0
+JAW_DEPTH = 5.5
 
 
 def _object() -> list[str]:
@@ -48,14 +48,13 @@ def _object() -> list[str]:
             if -1.5 <= along <= length and abs(across) <= 2.4:
                 # Wood grip: highlight on one edge, shadow on the other.
                 grid[y][x] = "V" if across < -1.0 else ("w" if across > 1.0 else "W")
-            hx, hy = x + 0.5 - HEAD[0], y + 0.5 - HEAD[1]
-            if hx * hx + hy * hy <= HEAD_RADIUS**2:
-                a = hx * ux + hy * uy
-                s = -hx * uy + hy * ux
-                if a > HEAD_RADIUS - JAW_DEPTH and abs(s) < JAW_WIDTH:
+            if length - 1.0 <= along <= length + HEAD_LENGTH and abs(across) <= HEAD_HALF_WIDTH:
+                if abs(across) > HEAD_HALF_WIDTH - 1.2 and along > length + HEAD_LENGTH - 1.2:
+                    continue  # round off the jaw tips
+                if along > length + HEAD_LENGTH - JAW_DEPTH and abs(across) < JAW_HALF_WIDTH:
                     grid[y][x] = "."
                 else:
-                    grid[y][x] = "L" if s < -2.5 else ("D" if s > 2.5 else "M")
+                    grid[y][x] = "L" if across < -2.0 else ("D" if across > 2.0 else "M")
     outline = [row[:] for row in grid]
     for y in range(SIZE):
         for x in range(SIZE):

@@ -7,7 +7,7 @@ Seven gameplay changes for [tModLoader](https://tmodloader.net) on Terraria 1.4.
 
 ![Shadowflame Bow firing Ichor Arrows at a Unicorn in the Hallow](docs/screenshots/ammo-effects.png)
 
-A Shadowflame Bow firing Ichor Arrows at a Unicorn in the Hallow. The arrows keep the bow's Shadowflame, and the Ichor they carry lands with it and tints the Unicorn yellow.
+A Shadowflame Bow turns Ichor Arrows into Shadowflame arrows, and they still apply Ichor, tinting the Unicorn yellow.
 
 ## Install
 
