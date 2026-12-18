@@ -585,7 +585,8 @@ public class CaptureSystem : ModSystem
         }
         if (timer < 40)
             return false;
-        SetMouse(48, 92);
+        // Buff icons sit 38 px apart; hover the Stinky one, which is not always first.
+        SetMouse(48 + 38 * index, 92);
         return timer >= 100;
     }
 
