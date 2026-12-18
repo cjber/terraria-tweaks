@@ -23,7 +23,9 @@ if [[ -n $(find TweaksForTerraria -type f -newer dist/tweaks-for-terraria.tmod !
 fi
 
 
-shots=(ammo-effects ninja-dash soapy-boots slide-strike soap-bar tinkerer-prefixes horseshoe-accessories greater-stink-potion galebound-armor config)
+shots=(ammo-effects ninja-dash soapy-boots slide-strike soap-bar tinkerer-prefixes horseshoe-accessories greater-stink-potion galebound-armor config header)
+# CAPTURE_SHOTS="slide-strike soap-bar" restages only those shots, to iterate on a scene; a full run rewrites the gallery.
+[[ -n ${CAPTURE_SHOTS:-} ]] && read -ra shots <<< "$CAPTURE_SHOTS"
 save=$PWD/.cache/capture
 out=$save/out
 build_dir=$PWD/.build/TweaksForTerrariaCapture
@@ -190,6 +192,9 @@ printf '[\n  "TweaksForTerraria",\n  "TweaksForTerrariaCapture"\n]\n' > "$save/M
 
 export CAPTURE_SAVE="$save" CAPTURE_TML="$run_tml"
 export CAPTURE_WORLD="$world" CAPTURE_OUT="$out"
+CAPTURE_SHOT_FILES=$(printf "%s.png," "${shots[@]}")
+export CAPTURE_SHOT_FILES=${CAPTURE_SHOT_FILES%,}
+if [[ -z ${CAPTURE_SHOTS:-} ]]; then CAPTURE_SHOT_FILES=; fi
 clientlog=$run_tml/tModLoader-Logs/client.log
 
 # The client must run on the 1600x900 Xvfb: the offscreen driver or another mode photographs a cropped, black frame.
@@ -216,6 +221,7 @@ run_client() {
     export TWEAKS_FOR_TERRARIA_CAPTURE=1
     export TWEAKS_FOR_TERRARIA_CAPTURE_PLAYER_ONLY="$CAPTURE_PLAYER_ONLY"
     export TWEAKS_FOR_TERRARIA_CAPTURE_DIR="$CAPTURE_OUT"
+    export TWEAKS_FOR_TERRARIA_CAPTURE_SHOTS="$CAPTURE_SHOT_FILES"
     unset WAYLAND_DISPLAY
     cd "$CAPTURE_TML"
     if [[ $CAPTURE_PLAYER_ONLY == 1 ]]; then
@@ -270,7 +276,7 @@ for shot in "${shots[@]}"; do
   fi
 done
 
-python3 - "$out" <<'PY'
+python3 - "$out" "${shots[@]}" <<'PY'
 import shutil
 import sys
 from pathlib import Path
@@ -278,18 +284,7 @@ from PIL import Image, ImageStat
 
 out = Path(sys.argv[1])
 dest = Path("docs/screenshots")
-names = [
-    "ammo-effects.png",
-    "ninja-dash.png",
-    "soapy-boots.png",
-    "slide-strike.png",
-    "soap-bar.png",
-    "tinkerer-prefixes.png",
-    "horseshoe-accessories.png",
-    "greater-stink-potion.png",
-    "galebound-armor.png",
-    "config.png",
-]
+names = [f"{shot}.png" for shot in sys.argv[2:]]
 failed = False
 for name in names:
     path = out / name
@@ -326,6 +321,11 @@ if failed:
     sys.exit(1)
 dest.mkdir(parents=True, exist_ok=True)
 for name in names:
-    shutil.copyfile(out / name, dest / name)
+    if name == "header.png":
+        # The store banner is a 3:1 crop of the scene that keeps the title and the ground.
+        Path("media").mkdir(exist_ok=True)
+        Image.open(out / name).crop((0, 280, 1600, 813)).save("media/header.png")
+    else:
+        shutil.copyfile(out / name, dest / name)
 print("captured docs/screenshots/" + ", ".join(names))
 PY

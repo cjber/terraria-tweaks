@@ -39,6 +39,7 @@ public class CaptureSystem : ModSystem
         "greater-stink-potion.png",
         "galebound-armor.png",
         "config.png",
+        "header.png",
     };
 
     private const int ShotAmmo = 0;
@@ -51,9 +52,17 @@ public class CaptureSystem : ModSystem
     private const int ShotStink = 7;
     private const int ShotArmor = 8;
     private const int ShotConfig = 9;
+    private const int ShotHeader = 10;
 
-    // Share of the frame height above the ground line, which leaves only a few daylit tiles below it.
-    private const float GroundLine = 0.86f;
+    // Pack slot in the bottom row, so the tooltip opens over the world and not over other slots.
+    private const int HorseshoeSlot = 43;
+
+    // The tinkerer hall is built last: it stays in the world, so every shot after it would sit in front of its wall.
+    private static readonly int[] ShotOrder =
+    {
+        ShotAmmo, ShotNinja, ShotSoapy, ShotHeader, ShotStrike, ShotSoapBar, ShotHorseshoe, ShotStink, ShotArmor, ShotTinkerer, ShotConfig,
+    };
+
     private const int ShotTimeout = 3600;
 
     internal static bool Scripted;
@@ -65,6 +74,7 @@ public class CaptureSystem : ModSystem
 
     private bool active;
     private bool playerOnly;
+    private int[] order = ShotOrder;
     private bool playerDone;
     private int playerFrames;
     private bool done;
@@ -85,6 +95,8 @@ public class CaptureSystem : ModSystem
     private int surfaceLeft;
     private int[] surface = Array.Empty<int>();
 
+    // Share of the frame height above the floor line; the rest of the frame shows ground.
+    private float groundLine = 0.78f;
     private float zoom = 2f;
     private float screenFraction = 0.5f;
     private float staticFocusX = float.NaN;
@@ -116,6 +128,13 @@ public class CaptureSystem : ModSystem
         if (string.IsNullOrEmpty(captureDir))
             captureDir = Path.Combine(Directory.GetCurrentDirectory(), ".cache", "capture", "out");
         Directory.CreateDirectory(captureDir);
+        // TWEAKS_FOR_TERRARIA_CAPTURE_SHOTS=a.png,b.png restages only those shots, to iterate on a scene.
+        string only = Environment.GetEnvironmentVariable("TWEAKS_FOR_TERRARIA_CAPTURE_SHOTS");
+        if (!string.IsNullOrEmpty(only))
+        {
+            string[] names = only.Split(',');
+            order = ShotOrder.Where(shot => names.Contains(ShotFiles[shot])).ToArray();
+        }
         Main.OnPostDraw += OnPostDraw;
         // Hovering a slot or buff draws the cursor outside the Cursor interface layer, so skip every cursor draw while staging a shot.
         On_Main.DrawCursor += (orig, bonus, smart) => { if (!Staging) orig(bonus, smart); };
@@ -168,7 +187,7 @@ public class CaptureSystem : ModSystem
         // The game zooms about the screen centre, so the unzoomed view is centred on the focus.
         Player player = Main.LocalPlayer;
         float x = float.IsNaN(staticFocusX) ? player.Center.X + (0.5f - screenFraction) * Main.screenWidth / zoom : staticFocusX;
-        float y = lastFloor - (GroundLine - 0.5f) * Main.screenHeight / zoom;
+        float y = lastFloor - (groundLine - 0.5f) * Main.screenHeight / zoom;
         Main.screenPosition = (new Vector2(x, y) - new Vector2(Main.screenWidth, Main.screenHeight) / 2f).Floor();
     }
 
@@ -203,7 +222,7 @@ public class CaptureSystem : ModSystem
             return;
         if (shotIndex < 0)
         {
-            StartShot(savedCount);
+            StartShot(order[savedCount]);
             return;
         }
         Ambient(player);
@@ -216,7 +235,7 @@ public class CaptureSystem : ModSystem
         {
             ShotAmmo => AmmoReady(player),
             ShotNinja => NinjaReady(player),
-            ShotSoapy => SoapyReady(player),
+            ShotSoapy or ShotHeader => SoapyReady(player),
             ShotTinkerer => TinkererReady(player),
             ShotHorseshoe or ShotArmor => HoverReady(player),
             ShotStink => StinkReady(player),
@@ -254,7 +273,7 @@ public class CaptureSystem : ModSystem
         Aiming = false;
         staticFocusX = float.NaN;
         stagedNpcs.Clear();
-        Main.hideUI = index is ShotAmmo or ShotNinja or ShotSoapy or ShotStrike or ShotSoapBar;
+        Main.hideUI = index is ShotAmmo or ShotNinja or ShotSoapy or ShotHeader or ShotStrike or ShotSoapBar;
         Main.playerInventory = false;
         Main.InReforgeMenu = false;
         Main.HoverItem = new Item();
@@ -264,7 +283,7 @@ public class CaptureSystem : ModSystem
         ClearEntities();
         InGameNotificationsTracker.Clear();
         Main.chatMonitor.Clear();
-        if (hallowed && shotIndex is not (ShotAmmo or ShotSoapy))
+        if (hallowed && shotIndex is not (ShotAmmo or ShotSoapy or ShotHeader))
         {
             ConvertSite(BiomeConversionID.Purity);
             hallowed = false;
@@ -301,6 +320,7 @@ public class CaptureSystem : ModSystem
                 SpawnStaged(NPCID.Zombie, baseX + 5, -1, 50000);
                 break;
             case ShotSoapy:
+            case ShotHeader:
                 Wear(player, ItemID.MythrilHelmet, ItemID.MythrilChainmail, ItemID.MythrilGreaves);
                 player.armor[3].SetDefaults(ModContent.Find<ModItem>("TweaksForTerraria", "SoapyBoots").Type);
                 Set(player, 0, ItemID.Picksaw);
@@ -313,22 +333,20 @@ public class CaptureSystem : ModSystem
                 Wear(player, ItemID.MythrilHelmet, ItemID.MythrilChainmail, ItemID.MythrilGreaves);
                 player.armor[3].SetDefaults(ModContent.Find<ModItem>("TweaksForTerraria", "TurboSoapyBoots").Type);
                 Set(player, 0, ItemID.Picksaw);
-                ClearTrees(baseX - 70, baseX + 50);
                 LevelRunway(baseX - 50, baseX + 34);
                 runStart = new Vector2((baseX - 42) * 16f + 8f - player.width / 2f, SurfaceAt(baseX - 42) * 16f - player.height);
-                Stand(player, 2.6f, 0.3f, -42);
+                Stand(player, 4f, 0.3f, -42, 0.76f);
                 SpawnStrikeZombies();
                 break;
             case ShotSoapBar:
                 Wear(player, ItemID.MythrilHelmet, ItemID.MythrilChainmail, ItemID.MythrilGreaves);
                 player.armor[3].SetDefaults(ModContent.Find<ModItem>("TweaksForTerraria", "SoapyBoots").Type);
                 Set(player, 0, ModContent.Find<ModItem>("TweaksForTerraria", "SoapBar").Type, 99);
-                ClearTrees(baseX - 40, baseX + 40);
                 LevelRunway(baseX - 14, baseX + 14);
-                Stand(player, 3f, 0.3f, -6);
-                SpawnStaged(NPCID.Zombie, baseX + 2, -1, 50000);
+                Stand(player, 4.5f, 0.25f, -6, 0.76f);
+                SpawnStaged(NPCID.Zombie, baseX - 2, -1, 50000);
+                SpawnStaged(NPCID.Zombie, baseX + 1, -1, 50000);
                 SpawnStaged(NPCID.Zombie, baseX + 4, -1, 50000);
-                SpawnStaged(NPCID.Zombie, baseX + 6, -1, 50000);
                 break;
             case ShotTinkerer:
                 Main.hardMode = true;
@@ -344,18 +362,18 @@ public class CaptureSystem : ModSystem
                 break;
             case ShotHorseshoe:
                 Wear(player, ItemID.HallowedHelmet, ItemID.HallowedPlateMail, ItemID.HallowedGreaves);
-                player.armor[3].SetDefaults(ItemID.HermesBoots);
-                player.armor[4].SetDefaults(ItemID.CloudinaBottle);
-                player.armor[5].SetDefaults(ItemID.BandofRegeneration);
+                player.armor[3].SetDefaults(ItemID.CloudinaBottle);
+                player.armor[4].SetDefaults(ItemID.BandofRegeneration);
                 Set(player, 0, ItemID.TerraBlade);
+                Set(player, HorseshoeSlot, ItemID.HermesBoots);
                 hoverType = ItemID.HermesBoots;
                 ListHermesBoots();
-                Stand(player, 3f, 0.7f, 0);
+                Stand(player, 4f, 0.72f, 0, 0.76f);
                 break;
             case ShotStink:
                 Wear(player, ItemID.MoltenHelmet, ItemID.MoltenBreastplate, ItemID.MoltenGreaves);
                 Set(player, 0, ModContent.Find<ModItem>("TweaksForTerraria", "GreaterStinkPotion").Type, 5);
-                Stand(player, 3f, 0.5f, 0);
+                Stand(player, 4f, 0.5f, 0, 0.76f);
                 break;
             case ShotArmor:
                 Wear(
@@ -367,7 +385,7 @@ public class CaptureSystem : ModSystem
                 Set(player, 0, ItemID.VortexBeater);
                 Set(player, 54, ItemID.ChlorophyteBullet, 300);
                 hoverType = ModContent.Find<ModItem>("TweaksForTerraria", "GaleboundBreastplate").Type;
-                Stand(player, 3f, 0.7f, 0);
+                Stand(player, 3f, 0.7f, 0, 0.76f);
                 break;
             default:
                 Wear(player, ItemID.HallowedHelmet, ItemID.HallowedPlateMail, ItemID.HallowedGreaves);
@@ -394,8 +412,9 @@ public class CaptureSystem : ModSystem
     }
 
     /// <summary>Stands the player on the surface at an offset from the site centre and sets the camera.</summary>
-    private void Stand(Player player, float shotZoom, float playerScreenFraction, int offsetTiles)
+    private void Stand(Player player, float shotZoom, float playerScreenFraction, int offsetTiles, float ground = 0.86f)
     {
+        groundLine = ground;
         zoom = shotZoom;
         screenFraction = playerScreenFraction;
         int x = baseX + offsetTiles;
@@ -418,7 +437,7 @@ public class CaptureSystem : ModSystem
         Main.snowMoon = false;
         Main.invasionType = 0;
         Main.UIScale = 1f;
-        Main.hideUI = shotIndex is ShotAmmo or ShotNinja or ShotSoapy or ShotStrike or ShotSoapBar;
+        Main.hideUI = shotIndex is ShotAmmo or ShotNinja or ShotSoapy or ShotHeader or ShotStrike or ShotSoapBar;
         player.statMana = player.statManaMax2;
         if (shotIndex != ShotNinja)
             player.statLife = player.statLifeMax2;
@@ -525,7 +544,7 @@ public class CaptureSystem : ModSystem
         foreach (NPC old in Main.npc)
             old.active = false;
         int lathered = ModContent.Find<ModBuff>("TweaksForTerraria", "Lathered").Type;
-        foreach (int offset in new[] { -12, -2, 8, 18 })
+        foreach (int offset in new[] { -8, -1, 6, 13 })
         {
             SpawnStaged(NPCID.Zombie, baseX + offset, -1, 50000);
             NPC npc = Main.npc[stagedNpcs[stagedNpcs.Count - 1].Index];
@@ -634,7 +653,10 @@ public class CaptureSystem : ModSystem
         // opens to its left, over the pack, and leaves the slots visible.
         int column = hoverAttempt / 23;
         int row = hoverAttempt % 23;
-        SetMouse(1590 - column * 20, 130 + row * 20);
+        if (shotIndex == ShotHorseshoe)
+            SetMouse(42 + HorseshoeSlot % 10 * 47, 45 + HorseshoeSlot / 10 * 47);
+        else
+            SetMouse(1590 - column * 20, 130 + row * 20);
         if (timer < 40)
             return false;
         bool worn = Main.HoverItem.type == hoverType && (shotIndex != ShotArmor || Main.HoverItem.wornArmor);
@@ -721,21 +743,6 @@ public class CaptureSystem : ModSystem
     }
 
     /// <summary>Cuts the natural ground between two columns to one level so a runner never meets a step.</summary>
-    /// <summary>Fells every tree in a stretch of the surface so the staged scene is not hidden behind trunks.</summary>
-    private void ClearTrees(int from, int to)
-    {
-        for (int x = from; x <= to; x++)
-        {
-            for (int y = groundY - 45; y < groundY; y++)
-            {
-                Tile tile = Main.tile[x, y];
-                if (tile.HasTile && tile.TileType == TileID.Trees)
-                    tile.HasTile = false;
-            }
-        }
-        WorldGen.RangeFrame(from, groundY - 45, to, groundY);
-    }
-
     private void LevelRunway(int from, int to)
     {
         for (int x = from; x <= to; x++)
@@ -1031,6 +1038,8 @@ public class CaptureSystem : ModSystem
         string name = ShotFiles[shotIndex];
         try
         {
+            if (shotIndex == ShotHeader)
+                DrawTitle();
             SaveScreenshot(Path.Combine(captureDir, name));
         }
         catch (Exception exception)
@@ -1044,7 +1053,7 @@ public class CaptureSystem : ModSystem
         Scripted = false;
         if (Main.InGameUI.IsVisible)
             Main.InGameUI.SetState(null);
-        if (++savedCount < ShotFiles.Length)
+        if (++savedCount < order.Length)
             return;
         done = true;
         if (unclear > 0)
@@ -1055,6 +1064,15 @@ public class CaptureSystem : ModSystem
         }
         Mod.Logger.Info($"{Prefix} DONE");
         Main.instance.Exit();
+    }
+
+    /// <summary>Sets the mod's name in the game's own title font over the header scene.</summary>
+    private static void DrawTitle()
+    {
+        Main.spriteBatch.Begin();
+        Utils.DrawBorderStringBig(Main.spriteBatch, "Terraria Tweaks", new Vector2(520f, 370f), Color.White, 2.2f, 0.5f, 0.5f);
+        Utils.DrawBorderStringBig(Main.spriteBatch, "Seven switchable gameplay tweaks", new Vector2(520f, 450f), new Color(255, 240, 160), 0.8f, 0.5f, 0.5f);
+        Main.spriteBatch.End();
     }
 
     private static void SaveScreenshot(string path)

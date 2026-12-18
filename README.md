@@ -1,4 +1,4 @@
-# Terraria Tweaks
+![Terraria Tweaks](media/header.png)
 
 Seven gameplay changes for Terraria in one mod, from dash i-frames and kept ammo effects to slippery Soapy Boots that ram enemies at speed. Every tweak has its own switch in one server-side config.
 
@@ -23,8 +23,6 @@ Requires tModLoader for Terraria 1.4.4.
 ## Slide Strike
 
 Run fast in Soapy Boots and the boots hit back. At 25 mph or faster, touching an enemy deals damage and knockback that grow with your speed: 10 damage at 25 mph, 28 at 40 mph and 40 at 50 mph. Each enemy can be struck once every 20 ticks, and a setting scales the damage from 0.5 to 2.0.
-
-The lead image shows a Turbo Soapy Boots runner at top speed launching a lathered zombie.
 
 ## Soap Bar and Lathered
 
@@ -104,6 +102,10 @@ The full Galebound set with the breastplate tooltip.
 ## One config for every tweak
 
 Each tweak has its own heading and switch under Settings > Mod Configuration > Terraria Tweaks. Turn off what you do not want; the rest keep working.
+
+![The Terraria Tweaks settings screen with feature sections](docs/screenshots/config.png)
+
+The grouped settings screen.
 
 ## Compatibility
 
