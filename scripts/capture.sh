@@ -23,7 +23,7 @@ if [[ -n $(find TweaksForTerraria -type f -newer dist/tweaks-for-terraria.tmod !
 fi
 
 
-shots=(ammo-effects ninja-dash soapy-boots slide-strike soap-bar tinkerer-prefixes horseshoe-accessories greater-stink-potion galebound-armor config header)
+shots=(ammo-effects ninja-dash soapy-boots slide-strike soap-bar suds-rink soap-launcher tinkerer-prefixes horseshoe-accessories greater-stink-potion galebound-armor config header)
 # CAPTURE_SHOTS="slide-strike soap-bar" restages only those shots, to iterate on a scene; a full run rewrites the gallery.
 [[ -n ${CAPTURE_SHOTS:-} ]] && read -ra shots <<< "$CAPTURE_SHOTS"
 save=$PWD/.cache/capture

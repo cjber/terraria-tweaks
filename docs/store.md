@@ -2,7 +2,7 @@
 
 ![Terraria Tweaks](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/media/header.png)
 
-Seven gameplay changes for Terraria in one mod, from dash i-frames and kept ammo effects to slippery Soapy Boots that ram enemies at speed. Every tweak has its own switch in one server-side config.
+Eight gameplay changes for Terraria in one mod, from dash i-frames and kept ammo effects to slippery Soapy Boots and a Slick Soap rink. Every tweak has its own switch in one server-side config.
 
 ![A runner in Turbo Soapy Boots ramming a lathered zombie at dusk](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/docs/screenshots/slide-strike.png)
 
@@ -31,6 +31,22 @@ Throw an upgrade into Shimmer to get Soapy Boots back. The boots drive movement 
 ![A runner in Soapy Boots at speed leaving a trail of bubbles](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/docs/screenshots/soapy-boots.png)
 
 Soapy Boots at speed, with the bubble trail behind.
+
+## Suds Rink
+
+Slick Soap turns a floor into a rink. Craft 10 Slick Soap Blocks at a Work Bench from 5 Soap Bars and 10 Stone Blocks, then craft 2 Slick Soap Platforms from 1 block. While you stand on Slick Soap in Soapy Boots you build speed twice as fast, and enemies on it keep Lathered and slide when hit.
+
+Every Slide Strike on a different enemy within 3 seconds adds a stack of Momentum, up to 5. Each stack adds 4% Slide Strike damage and 2 mph of top speed, and a stack falls every second once you stop hitting.
+
+![A runner in Turbo Soapy Boots chaining Slide Strikes across a Slick Soap rink with Momentum active](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/docs/screenshots/suds-rink.png)
+
+Turbo Soapy Boots on a Slick Soap rink, with Momentum building as the zombies fly.
+
+The Soap Bar Launcher fires Soap Bars as ammo. Craft it at a Mythril Anvil from 12 Hallowed Bars and 20 Soap Bars. Each shot lathers what it hits and bounces once off Slick Soap.
+
+![The Soap Bar Launcher firing a bar at lathered zombies on Slick Soap](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/docs/screenshots/soap-launcher.png)
+
+A Soap Bar Launcher shot flying at zombies on Slick Soap.
 
 ## Master Ninja Gear dash i-frames
 
