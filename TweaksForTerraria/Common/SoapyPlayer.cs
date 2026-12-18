@@ -12,7 +12,7 @@ public sealed class SoapyPlayer : ModPlayer
     private SoapyFeedback feedback;
     private MomentumTracker momentum;
 
-    /// <summary>The buff carries no timer of its own: it stays until the stacks are gone.</summary>
+    /// <summary>The buff shows no timer: each strike refreshes it, and it ends with the stacks.</summary>
     private const int MomentumBuffTicks = 60 * 60 * 10;
 
     public SoapyBootsTier ActiveTier { get; private set; }
@@ -25,7 +25,9 @@ public sealed class SoapyPlayer : ModPlayer
         SoapyMovementProfile profile = SoapyMovement.Profile(ActiveTier);
         TweaksConfig config = TweaksConfig.Instance;
         profile = SoapyMovement.Configure(profile, config.SoapySpeedMultiplier, config.SoapyBrakingMultiplier);
-        profile = SudsRink.WithMomentum(profile, momentum.Stacks);
+        // Stacks are counted on the owner's client only; other machines see none.
+        if (Player.whoAmI == Main.myPlayer)
+            profile = SudsRink.WithMomentum(profile, momentum.Stacks);
         if (SudsTiles.IsStandingOnSlick(Player.position, Player.width, Player.height))
             profile = SudsRink.Slick(profile, direction != 0);
         return profile;
@@ -142,8 +144,7 @@ public sealed class SoapyPlayer : ModPlayer
     {
         momentum.Strike(enemyId);
         int buff = ModContent.BuffType<Content.Buffs.Momentum>();
-        if (!Player.HasBuff(buff))
-            Player.AddBuff(buff, MomentumBuffTicks);
+        Player.AddBuff(buff, MomentumBuffTicks);
     }
 
     private void TickMomentum()

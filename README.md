@@ -50,7 +50,7 @@ Soapy Boots at speed, with the bubble trail behind.
 
 Slick Soap turns a floor into a rink. Craft 10 Slick Soap Blocks at a Work Bench from 5 Soap Bars and 10 Stone Blocks, then craft 2 Slick Soap Platforms from 1 block. While you stand on Slick Soap in Soapy Boots you build speed twice as fast, and enemies on it keep Lathered and slide when hit.
 
-Every Slide Strike on a different enemy within 3 seconds adds a stack of Momentum, up to 5. Each stack adds 4% Slide Strike damage and 2 mph of top speed, and a stack falls every second once you stop hitting.
+Every Slide Strike on a different enemy within 3 seconds adds a stack of Momentum, up to 5. Each stack adds 4% Slide Strike damage and 2 mph of top speed, and after 3 seconds without a strike, stacks fall one at a time, a second apart.
 
 ![A runner in Turbo Soapy Boots chaining Slide Strikes across a Slick Soap rink with Momentum active](docs/screenshots/suds-rink.png)
 

@@ -16,7 +16,7 @@ public sealed class Momentum : ModBuff
 
     public override void Update(Player player, ref int buffIndex)
     {
-        if (player.GetModPlayer<SoapyPlayer>().MomentumStacks == 0)
+        if (player.whoAmI == Main.myPlayer && player.GetModPlayer<SoapyPlayer>().MomentumStacks == 0)
         {
             player.DelBuff(buffIndex);
             buffIndex--;
