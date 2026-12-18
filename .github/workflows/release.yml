@@ -31,7 +31,7 @@ jobs:
           git merge-base --is-ancestor HEAD origin/main
           tag_object=$(git rev-parse "refs/tags/$GITHUB_REF_NAME")
           gh api "repos/$GITHUB_REPOSITORY/git/tags/$tag_object" | jq -e '.verification.verified'
-          grep -Fxq "version = $version" TerrariaTweaks/build.txt
+          grep -Fxq "version = $version" TweaksForTerraria/build.txt
           awk -v version="$version" '
             /^## / { if (found) exit; found = ($2 == "[" version "]"); next }
             found { print }
@@ -66,6 +66,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.release.outputs.version }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/terraria-tweaks.tmod \
+          gh release create "$GITHUB_REF_NAME" dist/tweaks-for-terraria.tmod \
             --title "Terraria Tweaks v$VERSION" \
             --notes-file "$RUNNER_TEMP/release-notes.md"

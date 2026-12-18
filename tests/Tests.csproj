@@ -8,18 +8,18 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="capture/**" />
-    <Compile Include="../TerrariaTweaks/Common/DashIFrames.cs" Link="DashIFrames.cs" />
-    <Compile Include="../TerrariaTweaks/Common/AmmoEffectTable.cs" Link="AmmoEffectTable.cs" />
-    <Compile Include="../TerrariaTweaks/Common/PrefixProgression.cs" Link="PrefixProgression.cs" />
-    <Compile Include="../TerrariaTweaks/Common/TierAnnouncementTracker.cs" Link="TierAnnouncementTracker.cs" />
-    <Compile Include="../TerrariaTweaks/Common/HorseshoeRegistry.cs" Link="HorseshoeRegistry.cs" />
-    <Compile Include="../TerrariaTweaks/Common/HorseshoeCalls.cs" Link="HorseshoeCalls.cs" />
-    <Compile Include="../TerrariaTweaks/Common/HorseshoeText.cs" Link="HorseshoeText.cs" />
-    <Compile Include="../TerrariaTweaks/Common/StinkDuration.cs" Link="StinkDuration.cs" />
-    <Compile Include="../TerrariaTweaks/Common/StinkLoot.cs" Link="StinkLoot.cs" />
-    <Compile Include="../TerrariaTweaks/Common/RangerArmorStats.cs" Link="RangerArmorStats.cs" />
-    <Compile Include="../TerrariaTweaks/Common/SoapyMovement.cs" Link="SoapyMovement.cs" />
-    <Compile Include="../TerrariaTweaks/Common/SoapyFeedback.cs" Link="SoapyFeedback.cs" />
-    <Compile Include="../TerrariaTweaks/Common/SlideStrike.cs" Link="SlideStrike.cs" />
+    <Compile Include="../TweaksForTerraria/Common/DashIFrames.cs" Link="DashIFrames.cs" />
+    <Compile Include="../TweaksForTerraria/Common/AmmoEffectTable.cs" Link="AmmoEffectTable.cs" />
+    <Compile Include="../TweaksForTerraria/Common/PrefixProgression.cs" Link="PrefixProgression.cs" />
+    <Compile Include="../TweaksForTerraria/Common/TierAnnouncementTracker.cs" Link="TierAnnouncementTracker.cs" />
+    <Compile Include="../TweaksForTerraria/Common/HorseshoeRegistry.cs" Link="HorseshoeRegistry.cs" />
+    <Compile Include="../TweaksForTerraria/Common/HorseshoeCalls.cs" Link="HorseshoeCalls.cs" />
+    <Compile Include="../TweaksForTerraria/Common/HorseshoeText.cs" Link="HorseshoeText.cs" />
+    <Compile Include="../TweaksForTerraria/Common/StinkDuration.cs" Link="StinkDuration.cs" />
+    <Compile Include="../TweaksForTerraria/Common/StinkLoot.cs" Link="StinkLoot.cs" />
+    <Compile Include="../TweaksForTerraria/Common/RangerArmorStats.cs" Link="RangerArmorStats.cs" />
+    <Compile Include="../TweaksForTerraria/Common/SoapyMovement.cs" Link="SoapyMovement.cs" />
+    <Compile Include="../TweaksForTerraria/Common/SoapyFeedback.cs" Link="SoapyFeedback.cs" />
+    <Compile Include="../TweaksForTerraria/Common/SlideStrike.cs" Link="SlideStrike.cs" />
   </ItemGroup>
 </Project>

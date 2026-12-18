@@ -10,18 +10,18 @@ if [[ ! -f $tml/tModLoader.dll ]]; then
   echo "tModLoader not found at $tml (set TML_DIR to your tModLoader install)" >&2
   exit 1
 fi
-if [[ ! -f dist/terraria-tweaks.tmod ]]; then
-  echo "dist/terraria-tweaks.tmod not found: run scripts/gate.sh first" >&2
+if [[ ! -f dist/tweaks-for-terraria.tmod ]]; then
+  echo "dist/tweaks-for-terraria.tmod not found: run scripts/gate.sh first" >&2
   exit 1
 fi
 export DOTNET_ROOT="${DOTNET_ROOT:-$HOME/.dotnet}"
 export PATH="$DOTNET_ROOT:$PATH"
 save=$PWD/.tml-save
 mkdir -p "$save/Mods" "$save/Worlds"
-cp dist/terraria-tweaks.tmod "$save/Mods/TerrariaTweaks.tmod"
-printf '[\n  "TerrariaTweaks"\n]\n' > "$save/Mods/enabled.json"
+cp dist/tweaks-for-terraria.tmod "$save/Mods/TweaksForTerraria.tmod"
+printf '[\n  "TweaksForTerraria"\n]\n' > "$save/Mods/enabled.json"
 log=$save/smoke.log
-world=TerrariaTweaksSmoke
+world=TweaksForTerrariaSmoke
 rm -f "$log" "$save/Worlds/$world.wld" "$save/Worlds/$world.twld"
 fifo=$save/smoke.stdin
 rm -f "$fifo"
@@ -34,7 +34,7 @@ modpath=$save/Mods
 # tModLoader install get numbered server logs, so find ours by its unique port.
 logdir=$tml/tModLoader-Logs
 tmllog=""
-( cd "$tml" && exec env TERRARIA_TWEAKS_TEST=1 dotnet "$tml/tModLoader.dll" -server -nosteam -tmlsavedirectory "$save" -modpath "$modpath" -world "$save/Worlds/$world.wld" -autocreate 1 -worldname "$world" -port "$port" ) <&3 > "$log" 2>&1 &
+( cd "$tml" && exec env TWEAKS_FOR_TERRARIA_TEST=1 dotnet "$tml/tModLoader.dll" -server -nosteam -tmlsavedirectory "$save" -modpath "$modpath" -world "$save/Worlds/$world.wld" -autocreate 1 -worldname "$world" -port "$port" ) <&3 > "$log" 2>&1 &
 pid=$!
 cleanup() {
   if kill -0 "$pid" 2>/dev/null; then
@@ -60,7 +60,7 @@ while (( SECONDS < deadline )); do
   if [[ -z $tmllog ]]; then
     tmllog=$(grep -lF -- "-port $port" "$logdir"/server*.log 2>/dev/null | head -n 1 || true)
   fi
-  if [[ -n $tmllog ]] && grep -q 'TERRARIA_TWEAKS_TEST DONE' "$tmllog" 2>/dev/null; then tested=1; fi
+  if [[ -n $tmllog ]] && grep -q 'TWEAKS_FOR_TERRARIA_TEST DONE' "$tmllog" 2>/dev/null; then tested=1; fi
   if (( ready && tested )); then break; fi
   sleep 1
 done
@@ -83,13 +83,13 @@ if [[ -z $tmllog || ! -f $tmllog ]]; then
   echo "could not find the server log for port $port" >&2
   exit 1
 fi
-if grep -q 'TERRARIA_TWEAKS_TEST FAIL' "$tmllog"; then
-  grep 'TERRARIA_TWEAKS_TEST FAIL' "$tmllog" >&2
+if grep -q 'TWEAKS_FOR_TERRARIA_TEST FAIL' "$tmllog"; then
+  grep 'TWEAKS_FOR_TERRARIA_TEST FAIL' "$tmllog" >&2
   exit 1
 fi
-if ! grep -q 'TERRARIA_TWEAKS_TEST DONE pass=[0-9][0-9]* fail=0' "$tmllog"; then
+if ! grep -q 'TWEAKS_FOR_TERRARIA_TEST DONE pass=[0-9][0-9]* fail=0' "$tmllog"; then
   echo "mod checks did not finish cleanly" >&2
-  grep 'TERRARIA_TWEAKS_TEST' "$tmllog" >&2 || true
+  grep 'TWEAKS_FOR_TERRARIA_TEST' "$tmllog" >&2 || true
   exit 1
 fi
 # tModLoader logs harmless caught exceptions as WARN, so only ERROR and FATAL lines fail the smoke.

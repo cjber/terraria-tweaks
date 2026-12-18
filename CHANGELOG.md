@@ -4,6 +4,14 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Changed
+
+- The mod's internal name is now TweaksForTerraria so it can be published to the Steam Workshop. The display name stays Terraria Tweaks. Settings saved under the old name are not carried over, and the Mod.Call API is reached with `ModLoader.TryGetMod("TweaksForTerraria", ...)`.
+
+### Added
+
+- A 480x480 Workshop icon.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added

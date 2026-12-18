@@ -11,8 +11,8 @@ Seven gameplay changes for Terraria in one mod, from dash i-frames and kept ammo
 
 Requires tModLoader for Terraria 1.4.4.
 
-- **Release:** download `terraria-tweaks.tmod` from [Releases](https://github.com/cjber/terraria-tweaks/releases), copy it into your tModLoader `Mods` folder and enable **Terraria Tweaks** in Workshop > Manage Mods.
-- **From source:** clone this repo, install the .NET 8 SDK, run `scripts/gate.sh` (set `TML_DIR` if tModLoader is not at the default Steam path), then copy `dist/terraria-tweaks.tmod` into `Mods` and enable it.
+- **Release:** download `tweaks-for-terraria.tmod` from [Releases](https://github.com/cjber/terraria-tweaks/releases), copy it into your tModLoader `Mods` folder and enable **Terraria Tweaks** in Workshop > Manage Mods.
+- **From source:** clone this repo, install the .NET 8 SDK, run `scripts/gate.sh` (set `TML_DIR` if tModLoader is not at the default Steam path), then copy `dist/tweaks-for-terraria.tmod` into `Mods` and enable it.
 
 ## Quickstart
 
@@ -120,7 +120,7 @@ python3 scripts/make_art.py  # redraw the item, projectile and buff art
 python3 scripts/make_icon.py # rebuild the icons from the Soap Bar sprite
 ```
 
-The build needs a local tModLoader install (`TML_DIR` overrides the Steam path) and fails when missing. CI installs the pinned tModLoader from `scripts/tml-version.txt`, runs the gate and smoke check, and uploads `dist/terraria-tweaks.tmod`. The capture helper in `tests/capture/TerrariaTweaksCapture/` is test-only.
+The build needs a local tModLoader install (`TML_DIR` overrides the Steam path) and fails when missing. CI installs the pinned tModLoader from `scripts/tml-version.txt`, runs the gate and smoke check, and uploads `dist/tweaks-for-terraria.tmod`. The capture helper in `tests/capture/TweaksForTerrariaCapture/` is test-only.
 
 ## Support
 

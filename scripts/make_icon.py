@@ -3,7 +3,7 @@
 
 The 40x40 grid is the native drawing: the Soap Bar item sprite from make_art.py at native size with a few
 hand-placed bubbles around it. icon.png is a 2x nearest-neighbour copy, media/icon-400.png is a 10x
-nearest-neighbour copy, and icon_small.png is the central 30x30 crop at native scale. Plain background,
+nearest-neighbour copy, and icon_workshop.png is a 12x nearest-neighbour copy (480x480, the Workshop size), and icon_small.png is the central 30x30 crop at native scale. Plain background,
 no gradients, glow or anti-aliasing.
 """
 
@@ -52,12 +52,13 @@ def build() -> Image.Image:
 
 def main() -> None:
     icon = build()
-    icon.resize((80, 80), Image.Resampling.NEAREST).save(ROOT / "TerrariaTweaks" / "icon.png")
+    icon.resize((80, 80), Image.Resampling.NEAREST).save(ROOT / "TweaksForTerraria" / "icon.png")
     icon.crop((5, 5, 35, 35)).resize((30, 30), Image.Resampling.NEAREST).save(
-        ROOT / "TerrariaTweaks" / "icon_small.png"
+        ROOT / "TweaksForTerraria" / "icon_small.png"
     )
     icon.resize((400, 400), Image.Resampling.NEAREST).save(ROOT / "media" / "icon-400.png")
-    print("wrote icon.png, icon_small.png and media/icon-400.png")
+    icon.resize((480, 480), Image.Resampling.NEAREST).save(ROOT / "TweaksForTerraria" / "icon_workshop.png")
+    print("wrote icon.png, icon_small.png, icon_workshop.png and media/icon-400.png")
 
 
 if __name__ == "__main__":
