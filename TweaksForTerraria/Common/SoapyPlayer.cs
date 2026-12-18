@@ -10,17 +10,25 @@ namespace TweaksForTerraria.Common;
 public sealed class SoapyPlayer : ModPlayer
 {
     private SoapyFeedback feedback;
+    private MomentumTracker momentum;
+
+    /// <summary>The buff carries no timer of its own: it stays until the stacks are gone.</summary>
+    private const int MomentumBuffTicks = 60 * 60 * 10;
 
     public SoapyBootsTier ActiveTier { get; private set; }
 
-    public SoapyMovementProfile Profile
+    public int MomentumStacks => momentum.Stacks;
+
+    /// <summary>The boots' movement for this tick: the tier and config, plus Momentum and Slick Soap underfoot.</summary>
+    private SoapyMovementProfile ProfileFor(int direction)
     {
-        get
-        {
-            SoapyMovementProfile profile = SoapyMovement.Profile(ActiveTier);
-            TweaksConfig config = TweaksConfig.Instance;
-            return SoapyMovement.Configure(profile, config.SoapySpeedMultiplier, config.SoapyBrakingMultiplier);
-        }
+        SoapyMovementProfile profile = SoapyMovement.Profile(ActiveTier);
+        TweaksConfig config = TweaksConfig.Instance;
+        profile = SoapyMovement.Configure(profile, config.SoapySpeedMultiplier, config.SoapyBrakingMultiplier);
+        profile = SudsRink.WithMomentum(profile, momentum.Stacks);
+        if (SudsTiles.IsStandingOnSlick(Player.position, Player.width, Player.height))
+            profile = SudsRink.Slick(profile, direction != 0);
+        return profile;
     }
 
     public override void ResetEffects()
@@ -63,7 +71,7 @@ public sealed class SoapyPlayer : ModPlayer
         // the tier's momentum step. The slightly larger cap keeps vanilla turning active.
         Player.runAcceleration = 0f;
         Player.runSlowdown = 0f;
-        Player.maxRunSpeed = Profile.MaxSpeed + 0.01f;
+        Player.maxRunSpeed = ProfileFor(0).MaxSpeed + 0.01f;
         Player.accRunSpeed = Player.maxRunSpeed;
     }
 
@@ -76,7 +84,7 @@ public sealed class SoapyPlayer : ModPlayer
         }
 
         int direction = (Player.controlRight ? 1 : 0) - (Player.controlLeft ? 1 : 0);
-        Player.velocity.X = SoapyMovement.Step(Player.velocity.X, direction, Profile);
+        Player.velocity.X = SoapyMovement.Step(Player.velocity.X, direction, ProfileFor(direction));
 
         if (Main.netMode == NetmodeID.Server)
             return;
@@ -102,6 +110,8 @@ public sealed class SoapyPlayer : ModPlayer
 
     public override void PostUpdate()
     {
+        if (Player.whoAmI == Main.myPlayer)
+            TickMomentum();
         if (!CanDrive || Player.whoAmI != Main.myPlayer)
             return;
         TweaksConfig config = TweaksConfig.Instance;
@@ -115,14 +125,41 @@ public sealed class SoapyPlayer : ModPlayer
                 || !Player.Hitbox.Intersects(npc.Hitbox))
                 continue;
             bool lathered = npc.HasBuff(latheredType);
-            int damage = SlideStrike.Damage(Player.velocity.X, lathered, config.SlideStrikeDamageMultiplier);
+            float momentumFactor = config.EnableMomentum ? SudsRink.DamageFactor(momentum.Stacks) : 1f;
+            int damage = SlideStrike.Damage(Player.velocity.X, lathered, config.SlideStrikeDamageMultiplier, momentumFactor);
             float knockback = SlideStrike.Knockback(Player.velocity.X, lathered);
             int hitDirection = Player.velocity.X > 0f ? 1 : -1;
             Player.ApplyDamageToNPC(npc, damage, knockback, hitDirection, false);
             npc.immune[Player.whoAmI] = SlideStrike.CooldownTicks;
+            if (config.EnableMomentum)
+                AddMomentum(npc.whoAmI);
             if (Main.netMode != NetmodeID.Server)
                 SoundEngine.PlaySound(SoundID.Item1 with { Pitch = -0.3f, Volume = 0.6f }, npc.Center);
         }
+    }
+
+    private void AddMomentum(int enemyId)
+    {
+        momentum.Strike(enemyId);
+        int buff = ModContent.BuffType<Content.Buffs.Momentum>();
+        if (!Player.HasBuff(buff))
+            Player.AddBuff(buff, MomentumBuffTicks);
+    }
+
+    private void TickMomentum()
+    {
+        if (!TweaksConfig.Instance.EnableMomentum || Player.dead)
+        {
+            momentum.Reset();
+            return;
+        }
+        // Cancelling the buff, or any effect that clears it, drops the stacks with it.
+        if (momentum.Stacks > 0 && !Player.HasBuff(ModContent.BuffType<Content.Buffs.Momentum>()))
+        {
+            momentum.Reset();
+            return;
+        }
+        momentum.Tick();
     }
 
     private void SpawnBubble()

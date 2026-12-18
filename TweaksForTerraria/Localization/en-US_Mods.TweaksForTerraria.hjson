@@ -43,6 +43,29 @@ Items: {
 			'''
 	}
 
+	SlickSoapBlock: {
+		DisplayName: Slick Soap Block
+		Tooltip:
+			'''
+			Boots speed up twice as fast on it and never brake while you hold a direction
+			Enemies that stand on it stay Lathered and slide when hit
+			'''
+	}
+
+	SlickSoapPlatform: {
+		DisplayName: Slick Soap Platform
+		Tooltip: Slick like the block, and you can jump up through it
+	}
+
+	SoapBarLauncher: {
+		DisplayName: Soap Bar Launcher
+		Tooltip:
+			'''
+			Fires Soap Bars, which lather what they hit
+			A shot bounces once off Slick Soap
+			'''
+	}
+
 	GreaterStinkPotion: {
 		DisplayName: Greater Stink Potion
 		Tooltip: You will smell terrible for a long time
@@ -128,6 +151,13 @@ Buffs: {
 		DisplayName: Lathered
 		Description: Soap-slick: takes more from Slide Strikes and flies twice as far
 	}
+
+	Momentum: {
+		DisplayName: Momentum
+		Name: Momentum {0}/{1}
+		Description: Slide Strikes on different enemies build stacks
+		Stacks: +{0}% Slide Strike damage, +{1} mph top speed
+	}
 }
 
 Conditions: {
@@ -135,11 +165,19 @@ Conditions: {
 	GreaterStinkPotion: Greater Stink Potion is turned on in the mod settings
 	GaleboundArmor: Galebound armor is turned on in the mod settings
 	SoapyBoots: Soapy Boots are turned on in the mod settings
+	SlickSoap: Slick Soap is turned on in the mod settings
+	SoapLauncher: The Soap Bar Launcher is turned on in the mod settings
+}
+
+Tiles: {
+	SlickSoapBlock.MapEntry: Slick Soap Block
+	SlickSoapPlatform.MapEntry: Slick Soap Platform
 }
 
 Projectiles: {
 	AmmoEffectExplosion.DisplayName: Ammo Effect Explosion
 	SoapBarProjectile.DisplayName: Soap Bar
+	SoapBarShot.DisplayName: Soap Bar
 }
 
 Configs: {
@@ -154,6 +192,7 @@ Configs: {
 			GreaterStinkPotion: Greater Stink Potion
 			GaleboundArmor: Galebound ranger armor
 			SoapyBoots: Soapy Boots
+			SudsRink: Suds Rink
 		}
 
 		EnableDashIFrames: {
@@ -341,6 +380,21 @@ Configs: {
 				Scales Slide Strike damage.
 				Default 1.0; 0.5 is half and 2.0 is double.
 				'''
+		}
+
+		EnableSlickSoap: {
+			Label: Slick Soap tiles
+			Tooltip: Lets you craft and place Slick Soap Blocks and Platforms, which speed up the boots and keep enemies on them Lathered
+		}
+
+		EnableMomentum: {
+			Label: Momentum
+			Tooltip: Slide Strikes on different enemies within 3 seconds build up to 5 Momentum stacks of damage and top speed
+		}
+
+		EnableSoapLauncher: {
+			Label: Soap Bar Launcher
+			Tooltip: Lets you craft and use the Soap Bar Launcher
 		}
 	}
 }

@@ -24,7 +24,7 @@ public static class SlideStrike
 
     public static bool Triggers(float velocityX) => Mph(velocityX) >= MinMph;
 
-    public static int Damage(float velocityX, bool lathered, float multiplier)
+    public static int Damage(float velocityX, bool lathered, float multiplier, float momentumFactor = 1f)
     {
         float mph = Mph(velocityX);
         if (mph < MinMph)
@@ -32,7 +32,7 @@ public static class SlideStrike
         float damage = BaseDamage + (mph - MinMph) * DamagePerMph;
         if (lathered)
             damage *= LatheredDamageFactor;
-        return Math.Max(1, (int)MathF.Round(damage * ClampMultiplier(multiplier)));
+        return Math.Max(1, (int)MathF.Round(damage * ClampMultiplier(multiplier) * momentumFactor));
     }
 
     public static float Knockback(float velocityX, bool lathered)

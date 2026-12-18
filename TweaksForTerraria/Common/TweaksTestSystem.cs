@@ -1,4 +1,5 @@
 using System;
+using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
@@ -151,6 +152,28 @@ public sealed class TweaksTestSystem : ModSystem
         "Mods.TweaksForTerraria.Configs.TweaksConfig.SoapyBrakingMultiplier.Tooltip",
         "Mods.TweaksForTerraria.Configs.TweaksConfig.SoapyBubbleEffects.Label",
         "Mods.TweaksForTerraria.Configs.TweaksConfig.SoapyBubbleEffects.Tooltip",
+        "Mods.TweaksForTerraria.Items.SlickSoapBlock.DisplayName",
+        "Mods.TweaksForTerraria.Items.SlickSoapBlock.Tooltip",
+        "Mods.TweaksForTerraria.Items.SlickSoapPlatform.DisplayName",
+        "Mods.TweaksForTerraria.Items.SlickSoapPlatform.Tooltip",
+        "Mods.TweaksForTerraria.Items.SoapBarLauncher.DisplayName",
+        "Mods.TweaksForTerraria.Items.SoapBarLauncher.Tooltip",
+        "Mods.TweaksForTerraria.Buffs.Momentum.DisplayName",
+        "Mods.TweaksForTerraria.Buffs.Momentum.Name",
+        "Mods.TweaksForTerraria.Buffs.Momentum.Description",
+        "Mods.TweaksForTerraria.Buffs.Momentum.Stacks",
+        "Mods.TweaksForTerraria.Tiles.SlickSoapBlock.MapEntry",
+        "Mods.TweaksForTerraria.Tiles.SlickSoapPlatform.MapEntry",
+        "Mods.TweaksForTerraria.Projectiles.SoapBarShot.DisplayName",
+        "Mods.TweaksForTerraria.Conditions.SlickSoap",
+        "Mods.TweaksForTerraria.Conditions.SoapLauncher",
+        "Mods.TweaksForTerraria.Configs.TweaksConfig.Headers.SudsRink",
+        "Mods.TweaksForTerraria.Configs.TweaksConfig.EnableSlickSoap.Label",
+        "Mods.TweaksForTerraria.Configs.TweaksConfig.EnableSlickSoap.Tooltip",
+        "Mods.TweaksForTerraria.Configs.TweaksConfig.EnableMomentum.Label",
+        "Mods.TweaksForTerraria.Configs.TweaksConfig.EnableMomentum.Tooltip",
+        "Mods.TweaksForTerraria.Configs.TweaksConfig.EnableSoapLauncher.Label",
+        "Mods.TweaksForTerraria.Configs.TweaksConfig.EnableSoapLauncher.Tooltip",
     };
 
     public override void OnWorldLoad()
@@ -214,6 +237,9 @@ public sealed class TweaksTestSystem : ModSystem
         bool savedAmmoConservation = config.EnableAmmoConservation;
         bool savedMoveSpeed = config.EnableMovementSpeedBonus;
         bool savedSoapyEnabled = config.EnableSoapyBoots;
+        bool savedSlickEnabled = config.EnableSlickSoap;
+        bool savedMomentumEnabled = config.EnableMomentum;
+        bool savedLauncherEnabled = config.EnableSoapLauncher;
         bool savedSlideEnabled = config.EnableSlideStrike;
 
         bool savedHardMode = Main.hardMode;
@@ -738,6 +764,41 @@ public sealed class TweaksTestSystem : ModSystem
             striker.ApplyDamageToNPC(target, expected, SlideStrike.Knockback(8f, true), 1, false);
             Check("lathered Slide Strike damage hurts the enemy", before - target.life > 0 || !target.active);
             target.active = false;
+
+            // Suds Rink.
+            Check("Suds Rink switches default on", config.EnableSlickSoap && config.EnableMomentum && config.EnableSoapLauncher);
+            int blockItem = ModContent.ItemType<Content.Items.SlickSoapBlockItem>();
+            int platformItem = ModContent.ItemType<Content.Items.SlickSoapPlatformItem>();
+            int launcherType = ModContent.ItemType<Content.Items.SoapBarLauncher>();
+            Check("Slick Soap Block recipe exists", HasRecipe(blockItem, 10, TileID.WorkBenches, (soapBarType, 5), (ItemID.StoneBlock, 10)));
+            Check("Slick Soap Platform recipe exists", HasRecipe(platformItem, 2, TileID.WorkBenches, (blockItem, 1)));
+            Check("Slick Soap Platforms turn back into a block", HasRecipe(blockItem, 1, TileID.WorkBenches, (platformItem, 2)));
+            Check("Soap Bar Launcher recipe exists", HasRecipe(launcherType, 1, TileID.MythrilAnvil, (ItemID.HallowedBar, 12), (soapBarType, 20)));
+            Check("Slick Soap Block places its tile", new Item(blockItem).createTile == ModContent.TileType<Content.Tiles.SlickSoapBlock>());
+            Check("Slick Soap Platform places its tile", new Item(platformItem).createTile == ModContent.TileType<Content.Tiles.SlickSoapPlatform>());
+            Check("the platform is solid on top only", Main.tileSolidTop[ModContent.TileType<Content.Tiles.SlickSoapPlatform>()]);
+            Check("Soap Bars are the Launcher's ammo", new Item(launcherType).useAmmo == soapBarType && new Item(soapBarType).ammo == soapBarType);
+            Check("Momentum is a buff that does not save", Main.buffNoSave[ModContent.BuffType<Content.Buffs.Momentum>()]);
+            config.EnableSoapLauncher = false;
+            Check("turning the Launcher off blocks its use", !new Item(launcherType).ModItem.CanUseItem(new Player()));
+            config.EnableSoapLauncher = true;
+            config.EnableSlickSoap = false;
+            Check("turning Slick Soap off blocks placing it", !new Item(blockItem).ModItem.CanUseItem(new Player()));
+            config.EnableSlickSoap = true;
+
+            // A placed slick block is found under a character, and nothing else is.
+            int tileX = Main.spawnTileX + 40;
+            int tileY = Main.spawnTileY;
+            WorldGen.PlaceTile(tileX, tileY, ModContent.TileType<Content.Tiles.SlickSoapBlock>(), true, true);
+            Check("a placed Slick Soap Block is slick", SudsTiles.IsSlick(tileX, tileY));
+            Vector2 above = new(tileX * 16f, tileY * 16f - 42f);
+            Check("a character on the block stands on slick", SudsTiles.IsStandingOnSlick(above, 20, 42));
+            Check("a character far above does not", !SudsTiles.IsStandingOnSlick(above - new Vector2(0f, 64f), 20, 42));
+            config.EnableSlickSoap = false;
+            Check("Slick Soap off means no slick underfoot", !SudsTiles.IsStandingOnSlick(above, 20, 42));
+            config.EnableSlickSoap = true;
+            WorldGen.KillTile(tileX, tileY, false, false, true);
+            Check("the block is gone once mined", !SudsTiles.IsSlick(tileX, tileY));
         }
         catch (Exception exception)
         {
@@ -777,6 +838,9 @@ public sealed class TweaksTestSystem : ModSystem
             config.EnableMovementSpeedBonus = savedMoveSpeed;
             config.EnableSoapyBoots = savedSoapyEnabled;
             config.EnableSlideStrike = savedSlideEnabled;
+            config.EnableSlickSoap = savedSlickEnabled;
+            config.EnableMomentum = savedMomentumEnabled;
+            config.EnableSoapLauncher = savedLauncherEnabled;
             HorseshoeSystem.ApplyConfig();
 
             Main.hardMode = savedHardMode;

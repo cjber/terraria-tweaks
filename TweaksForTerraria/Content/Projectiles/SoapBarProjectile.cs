@@ -27,7 +27,10 @@ public sealed class SoapBarProjectile : ModProjectile
         Projectile.localNPCHitCooldown = -1;
     }
 
-    public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+    public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) => Lather(target);
+
+    /// <summary>Lathers an enemy and every enemy within the splash radius of it.</summary>
+    public static void Lather(NPC target)
     {
         foreach (NPC npc in Main.npc)
         {

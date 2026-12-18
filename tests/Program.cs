@@ -842,5 +842,90 @@ Check("each recipe needs both lunar materials",
     Check("lathered doubles knockback", SlideStrike.Knockback(V(40f), true) == SlideStrike.Knockback(V(40f), false) * 2f);
 }
 
+// Suds Rink rules.
+{
+    var soapy = SoapyMovement.Profile(SoapyBootsTier.Soapy);
+    var grippy = SoapyMovement.Profile(SoapyBootsTier.Grippy);
+    float Near(float a, float b) => MathF.Abs(a - b);
+
+    var slick = SudsRink.Slick(soapy, false);
+    Check("slick doubles acceleration", Near(slick.Acceleration, soapy.Acceleration * 2f) < 1e-6f);
+    Check("slick keeps top speed", slick.MaxSpeed == soapy.MaxSpeed);
+    Check("slick keeps braking when no direction is held", slick.Deceleration == soapy.Deceleration);
+    var slickHeld = SudsRink.Slick(grippy, true);
+    Check("holding a direction on slick brakes no harder than it accelerates", slickHeld.Deceleration == slickHeld.Acceleration);
+    Check("slick leaves a bootless profile alone", SudsRink.Slick(default, true) == default);
+
+    float onSlick = 0f, onFloor = 0f;
+    for (int i = 0; i < 30; i++)
+    {
+        onSlick = SoapyMovement.Step(onSlick, 1, SudsRink.Slick(soapy, true));
+        onFloor = SoapyMovement.Step(onFloor, 1, soapy);
+    }
+    Check("30 ticks of running reach twice the speed on slick", Near(onSlick, onFloor * 2f) < 1e-4f);
+    float turning = SoapyMovement.Step(4f, -1, SudsRink.Slick(grippy, true));
+    Check("turning on slick loses speed at the acceleration rate", Near(turning, 4f - grippy.Acceleration * 2f) < 1e-6f);
+
+    Check("no stacks leaves top speed", SudsRink.WithMomentum(soapy, 0) == soapy);
+    Check("each stack adds 2 mph", Near(SudsRink.WithMomentum(soapy, 1).MaxSpeed * SoapyMovement.PixelsPerTickPerMph, 42f) < 1e-3f);
+    Check("five stacks add 10 mph", Near(SudsRink.WithMomentum(soapy, 5).MaxSpeed * SoapyMovement.PixelsPerTickPerMph, 50f) < 1e-3f);
+    Check("stacks past the cap add nothing", SudsRink.WithMomentum(soapy, 9) == SudsRink.WithMomentum(soapy, 5));
+    Check("Momentum leaves a bootless profile alone", SudsRink.WithMomentum(default, 5) == default);
+    Check("damage factor is 1 with no stacks", SudsRink.DamageFactor(0) == 1f);
+    Check("each stack adds 4 percent damage", Near(SudsRink.DamageFactor(3), 1.12f) < 1e-6f);
+    Check("negative stacks clamp to none", SudsRink.DamageFactor(-2) == 1f);
+    float V(float mph) => mph / SoapyMovement.PixelsPerTickPerMph;
+    Check("Momentum raises Slide Strike damage", SlideStrike.Damage(V(50f), false, 1f, SudsRink.DamageFactor(5)) == 48);
+    Check("no Momentum factor leaves Slide Strike damage", SlideStrike.Damage(V(50f), false, 1f) == 40);
+
+    var momentum = default(MomentumTracker);
+    Check("a new momentum has no stacks", momentum.Stacks == 0);
+    momentum.Strike(7);
+    Check("the first strike gives a stack", momentum.Stacks == 1);
+    momentum.Strike(7);
+    Check("the same enemy again gives no stack", momentum.Stacks == 1);
+    momentum.Strike(8);
+    momentum.Strike(7);
+    Check("different enemies each add a stack", momentum.Stacks == 3);
+    for (int i = 0; i < 20; i++)
+    {
+        momentum.Strike(i % 2);
+        momentum.Strike(2 + i % 2);
+    }
+    Check("stacks stop at five", momentum.Stacks == SudsRink.MaxMomentumStacks);
+
+    momentum.Reset();
+    momentum.Strike(1);
+    momentum.Strike(2);
+    for (int i = 0; i < SudsRink.StackWindowTicks - 1; i++)
+        momentum.Tick();
+    Check("stacks hold for the whole window", momentum.Stacks == 2);
+    Check("the first stack falls when the window ends", momentum.Tick() && momentum.Stacks == 1);
+    int fall = 0;
+    while (!momentum.Tick())
+        fall++;
+    Check("the next stack falls one interval later", fall + 1 == SudsRink.StackFallIntervalTicks && momentum.Stacks == 0);
+    Check("an empty momentum never reports a fall", !momentum.Tick());
+    momentum.Strike(5);
+    Check("a strike after emptying starts again at one", momentum.Stacks == 1);
+    for (int i = 0; i < SudsRink.StackWindowTicks - 1; i++)
+        momentum.Tick();
+    momentum.Strike(5);
+    for (int i = 0; i < SudsRink.StackWindowTicks - 1; i++)
+        momentum.Tick();
+    Check("a strike restarts the window", momentum.Stacks == 1);
+
+    Check("enemy slide slows each tick", SudsRink.SlideStep(5f) < 5f && SudsRink.SlideStep(5f) > 0f);
+    Check("enemy slide keeps its direction", SudsRink.SlideStep(-5f) < 0f);
+    Check("a slow slide stops", SudsRink.SlideStep(0.1f) == 0f);
+    float travelled = 0f, speed = 6f;
+    while (speed != 0f)
+    {
+        travelled += speed;
+        speed = SudsRink.SlideStep(speed);
+    }
+    Check("a hard hit slides several tiles", travelled > 80f);
+}
+
 Console.WriteLine($"{passed} passed, {failures} failed");
 return failures == 0 ? 0 : 1;

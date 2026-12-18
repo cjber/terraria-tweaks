@@ -21,5 +21,6 @@
     <Compile Include="../TweaksForTerraria/Common/SoapyMovement.cs" Link="SoapyMovement.cs" />
     <Compile Include="../TweaksForTerraria/Common/SoapyFeedback.cs" Link="SoapyFeedback.cs" />
     <Compile Include="../TweaksForTerraria/Common/SlideStrike.cs" Link="SlideStrike.cs" />
+    <Compile Include="../TweaksForTerraria/Common/SudsRink.cs" Link="SudsRink.cs" />
   </ItemGroup>
 </Project>
