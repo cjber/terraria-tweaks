@@ -4,20 +4,7 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ## [Unreleased]
 
-### Added
-
-- Slide Strike: running into an enemy at 25 mph or faster in Soapy Boots hits it for damage and knockback that grow with speed.
-- Soap Bar: a thrown item that lathers the enemy it hits and enemies near it. Lathered enemies take 25% more Slide Strike damage and fly twice as far.
-- New icon drawn from the Soap Bar.
-- Soapy Boots, Grippy Soapy Boots and Turbo Soapy Boots, slippery boots that build speed gradually to 40 or 50 mph and slide when you let go, with Work Bench and Tinkerer's Workshop recipes and Shimmer recycling back to Soapy Boots.
-- Soapy Boots settings: a feature switch, top speed and braking multipliers from 0.5 to 2.0, and a bubble effects toggle.
-- Bubble trail of larger blue and white bubbles while running at speed, and a soft splash with bubbles when a slide starts.
-
-### Changed
-
-- The mod icon is now a diagonal spanner.
-
-## [1.0.0] - 2026-12-17
+## [1.0.0] - 2026-12-18
 
 ### Added
 
@@ -28,4 +15,9 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 - Lucky Horseshoe accessory list with every-accessory option, exclusion list, tooltip toggle, fall immunity toggle and the Mod.Call API.
 - Greater Stink Potion with duration stacking, configurable duration and cap, chat announcement, two recipes and Gold Chest loot.
 - Optional Galebound ranger armor set with direct and Vortex exchange recipes and set bonus, ammo conservation and movement speed toggles.
-- Headless server smoke check, pure unit tests and Xvfb captures.
+- Slide Strike: running into an enemy at 25 mph or faster in Soapy Boots hits it for damage and knockback that grow with speed.
+- Soap Bar: a thrown item that lathers the enemy it hits and enemies near it. Lathered enemies take 25% more Slide Strike damage and fly twice as far.
+- Soapy Boots, Grippy Soapy Boots and Turbo Soapy Boots, slippery boots that build speed gradually to 40 or 50 mph and slide when you let go, with Work Bench and Tinkerer's Workshop recipes and Shimmer recycling back to Soapy Boots.
+- Soapy Boots settings: a feature switch, top speed and braking multipliers from 0.5 to 2.0, and a bubble effects toggle.
+- Bubble trail of larger blue and white bubbles while running at speed, and a soft splash with bubbles when a slide starts.
+
