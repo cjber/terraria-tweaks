@@ -23,7 +23,7 @@ if [[ -n $(find TerrariaTweaks -type f -newer dist/terraria-tweaks.tmod ! -path 
 fi
 
 
-shots=(ammo-effects ninja-dash soapy-boots tinkerer-prefixes horseshoe-accessories greater-stink-potion galebound-armor config)
+shots=(ammo-effects ninja-dash soapy-boots slide-strike soap-bar tinkerer-prefixes horseshoe-accessories greater-stink-potion galebound-armor config)
 save=$PWD/.cache/capture
 out=$save/out
 build_dir=$PWD/.build/TerrariaTweaksCapture
@@ -281,6 +281,8 @@ names = [
     "ammo-effects.png",
     "ninja-dash.png",
     "soapy-boots.png",
+    "slide-strike.png",
+    "soap-bar.png",
     "tinkerer-prefixes.png",
     "horseshoe-accessories.png",
     "greater-stink-potion.png",
