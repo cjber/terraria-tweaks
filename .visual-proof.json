@@ -1,17 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "9bfff1f9810d7b437129f7fdb36735dd92d9fcbb22f742c0e5adadde4d24de54",
+  "input_digest": "c68414f6519b31e85514cef8535e2afe09b5a73a75c7ba22a10ad056de5df02a",
   "digest_scheme": 3,
-  "source_commit": "70692616ef690f364c7c3703d2b7ba01e87493b6",
+  "source_commit": "ad04f942f830350df2778d9f4d2c1bfea067ffdf",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T19:05:55Z"
+    "finished_at": "2026-12-18T19:20:00Z"
   },
   "review": {
     "reviewer": "model:claude-sonnet-5-5",
-    "reviewed_at": "2026-12-18T19:06:26Z",
+    "reviewed_at": "2026-12-18T19:20:08Z",
     "coverage": {
       "verdict": "pass",
       "note": "Every feature, including the Slick Soap rink with Momentum and the Soap Bar Launcher, has a lit composed capture showing it working; header and icon included."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/ammo-effects.png",
       "kind": "capture",
-      "sha256": "5d7ac594255b034e5a412d4854ef63042db906e29b789e53c4327c8f99512cce",
+      "sha256": "38a6085d92ee64de21781b58d24ddd1482653df5d7086731753fcb0fdcf93c7b",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -38,7 +38,7 @@
     {
       "path": "docs/screenshots/config.png",
       "kind": "capture",
-      "sha256": "45d14096fd86658bc03c23c3cf66a954ef62156960e254e67f4fe91e526c0548",
+      "sha256": "6a40140666796f766dd665ef990351143d6cf63e31bfc5a3d554d9c5458cdc43",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -55,7 +55,7 @@
     {
       "path": "docs/screenshots/galebound-armor.png",
       "kind": "capture",
-      "sha256": "c394cb33910ddafb26e30bb5001a32496b2829b4a6c6a381aeeab5be7ccc69ec",
+      "sha256": "83c43f45437eaa462a1702e9f27d274fab58ecea3b51f13cd5a9257a9ed135a1",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -72,7 +72,7 @@
     {
       "path": "docs/screenshots/greater-stink-potion.png",
       "kind": "capture",
-      "sha256": "15c77a7c3c29f66936fc7096e2a5248c0fc90a92130ee7f7a7ac78bfe9c6718f",
+      "sha256": "a413714dded88f8b74e1a4e70ef38bc7614674a4cb53db8ad8b6f50b3afc6b34",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -89,7 +89,7 @@
     {
       "path": "docs/screenshots/horseshoe-accessories.png",
       "kind": "capture",
-      "sha256": "9ceb6324876de1230727f3073301d42257a4972cf1416e93c67d2efa80c7cbc0",
+      "sha256": "5650c9636ff117abdc8d334fda2f6c97108bd07ead2b970801a3731793abd2ce",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -106,7 +106,7 @@
     {
       "path": "docs/screenshots/ninja-dash.png",
       "kind": "capture",
-      "sha256": "924edc12a45e33e036ce1242d2275ba6b0f6e1bdadfe5cc900f227472901f55d",
+      "sha256": "a004f6029e9d31d7f28818d2d91f27e9810d1136d0ea3598d23ed4a96f0fc1bf",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -123,7 +123,7 @@
     {
       "path": "docs/screenshots/slide-strike.png",
       "kind": "capture",
-      "sha256": "9266e82e9043601a28ec80469c12a55eafe4c76099f22828470ad8d0ecd04aee",
+      "sha256": "f0532b15a513072f8ffa0c4f6a41ad35c3c9886d9da95e2a7d6543af70470377",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -140,7 +140,7 @@
     {
       "path": "docs/screenshots/soap-bar.png",
       "kind": "capture",
-      "sha256": "d06bc8c38540e5a2b36d5a51ce77462605ab763aa0f508324810d46cd67b0471",
+      "sha256": "c332b64c13ac9449f48d79777dc7faadf2cf09bef87626e458b9e9269afbf19d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -157,7 +157,7 @@
     {
       "path": "docs/screenshots/soap-launcher.png",
       "kind": "capture",
-      "sha256": "a7458b8e9c06082d2ea097d57f6e012095f02b9ee371fef229dae5b0dc391002",
+      "sha256": "e365bd3daf9a1e8cfe34e27235cff5c8a7aad397a64c6b7f7bd83ab96d0646de",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -174,7 +174,7 @@
     {
       "path": "docs/screenshots/soapy-boots.png",
       "kind": "capture",
-      "sha256": "c0b10e3e6d7509f78fcc8b2fbef9e4f7112cd45232dda496878bc4e3d4048c7d",
+      "sha256": "02345bec62f77a1a07c915f08dcad86be00744de371d4e18f6cbed915cab32e2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -191,7 +191,7 @@
     {
       "path": "docs/screenshots/suds-rink.png",
       "kind": "capture",
-      "sha256": "4d27c21566ddf09b279c86c6e04fa696a3d0fc0540a2a0edf44e30d59fc45479",
+      "sha256": "5c5409f37ca8dc70ec68e1de0ebfb0b26dbd71d1dee9771cb9e18ea61c9ddd17",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -208,7 +208,7 @@
     {
       "path": "docs/screenshots/tinkerer-prefixes.png",
       "kind": "capture",
-      "sha256": "8cf89245ba28b3db61f98abea8521d47581144e60448349eae050b540b6bf8c7",
+      "sha256": "f14069f63159aa4aec951cddab0172f73cda394050395322be4b807d6cb836c7",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -225,7 +225,7 @@
     {
       "path": "media/header.png",
       "kind": "capture",
-      "sha256": "87fbb1d438472e0da20fc60e216fc602ee60326f6828c7e8abdc584a8810a302",
+      "sha256": "9a8e19d3adc7f463a6fcc0e42232ac57adc0703d423445f9f66d6f0f8e336243",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
