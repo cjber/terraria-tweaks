@@ -126,7 +126,7 @@ Requirements: {
 Buffs: {
 	Lathered: {
 		DisplayName: Lathered
-		Description: Soap-slick: Slide Strikes hit harder and throw you further
+		Description: Soap-slick: takes more from Slide Strikes and flies twice as far
 	}
 }
 

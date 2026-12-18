@@ -22,13 +22,16 @@ public sealed class SoapBarProjectile : ModProjectile
         Projectile.penetrate = 1;
         Projectile.timeLeft = 180;
         Projectile.aiStyle = ProjAIStyleID.ThrownProjectile;
+        // Slide Strike sets npc.immune for its own cooldown; a thrown bar must still land right after one.
+        Projectile.usesLocalNPCImmunity = true;
+        Projectile.localNPCHitCooldown = -1;
     }
 
     public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
     {
         foreach (NPC npc in Main.npc)
         {
-            if (npc.active && !npc.friendly && npc.lifeMax > 5 && Vector2.Distance(npc.Center, target.Center) <= SplashRadius + npc.width / 2f)
+            if (npc.active && !npc.friendly && Vector2.Distance(npc.Center, target.Center) <= SplashRadius + npc.width / 2f)
                 npc.AddBuff(ModContent.BuffType<Lathered>(), LatherTicks);
         }
     }

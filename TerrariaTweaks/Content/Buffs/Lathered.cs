@@ -10,7 +10,6 @@ public sealed class Lathered : ModBuff
     public override void SetStaticDefaults()
     {
         Main.debuff[Type] = true;
-        BuffID.Sets.NurseCannotRemoveDebuff[Type] = false;
     }
 
     public override void Update(NPC npc, ref int buffIndex)

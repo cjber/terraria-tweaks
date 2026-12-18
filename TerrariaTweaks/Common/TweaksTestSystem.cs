@@ -725,8 +725,9 @@ public sealed class TweaksTestSystem : ModSystem
                 !TweaksConditions.SlideStrikeEnabled() && !new Item(soapBarType).ModItem.CanUseItem(new Player()));
             config.EnableSlideStrike = true;
 
-            // A server-side strike: a player at 40 mph on Soapy Boots hits a lathered Zombie for the lathered damage.
+            // Lathered damage lands: the strike damage for a lathered Zombie is applied through the player damage path.
             int zombie = NPC.NewNPC(new Terraria.DataStructures.EntitySource_Misc("test"), 400, 400, NPCID.Zombie);
+            Check("the test Zombie spawned", zombie < Main.maxNPCs);
             NPC target = Main.npc[zombie];
             target.AddBuff(ModContent.BuffType<Content.Buffs.Lathered>(), 600);
             Check("Lathered applies to an NPC", target.HasBuff(ModContent.BuffType<Content.Buffs.Lathered>()));
@@ -735,7 +736,7 @@ public sealed class TweaksTestSystem : ModSystem
             Player striker = new();
             striker.whoAmI = 0;
             striker.ApplyDamageToNPC(target, expected, SlideStrike.Knockback(8f, true), 1, false);
-            Check("a Slide Strike damages the enemy", before - target.life > 0 || !target.active);
+            Check("lathered Slide Strike damage hurts the enemy", before - target.life > 0 || !target.active);
             target.active = false;
         }
         catch (Exception exception)
