@@ -1194,7 +1194,7 @@ public class CaptureSystem : ModSystem
     {
         Main.spriteBatch.Begin();
         Utils.DrawBorderStringBig(Main.spriteBatch, "Terraria Tweaks", new Vector2(520f, 370f), Color.White, 2.2f, 0.5f, 0.5f);
-        Utils.DrawBorderStringBig(Main.spriteBatch, "Seven switchable gameplay tweaks", new Vector2(520f, 450f), new Color(255, 240, 160), 0.8f, 0.5f, 0.5f);
+        Utils.DrawBorderStringBig(Main.spriteBatch, "Eight switchable gameplay tweaks", new Vector2(520f, 450f), new Color(255, 240, 160), 0.8f, 0.5f, 0.5f);
         Main.spriteBatch.End();
     }
 
