@@ -113,6 +113,9 @@ public class CaptureSystem : ModSystem
             captureDir = Path.Combine(Directory.GetCurrentDirectory(), ".cache", "capture", "out");
         Directory.CreateDirectory(captureDir);
         Main.OnPostDraw += OnPostDraw;
+        // Hovering a slot or buff draws the cursor outside the Cursor interface layer, so skip every cursor draw while staging a shot.
+        On_Main.DrawCursor += (orig, bonus, smart) => { if (!Staging) orig(bonus, smart); };
+        On_Main.DrawThickCursor += (orig, smart) => Staging ? Vector2.Zero : orig(smart);
         Mod.Logger.Info($"{Prefix} START dir={captureDir}");
     }
 
@@ -182,7 +185,7 @@ public class CaptureSystem : ModSystem
         }
         foreach (GameInterfaceLayer layer in layers)
         {
-            if (layer.Name == "Vanilla: Cursor" || layer.Name == "Vanilla: Settings Button")
+            if (layer.Name == "Vanilla: Settings Button")
                 layer.Active = false;
         }
     }
