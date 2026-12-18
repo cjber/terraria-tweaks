@@ -209,7 +209,6 @@ run_client() {
     export TERRARIA_TWEAKS_CAPTURE=1
     export TERRARIA_TWEAKS_CAPTURE_PLAYER_ONLY="$CAPTURE_PLAYER_ONLY"
     export TERRARIA_TWEAKS_CAPTURE_DIR="$CAPTURE_OUT"
-    export TERRARIA_TWEAKS_CAPTURE_ONLY="${CAPTURE_ONLY:-}"
     unset WAYLAND_DISPLAY
     cd "$CAPTURE_TML"
     if [[ $CAPTURE_PLAYER_ONLY == 1 ]]; then
@@ -241,9 +240,6 @@ run_client() {
   fi
   if grep -q 'TERRARIA_TWEAKS_CAPTURE FAIL' "$clientlog" 2>/dev/null; then
     echo "capture mode reported a failure" >&2
-    if [[ -n ${CAPTURE_ONLY:-} && -n ${CAPTURE_LEAD_DIR:-} ]]; then
-      mkdir -p "$CAPTURE_LEAD_DIR" && cp "$out"/*.png "$CAPTURE_LEAD_DIR"/ 2>/dev/null || true
-    fi
     grep 'TERRARIA_TWEAKS_CAPTURE' "$clientlog" >&2 || true
     exit 1
   fi
@@ -258,14 +254,6 @@ run_client() {
 # First client pass creates the Capture player at PostSetupContent, then exits from the main menu.
 run_client "$save/player.stdout.log" 1
 run_client "$save/client.stdout.log" 0
-# CAPTURE_ONLY=<comma separated shot names> takes just those shots and copies them to CAPTURE_LEAD_DIR for review,
-# leaving docs/screenshots alone.
-if [[ -n ${CAPTURE_ONLY:-} ]]; then
-  mkdir -p "${CAPTURE_LEAD_DIR:?set CAPTURE_LEAD_DIR for a filtered capture}"
-  cp "$out"/*.png "$CAPTURE_LEAD_DIR"/
-  echo "copied the filtered captures to $CAPTURE_LEAD_DIR"
-  exit 0
-fi
 
 for shot in "${shots[@]}"; do
   if [[ ! -s "$out/$shot.png" ]]; then

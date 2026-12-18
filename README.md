@@ -53,7 +53,7 @@ Goblin Tinkerer reforges roll from a pool that opens with world progression. A f
 
 A readout beside the reforge menu shows the tier and available vanilla prefix count, and chat announces the first opening at a new tier. Only Goblin Tinkerer reforge rolls are filtered; natural loot rolls and other paths stay vanilla. Prefixes from other mods are allowed by default.
 
-![Reforging a Meowmere at the Goblin Tinkerer with the tier readout](docs/screenshots/tinkerer-prefixes.png)
+![Reforging a Meowmere at the Goblin Tinkerer with the tier readout and chat announcement](docs/screenshots/tinkerer-prefixes.png)
 
 Reforging a Meowmere at the Goblin Tinkerer with the tier readout and chat announcement.
 

@@ -24,12 +24,12 @@
     {
       "file": "docs/screenshots/soapy-boots.png",
       "title": "Soapy Boots at speed",
-      "description": "Soapy Boots build speed from a standstill and leave a trail of bubbles behind a runner at speed."
+      "description": "Soapy Boots leave a trail of bubbles as you run."
     },
     {
       "file": "docs/screenshots/tinkerer-prefixes.png",
       "title": "Goblin Tinkerer prefix tiers",
-      "description": "Reforging a Meowmere at the Goblin Tinkerer, with a readout of the current prefix tier beside the menu."
+      "description": "Reforging a Meowmere at the Goblin Tinkerer, with the tier readout beside the menu and the chat announcement below."
     },
     {
       "file": "docs/screenshots/horseshoe-accessories.png",

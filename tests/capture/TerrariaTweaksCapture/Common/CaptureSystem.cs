@@ -69,7 +69,6 @@ public class CaptureSystem : ModSystem
     private int shotIndex = -1;
     private int shotTicks;
     private bool hallowed;
-    private List<int> plan = new();
     private int savedCount;
     private int unclear;
     private int timer;
@@ -114,13 +113,6 @@ public class CaptureSystem : ModSystem
         if (string.IsNullOrEmpty(captureDir))
             captureDir = Path.Combine(Directory.GetCurrentDirectory(), ".cache", "capture", "out");
         Directory.CreateDirectory(captureDir);
-        string only = Environment.GetEnvironmentVariable("TERRARIA_TWEAKS_CAPTURE_ONLY") ?? "";
-        for (int i = 0; i < ShotFiles.Length; i++)
-        {
-            string stem = Path.GetFileNameWithoutExtension(ShotFiles[i]);
-            if (only.Length == 0 || Array.IndexOf(only.Split(','), stem) >= 0)
-                plan.Add(i);
-        }
         Main.OnPostDraw += OnPostDraw;
         Mod.Logger.Info($"{Prefix} START dir={captureDir}");
     }
@@ -208,7 +200,7 @@ public class CaptureSystem : ModSystem
             return;
         if (shotIndex < 0)
         {
-            StartShot(plan[savedCount]);
+            StartShot(savedCount);
             return;
         }
         Ambient(player);
@@ -971,7 +963,7 @@ public class CaptureSystem : ModSystem
         Scripted = false;
         if (Main.InGameUI.IsVisible)
             Main.InGameUI.SetState(null);
-        if (++savedCount < plan.Count)
+        if (++savedCount < ShotFiles.Length)
             return;
         done = true;
         if (unclear > 0)
