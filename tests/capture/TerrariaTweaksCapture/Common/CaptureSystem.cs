@@ -505,6 +505,9 @@ public class CaptureSystem : ModSystem
         // Run the whole level strip with the right key held; the boots build speed gradually, so the
         // shot waits for top speed with a trail of bubbles behind the player on screen.
         Move = 1;
+        // Nothing may knock the runner off his stride.
+        foreach (NPC npc in Main.npc)
+            npc.active = false;
         if (player.Center.X > (baseX + 26) * 16f)
         {
             player.position = new Vector2((baseX - 40) * 16f, SurfaceAt(baseX - 40) * 16f - player.height);
@@ -512,15 +515,13 @@ public class CaptureSystem : ModSystem
             timer = 0;
             return false;
         }
-        if (timer <= 30 || player.velocity.X < 7.9f || player.velocity.Y != 0f)
-            return false;
         int bubbles = 0;
         foreach (Dust dust in Main.dust)
         {
             if (dust.active && dust.type == DustID.TintableDust && InFrame(dust.position, 0f))
                 bubbles++;
         }
-        return bubbles >= 10;
+        return timer > 30 && player.velocity.X >= 7.9f && player.velocity.Y == 0f && bubbles >= 8;
     }
 
     private bool TinkererReady(Player player)

@@ -86,7 +86,7 @@ public sealed class SoapyPlayer : ModPlayer
             Player.velocity.X,
             direction,
             effectsEnabled,
-            Player.velocity.Y == 0f);
+            Player.oldVelocity.Y == 0f);
         switch (effect)
         {
             case SoapyEffect.SlideStart:
