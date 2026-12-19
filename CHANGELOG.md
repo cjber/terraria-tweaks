@@ -4,6 +4,10 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Changed
+
+- The mod is now named Tinkerer's Tweaks. Only the display name changed: the internal name, `.tmod` file name and settings file are the same, so existing worlds and settings keep working.
+
 ## [1.1.0] - 2026-12-18
 
 ### Changed

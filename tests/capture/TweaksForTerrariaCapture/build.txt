@@ -1,4 +1,4 @@
-displayName = Terraria Tweaks Capture Helper
+displayName = Tinkerer's Tweaks Capture Helper
 author = cjber
 version = 0.0.1
 side = Client

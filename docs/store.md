@@ -1,6 +1,6 @@
 [![Source on GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/cjber/terraria-tweaks) [![Discord](https://img.shields.io/badge/help-Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/FpHugGxRJY)
 
-![Terraria Tweaks](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/media/header.png)
+![Tinkerer's Tweaks](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/media/header.png)
 
 Eight gameplay changes for Terraria in one mod, from dash i-frames and kept ammo effects to slippery Soapy Boots and a Slick Soap rink. Every tweak has its own switch in one server-side config.
 
@@ -103,9 +103,9 @@ The full Galebound set with the breastplate tooltip.
 
 ## One config for every tweak
 
-Each tweak has its own heading and switch under Settings > Mod Configuration > Terraria Tweaks. Turn off what you do not want; the rest keep working.
+Each tweak has its own heading and switch under Settings > Mod Configuration > Tinkerer's Tweaks. Turn off what you do not want; the rest keep working.
 
-![The Terraria Tweaks settings screen with feature sections](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/docs/screenshots/config.png)
+![The Tinkerer's Tweaks settings screen with feature sections](https://raw.githubusercontent.com/cjber/terraria-tweaks/main/docs/screenshots/config.png)
 
 The grouped settings screen.
 

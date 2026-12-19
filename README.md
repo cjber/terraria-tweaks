@@ -1,4 +1,4 @@
-![Terraria Tweaks](media/header.png)
+![Tinkerer's Tweaks](media/header.png)
 
 Eight gameplay changes for Terraria in one mod, from dash i-frames and kept ammo effects to slippery Soapy Boots and a Slick Soap rink. Every tweak has its own switch in one server-side config.
 
@@ -11,12 +11,12 @@ Eight gameplay changes for Terraria in one mod, from dash i-frames and kept ammo
 
 Requires tModLoader for Terraria 1.4.4.
 
-- **Release:** download `tweaks-for-terraria.tmod` from [Releases](https://github.com/cjber/terraria-tweaks/releases), copy it into your tModLoader `Mods` folder and enable **Terraria Tweaks** in Workshop > Manage Mods.
+- **Release:** download `tweaks-for-terraria.tmod` from [Releases](https://github.com/cjber/terraria-tweaks/releases), copy it into your tModLoader `Mods` folder and enable **Tinkerer's Tweaks** in Workshop > Manage Mods.
 - **From source:** clone this repo, install the .NET 8 SDK, run `scripts/gate.sh` (set `TML_DIR` if tModLoader is not at the default Steam path), then copy `dist/tweaks-for-terraria.tmod` into `Mods` and enable it.
 
 ## Quickstart
 
-1. Enable Terraria Tweaks, enter a world and open Settings > Mod Configuration > Terraria Tweaks.
+1. Enable Tinkerer's Tweaks, enter a world and open Settings > Mod Configuration > Tinkerer's Tweaks.
 2. Each feature has a heading and a switch. Leave everything on for the defaults, or turn off what you do not want; changes apply when you save.
 3. On a multiplayer world the host's settings apply to everyone and reach clients on join.
 
@@ -117,9 +117,9 @@ The full Galebound set with the breastplate tooltip.
 
 ## One config for every tweak
 
-Each tweak has its own heading and switch under Settings > Mod Configuration > Terraria Tweaks. Turn off what you do not want; the rest keep working.
+Each tweak has its own heading and switch under Settings > Mod Configuration > Tinkerer's Tweaks. Turn off what you do not want; the rest keep working.
 
-![The Terraria Tweaks settings screen with feature sections](docs/screenshots/config.png)
+![The Tinkerer's Tweaks settings screen with feature sections](docs/screenshots/config.png)
 
 The grouped settings screen.
 
