@@ -98,4 +98,4 @@ if grep -Eq '/(ERROR|FATAL)\]' "$tmllog"; then
   grep -En '/(ERROR|FATAL)\]' "$tmllog" >&2 | head -20 || true
   exit 1
 fi
-echo "smoke passed: the server loaded Terraria Tweaks and all checks passed"
+echo "smoke passed: the server loaded Tinkerer's Tweaks and all checks passed"

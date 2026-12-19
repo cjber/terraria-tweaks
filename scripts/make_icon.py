@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the Terraria Tweaks icons from the Soap Bar sprite.
+"""Rebuild the Tinkerer's Tweaks icons from the Soap Bar sprite.
 
 The 40x40 grid is the native drawing: the Soap Bar item sprite from make_art.py at native size with a few
 hand-placed bubbles around it. icon.png is a 2x nearest-neighbour copy, media/icon-400.png is a 10x

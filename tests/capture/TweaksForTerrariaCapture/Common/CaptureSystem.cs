@@ -20,7 +20,7 @@ namespace TweaksForTerrariaCapture.Common;
 /// <summary>
 /// Test-only client screenshot helper for scripts/capture.sh. It stages the scenes in a freshly generated
 /// world, drives the real game and saves the backbuffer as PNGs. It only runs when TWEAKS_FOR_TERRARIA_CAPTURE=1
-/// is set and is never part of the Terraria Tweaks package.
+/// is set and is never part of the Tinkerer's Tweaks package.
 /// </summary>
 public class CaptureSystem : ModSystem
 {
@@ -1193,7 +1193,7 @@ public class CaptureSystem : ModSystem
     private static void DrawTitle()
     {
         Main.spriteBatch.Begin();
-        Utils.DrawBorderStringBig(Main.spriteBatch, "Terraria Tweaks", new Vector2(520f, 370f), Color.White, 2.2f, 0.5f, 0.5f);
+        Utils.DrawBorderStringBig(Main.spriteBatch, "Tinkerer's Tweaks", new Vector2(520f, 370f), Color.White, 2.2f, 0.5f, 0.5f);
         Utils.DrawBorderStringBig(Main.spriteBatch, "Eight switchable gameplay tweaks", new Vector2(520f, 450f), new Color(255, 240, 160), 0.8f, 0.5f, 0.5f);
         Main.spriteBatch.End();
     }

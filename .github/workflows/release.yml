@@ -67,5 +67,5 @@ jobs:
           VERSION: ${{ steps.release.outputs.version }}
         run: |
           gh release create "$GITHUB_REF_NAME" dist/tweaks-for-terraria.tmod \
-            --title "Terraria Tweaks v$VERSION" \
+            --title "Tinkerer's Tweaks v$VERSION" \
             --notes-file "$RUNNER_TEMP/release-notes.md"
