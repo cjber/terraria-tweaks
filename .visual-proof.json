@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "c68414f6519b31e85514cef8535e2afe09b5a73a75c7ba22a10ad056de5df02a",
+  "input_digest": "1427d3ec028fc2fab045d2f7c0f6c5ab94ebbb88919b5c7b6d7e230d3ede8e2f",
   "digest_scheme": 3,
-  "source_commit": "ad04f942f830350df2778d9f4d2c1bfea067ffdf",
+  "source_commit": "26098538f686d16e94c3100c2c97fc034c750978",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T19:20:00Z"
+    "finished_at": "2026-12-19T07:21:47Z"
   },
   "review": {
-    "reviewer": "model:claude-sonnet-5-5",
-    "reviewed_at": "2026-12-18T19:20:08Z",
+    "reviewer": "model:claude-opus-5-5",
+    "reviewed_at": "2026-12-19T07:22:07Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Every feature, including the Slick Soap rink with Momentum and the Soap Bar Launcher, has a lit composed capture showing it working; header and icon included."
+      "note": "Every feature has a lit capture showing it working; the header and config page carry the new name."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/ammo-effects.png",
       "kind": "capture",
-      "sha256": "38a6085d92ee64de21781b58d24ddd1482653df5d7086731753fcb0fdcf93c7b",
+      "sha256": "134df753a31c310bb7a747a1be1c055458ce89076bbce61ebea55554adbd4f25",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -38,7 +38,7 @@
     {
       "path": "docs/screenshots/config.png",
       "kind": "capture",
-      "sha256": "6a40140666796f766dd665ef990351143d6cf63e31bfc5a3d554d9c5458cdc43",
+      "sha256": "cacedfddd5d147f7b018a4e59cd53e6b6a2e075c4882fcf5a8ac9f18292f3e64",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -50,12 +50,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Viewed at full size: settings title reads Tinkerer's Tweaks: Settings inside its panel, all labels readable."
     },
     {
       "path": "docs/screenshots/galebound-armor.png",
       "kind": "capture",
-      "sha256": "83c43f45437eaa462a1702e9f27d274fab58ecea3b51f13cd5a9257a9ed135a1",
+      "sha256": "879a40be11d4fd694a6aa9645850ff1181054624c1a75c48705b39bf321c0d34",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -72,7 +72,7 @@
     {
       "path": "docs/screenshots/greater-stink-potion.png",
       "kind": "capture",
-      "sha256": "a413714dded88f8b74e1a4e70ef38bc7614674a4cb53db8ad8b6f50b3afc6b34",
+      "sha256": "8ede6a29130d95d25a32099208392a8b4e5869621c8347e8a357839108c193a8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -89,7 +89,7 @@
     {
       "path": "docs/screenshots/horseshoe-accessories.png",
       "kind": "capture",
-      "sha256": "5650c9636ff117abdc8d334fda2f6c97108bd07ead2b970801a3731793abd2ce",
+      "sha256": "897be8a1d7606b92a76fb5623d13cdd14ecc2a30ec3305894d87e2ea91b0e1e3",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -106,7 +106,7 @@
     {
       "path": "docs/screenshots/ninja-dash.png",
       "kind": "capture",
-      "sha256": "a004f6029e9d31d7f28818d2d91f27e9810d1136d0ea3598d23ed4a96f0fc1bf",
+      "sha256": "ac40cea0748a3fbc4af2f94c85a07c0727ae6a7aa9a67ce98aeebb1c715fa2d7",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -123,7 +123,7 @@
     {
       "path": "docs/screenshots/slide-strike.png",
       "kind": "capture",
-      "sha256": "f0532b15a513072f8ffa0c4f6a41ad35c3c9886d9da95e2a7d6543af70470377",
+      "sha256": "b54352775d1c1efc8d2526969994407e84034b291c93b02573a5d35c660067c3",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -140,7 +140,7 @@
     {
       "path": "docs/screenshots/soap-bar.png",
       "kind": "capture",
-      "sha256": "c332b64c13ac9449f48d79777dc7faadf2cf09bef87626e458b9e9269afbf19d",
+      "sha256": "a4e0422cdf9be28a013a62c01da8ef892b9225d6f0b9063b11ba70d80659e689",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -157,7 +157,7 @@
     {
       "path": "docs/screenshots/soap-launcher.png",
       "kind": "capture",
-      "sha256": "e365bd3daf9a1e8cfe34e27235cff5c8a7aad397a64c6b7f7bd83ab96d0646de",
+      "sha256": "18907ec0ce8884ec9cef9aab5f97b0deb3c29f01591f147cf97c1d8822ae3477",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -174,7 +174,7 @@
     {
       "path": "docs/screenshots/soapy-boots.png",
       "kind": "capture",
-      "sha256": "02345bec62f77a1a07c915f08dcad86be00744de371d4e18f6cbed915cab32e2",
+      "sha256": "e94329f511927132bf412ca28d0304e440694457df920aa20eae99c2dd621f00",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -191,7 +191,7 @@
     {
       "path": "docs/screenshots/suds-rink.png",
       "kind": "capture",
-      "sha256": "5c5409f37ca8dc70ec68e1de0ebfb0b26dbd71d1dee9771cb9e18ea61c9ddd17",
+      "sha256": "a7338c93a1c618ba2d4fc3c5d50de50d5ce58b687d0d2565a46a5c7d1aa90630",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -208,7 +208,7 @@
     {
       "path": "docs/screenshots/tinkerer-prefixes.png",
       "kind": "capture",
-      "sha256": "f14069f63159aa4aec951cddab0172f73cda394050395322be4b807d6cb836c7",
+      "sha256": "20bc5044e805831b6dc00cdcd9c346999b507fce967a413d4ac773b4428258ee",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -225,7 +225,7 @@
     {
       "path": "media/header.png",
       "kind": "capture",
-      "sha256": "9a8e19d3adc7f463a6fcc0e42232ac57adc0703d423445f9f66d6f0f8e336243",
+      "sha256": "b8b86da91c4a5002289288743940cc31278d9c52fd6d5d4fbb4ae5a5c2634d68",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -237,22 +237,13 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Viewed at full size: title now reads Tinkerer's Tweaks in the game's title font over the same Hallow scene, fully inside the frame."
     },
     {
       "path": "media/icon-400.png",
       "kind": "icon",
       "sha256": "8a3b8cccce91a419c49a98d08054816ef59230018e2ff39e965b01da38b57da6",
       "checks": {
-        "LOOK-1": "pass",
-        "LOOK-2": "pass",
-        "LOOK-3": "pass",
-        "LOOK-4": "pass",
-        "LOOK-5": "pass",
-        "LOOK-6": "pass",
-        "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass",
         "LOOK-10": "pass"
       },
       "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
