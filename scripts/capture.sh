@@ -58,7 +58,12 @@ fi
 
 cp dist/tweaks-for-terraria.tmod "$save/Mods/TweaksForTerraria.tmod"
 printf '[\n  "TweaksForTerraria",\n  "TweaksForTerrariaCapture"\n]\n' > "$save/Mods/enabled.json"
-cat > "$save/config.json" <<'EOF'
+tml_version=$(sed -n 's/^tml_version=//p' scripts/tml-version.txt)
+if [[ -z $tml_version ]]; then
+  echo "tml_version is missing from scripts/tml-version.txt" >&2
+  exit 1
+fi
+cat > "$save/config.json" <<EOF
 {
   "Language": "en-US",
   "Fullscreen": false,
@@ -74,7 +79,7 @@ cat > "$save/config.json" <<'EOF'
   "SeenFirstLaunchModderWelcomeMessage": true,
   "ShowFirstLaunchWelcomeMessage": false,
   "BetaUpgradeWelcomed144": true,
-  "LastLaunchedTModLoaderVersion": "2026.10.3.1"
+  "LastLaunchedTModLoaderVersion": "$tml_version"
 }
 EOF
 ln -sfn "$HOME/.local/share/Steam/linux64" "$save/home/.steam/sdk64"
