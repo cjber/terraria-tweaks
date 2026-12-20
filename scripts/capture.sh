@@ -33,23 +33,26 @@ if [[ -z ${DBUS_SESSION_BUS_ADDRESS:-} ]] && command -v dbus-daemon >/dev/null 2
   bus_address_file=$(mktemp "${TMPDIR:-/tmp}/capture-dbus-address.XXXXXX")
   dbus-daemon --session --nofork --print-address=1 > "$bus_address_file" 2>/dev/null &
   private_bus_pid=$!
-  set +e
-  for _ in {1..200}; do
-    [[ -s $bus_address_file ]] && break
-    [[ -n ${private_bus_pending:-} ]] && break
-    kill -0 "$private_bus_pid" 2>/dev/null || break
-    sleep 0.05
-  done
-  if [[ -s $bus_address_file ]]; then
-    IFS= read -r private_bus_address < "$bus_address_file"
-  fi
-  set -e
-  rm -f "$bus_address_file"
-  bus_address_file=
+  trap 'cleanup_private_bus; exit 130' INT
+  trap 'cleanup_private_bus; exit 143' TERM
   if [[ -n ${private_bus_pending:-} ]]; then
     cleanup_private_bus
     exit "$private_bus_pending"
   fi
+  set +e
+  for _ in {1..200}; do
+    [[ -s $bus_address_file ]] && break
+    kill -0 "$private_bus_pid" 2>/dev/null || break
+    sleep 0.05
+  done
+  if [[ -s $bus_address_file ]]; then
+    if ! IFS= read -r private_bus_address < "$bus_address_file"; then
+      private_bus_address=
+    fi
+  fi
+  set -e
+  rm -f "$bus_address_file"
+  bus_address_file=
   if [[ -z ${private_bus_address:-} || ! ${private_bus_pid:-} =~ ^[0-9]+$ ]]; then
     cleanup_private_bus
     echo "could not start private D-Bus session" >&2
