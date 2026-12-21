@@ -2,26 +2,26 @@
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
   "input_digest": "3ac309f9ab422c44dd90decf221fdff97ad3fb9bd1545294876e87d11986ff96",
-  "digest_scheme": 4,
-  "source_commit": "46bf5c05cfbf57b40faeb06e3297d89ca7fea86b",
+  "digest_scheme": 3,
+  "source_commit": "fa930a328225dae84553653551da9188b8a24cd2",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-21T21:26:32Z"
+    "finished_at": "2026-12-21T23:35:26Z"
   },
   "review": {
     "reviewer": "model:claude-sonnet-5-6",
-    "reviewed_at": "2026-12-21T21:29:26Z",
+    "reviewed_at": "2026-12-21T23:36:20Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Every feature has a lit capture showing it working."
+      "note": "Each README tweak has a distinct shot."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/ammo-effects.png",
       "kind": "capture",
-      "sha256": "e7cb8606972a3eb7daf8aa2485286ea7ef6e99732ec9a8c0518d19321ff864a2",
+      "sha256": "f9fdacd06574cbf4a803e6e60f9263ffaf1daee7225345dee51f5d770ff78f60",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -33,12 +33,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Bow shot hitting a unicorn in the Hallow, subject clear and lit."
+      "note": "Converted arrows hit a unicorn with sparkles on restored Hallow ground."
     },
     {
       "path": "docs/screenshots/config.png",
       "kind": "capture",
-      "sha256": "cd99a48ddf4ba1f3b889dae762edf4c0452e0588765a8cbe1d9a5b702c6266f5",
+      "sha256": "eb4891e29130c94593f798601cd038a2c45935ef44136bb7020d5af54dac60d3",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -50,12 +50,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Settings panel with all labels readable inside the panel."
+      "note": "Settings panel readable over natural terrain, no rink left over."
     },
     {
       "path": "docs/screenshots/galebound-armor.png",
       "kind": "capture",
-      "sha256": "5e9a5eaf108ca14623f2a1b247140426e06f64415f5cbe0af9863b5c18b65233",
+      "sha256": "488a33a90aa14b4cbcbc369aa3e08e8f0b9d7839970f5268f69315915376ce1b",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -67,12 +67,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Breastplate tooltip reads one Set bonus label with both values and the movement note, fits on screen."
+      "note": "Set on player with breastplate tooltip on natural grass; single-shot run matches."
     },
     {
       "path": "docs/screenshots/greater-stink-potion.png",
       "kind": "capture",
-      "sha256": "abad81bf1ec834466bd239d1ec5f67678aa8b8d663cd6ca1e2b70e5ca25f65a3",
+      "sha256": "e4c99b430af1af55e1ddf412d233286365aad2b8c8c2c086da51261c07131690",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -84,12 +84,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Stinky buff tooltip and stink cloud visible."
+      "note": "Stink cloud, buff tooltip and duration line on natural grass."
     },
     {
       "path": "docs/screenshots/horseshoe-accessories.png",
       "kind": "capture",
-      "sha256": "0a96642b198f0874be4dec136149b3e7ed175bec758b7b808bd22f4a48fd73be",
+      "sha256": "780e92d9a0117db5e26d945f16666913345abe2983a0f3aa0df59afc870091e5",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -101,12 +101,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Hermes Boots tooltip shows the granted luck line."
+      "note": "Hermes Boots tooltip shows the horseshoe line on natural grass."
     },
     {
       "path": "docs/screenshots/ninja-dash.png",
       "kind": "capture",
-      "sha256": "5ceb6037d8bd9b652ac69f608f6ba52aeb9ac1af5f9ff3420c3fc87dcf511dbe",
+      "sha256": "7607deee7965345c71e63dcf66c4fa4b98d7e4f6089f4fe3eb1fe2c53c759980",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -118,12 +118,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Dash afterimages through zombies."
+      "note": "Dash trail through zombies, subject clear."
     },
     {
       "path": "docs/screenshots/slide-strike.png",
       "kind": "capture",
-      "sha256": "0d7177d2ea393fbd8f08bf414800652e8108e309334199fa24b41777b8b1e2bd",
+      "sha256": "a6fe99244d8a67df1b179c9fe7c73f7e2cd30d8ecde0bfec3a69c6a1ddb4f291",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -135,12 +135,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Player sliding into a zombie with suds trail."
+      "note": "Slide hit on zombie with soap spray on natural grass."
     },
     {
       "path": "docs/screenshots/soap-bar.png",
       "kind": "capture",
-      "sha256": "80bcd85fa87111b83d8d6faba1332684cd56528ed021d4e5c72a39fd6f5fd4ea",
+      "sha256": "e45d84ba3400637c9cd0628f65701849e8d4fc9af7720b70f015dd6f22dc534d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -152,12 +152,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Thrown soap bar bursting on a zombie."
+      "note": "Thrown soap bar hitting a zombie."
     },
     {
       "path": "docs/screenshots/soap-launcher.png",
       "kind": "capture",
-      "sha256": "0be6b4033528716dc2763abd624697946f213abddb35edeeb308a44be790cf4f",
+      "sha256": "b8795ac15fa3f925abefcfa3ab5b778ed8570fa924c6eba3b08e00514ef6f7d7",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -169,12 +169,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Launcher firing a soap bar at zombies on the rink."
+      "note": "Launcher shot on the soap rink built for this scene."
     },
     {
       "path": "docs/screenshots/soapy-boots.png",
       "kind": "capture",
-      "sha256": "9dd6c4504ed95918a6e6a950cea9a98e3698c0251a70ad4267051c89c34aadbb",
+      "sha256": "62013c96f9cc38a82b22a96617a11b8346c4d175fc2f1d925be1250eda8587d9",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -186,12 +186,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Suds trail behind the sliding player."
+      "note": "Bubble trail behind the player; the dirt rise at left is world terrain."
     },
     {
       "path": "docs/screenshots/suds-rink.png",
       "kind": "capture",
-      "sha256": "702e9d0e6feec681a1e58aa20fe4e5f5d120dbe7c08d2a7e7dd5c61d88a0092b",
+      "sha256": "ae3a886d6325b9ea39dfe8f47ba82c567b84c74bf39581cf08bb091c5cc9ed75",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -203,12 +203,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Sliding through zombies on the slick soap rink; the top-edge zombie is incidental."
+      "note": "Rink with zombies and platform, the only scene besides the launcher with soap tiles."
     },
     {
       "path": "docs/screenshots/tinkerer-prefixes.png",
       "kind": "capture",
-      "sha256": "b4436a16aa91d5df50085fe61647c74dd949623e9fd113a91dd576a1c7a3ec58",
+      "sha256": "0f923add7016fc39ab280709131ed34d27a5fe6b52ddefa1473228fe6638ba1e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -220,12 +220,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Reforge tier panel and chat line readable."
+      "note": "Tier tooltip and chat line in the room, no floating wood."
     },
     {
       "path": "media/header.png",
       "kind": "capture",
-      "sha256": "a7b693f8f3a5eb170477dfba9abf50de6a0ba84666e6c079b555a6a1525a030e",
+      "sha256": "aa7d5e9d2301e36997082518f53b828db48b25626b4f6a1a363a805204d86ffe",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -237,7 +237,7 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Title banner over a sliding player, text readable."
+      "note": "Title and tagline readable over the boots trail."
     },
     {
       "path": "media/icon-400.png",
@@ -246,7 +246,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "Pixel art soap bar with clear margins and contrast."
+      "note": "Unchanged pixel art soap bar, clean silhouette."
     }
   ]
 }
