@@ -682,6 +682,12 @@ public sealed class TweaksTestSystem : ModSystem
             Check("set bonus is on by default", config.EnableSetBonus);
             Check("ammo conservation is on by default", config.EnableAmmoConservation);
             Check("movement speed bonus is on by default", config.EnableMovementSpeedBonus);
+            foreach (string key in new[] { "Galebound", "Disabled" })
+            {
+                Check($"{key} set bonus text does not repeat the set label",
+                    !Language.GetTextValue($"Mods.TweaksForTerraria.SetBonus.{key}")
+                        .Contains("Galebound set", StringComparison.OrdinalIgnoreCase));
+            }
 
             int helmet = ModContent.ItemType<GaleboundHelmet>();
             int breastplate = ModContent.ItemType<GaleboundBreastplate>();

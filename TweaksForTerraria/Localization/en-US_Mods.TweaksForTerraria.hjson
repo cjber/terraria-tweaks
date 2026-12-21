@@ -106,10 +106,10 @@ Items: {
 SetBonus: {
 	Galebound:
 		'''
-		Galebound set: +12% ranged damage and +5% ranged critical strike chance
+		+12% ranged damage and +5% ranged critical strike chance
 		No stealth: bonuses apply immediately, even while moving
 		'''
-	Disabled: Galebound set bonus is disabled in the mod settings
+	Disabled: Disabled in the mod settings
 }
 
 Tooltips: {

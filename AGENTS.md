@@ -10,7 +10,7 @@ Mod sources live in `TweaksForTerraria/`. Terraria-free rules live in `TweaksFor
 - Gate: `scripts/gate.sh` (whitespace format check, `dotnet run --project tests`, mod build into `.tml-save/`, package to `dist/tweaks-for-terraria.tmod`). Fails when tModLoader is missing.
 - Tests only: `dotnet run --project tests`.
 - Load smoke: `scripts/smoke.sh` after the gate (headless server on a small world, running the `TWEAKS_FOR_TERRARIA_TEST=1` checks in `TweaksTestSystem`).
-- Captures: `scripts/capture.sh` after the gate (Xvfb client with the helper mod on a fresh fixed-seed world; writes `docs/screenshots/`).
+- Captures: `scripts/capture.sh` after the gate (Xvfb client, needs `xrandr`, with the helper mod on a fresh fixed-seed world; writes `docs/screenshots/`).
 - Icon: `python3 scripts/make_icon.py` (rebuilds the four icons from its pixel grid).
 - Release: push a signed `vX.Y.Z` tag on `main` matching `TweaksForTerraria/build.txt`; `release.yml` checks the tag, builds with the tModLoader pinned in `scripts/tml-version.txt` and attaches the `.tmod` and CHANGELOG notes to the GitHub release. Publish to the Steam Workshop from tModLoader's Mod Sources menu.
 
