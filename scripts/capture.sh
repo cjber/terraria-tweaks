@@ -323,6 +323,7 @@ run_client() {
   done
   if ! display_ok; then
     echo "the client never got a 1600x900 X display" >&2
+    tail -n 40 "$logfile" >&2 || true
     exit 1
   fi
   if grep -q 'TWEAKS_FOR_TERRARIA_CAPTURE FAIL' "$clientlog" 2>/dev/null; then
