@@ -280,9 +280,11 @@ run_client() {
   for attempt in 1 2; do
   rm -f "$clientlog"
   setsid timeout "${CAPTURE_CLIENT_TIMEOUT:-900}" xvfb-run -n $((300 + RANDOM % 600)) -a -s "-screen 0 1600x900x24 -nolisten tcp -noreset" bash -c '
-    # Xvfb advertises only 1280x1024, so add and select a 1600x900 RandR mode before starting the client.
-    xrandr --newmode 1600x900 118.25 1600 1688 1856 2112 900 903 908 934 -hsync +vsync || exit 1
-    xrandr --addmode screen 1600x900 || exit 1
+    # Some Xvfb builds advertise only 1280x1024, so add a 1600x900 RandR mode when it is missing and select it.
+    if ! xrandr | grep -q "^ *1600x900 "; then
+      xrandr --newmode 1600x900 118.25 1600 1688 1856 2112 900 903 908 934 -hsync +vsync || exit 1
+      xrandr --addmode screen 1600x900 || exit 1
+    fi
     xrandr --output screen --mode 1600x900 || exit 1
     export HOME="$CAPTURE_SAVE/home"
     export XDG_DATA_HOME="$CAPTURE_SAVE/home/.local/share"
