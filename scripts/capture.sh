@@ -75,6 +75,10 @@ if [[ ! -f dist/tweaks-for-terraria.tmod ]]; then
   echo "dist/tweaks-for-terraria.tmod not found: run scripts/gate.sh first" >&2
   exit 1
 fi
+if ! command -v xrandr >/dev/null 2>&1; then
+  echo "xrandr not found: the capture display mode needs it" >&2
+  exit 1
+fi
 if [[ -n $(find TweaksForTerraria -type f -newer dist/tweaks-for-terraria.tmod ! -path '*/bin/*' ! -path '*/obj/*' -print -quit) ]]; then
   echo "dist/tweaks-for-terraria.tmod is older than the mod sources: run scripts/gate.sh first" >&2
   exit 1
@@ -275,7 +279,13 @@ run_client() {
   local attempt
   for attempt in 1 2; do
   rm -f "$clientlog"
-  setsid timeout "${CAPTURE_CLIENT_TIMEOUT:-900}" xvfb-run -n $((300 + RANDOM % 600)) -a -s "-screen 0 1600x900x24 -nolisten tcp" bash -c '
+  setsid timeout "${CAPTURE_CLIENT_TIMEOUT:-900}" xvfb-run -n $((300 + RANDOM % 600)) -a -s "-screen 0 1600x900x24 -nolisten tcp -noreset" bash -c '
+    # Some Xvfb builds advertise only 1280x1024, so add a 1600x900 RandR mode when it is missing and select it.
+    if ! xrandr | grep -q "^ *1600x900 "; then
+      xrandr --newmode 1600x900 118.25 1600 1688 1856 2112 900 903 908 934 -hsync +vsync || exit 1
+      xrandr --addmode screen 1600x900 || exit 1
+    fi
+    xrandr --output screen --mode 1600x900 || exit 1
     export HOME="$CAPTURE_SAVE/home"
     export XDG_DATA_HOME="$CAPTURE_SAVE/home/.local/share"
     export XDG_CONFIG_HOME="$CAPTURE_SAVE/home/.config"
@@ -315,6 +325,7 @@ run_client() {
   done
   if ! display_ok; then
     echo "the client never got a 1600x900 X display" >&2
+    tail -n 40 "$logfile" >&2 || true
     exit 1
   fi
   if grep -q 'TWEAKS_FOR_TERRARIA_CAPTURE FAIL' "$clientlog" 2>/dev/null; then
