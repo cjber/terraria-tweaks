@@ -61,7 +61,6 @@ public class CaptureSystem : ModSystem
     // Pack slot in the bottom row, so the tooltip opens over the world and not over other slots.
     private const int HorseshoeSlot = 43;
 
-    // The tinkerer hall is built last: it stays in the world, so every shot after it would sit in front of its wall.
     private static readonly int[] ShotOrder =
     {
         ShotAmmo, ShotNinja, ShotSoapy, ShotHeader, ShotStrike, ShotSoapBar, ShotRink, ShotLauncher, ShotHorseshoe, ShotStink, ShotArmor, ShotTinkerer, ShotConfig,
@@ -86,7 +85,8 @@ public class CaptureSystem : ModSystem
 
     private int shotIndex = -1;
     private int shotTicks;
-    private bool hallowed;
+    private (TileTypeData, WallTypeData, LiquidData, TileWallWireStateData)[] siteTiles;
+    private int[] siteSurface = Array.Empty<int>();
     private int savedCount;
     private int unclear;
     private int timer;
@@ -291,11 +291,7 @@ public class CaptureSystem : ModSystem
         ClearEntities();
         InGameNotificationsTracker.Clear();
         Main.chatMonitor.Clear();
-        if (hallowed && shotIndex is not (ShotAmmo or ShotSoapy or ShotHeader))
-        {
-            ConvertSite(BiomeConversionID.Purity);
-            hallowed = false;
-        }
+        RestoreSite();
         Main.hardMode = false;
         NPC.downedBoss1 = false;
         NPC.downedBoss2 = false;
@@ -333,8 +329,7 @@ public class CaptureSystem : ModSystem
                 player.armor[3].SetDefaults(ModContent.Find<ModItem>("TweaksForTerraria", "SoapyBoots").Type);
                 Set(player, 0, ItemID.Picksaw);
                 LevelRunway(baseX - 44, baseX + 30);
-                ConvertSite(BiomeConversionID.Hallow);
-                hallowed = true;
+                HallowSite();
                 Stand(player, 3f, 0.72f, -40);
                 break;
             case ShotStrike:
@@ -424,6 +419,37 @@ public class CaptureSystem : ModSystem
         }
         Lighting.Clear();
         Mod.Logger.Info($"{Prefix} STAGED {ShotFiles[file]}");
+    }
+
+    /// <summary>
+    /// Puts the site back as the world generated it, so no shot inherits the tiles an earlier one built.
+    /// The first call records it.
+    /// </summary>
+    private void RestoreSite()
+    {
+        const int halfWidth = 80;
+        const int above = 60;
+        const int below = 30;
+        bool record = siteTiles == null;
+        if (record)
+        {
+            siteTiles = new (TileTypeData, WallTypeData, LiquidData, TileWallWireStateData)[(halfWidth * 2 + 1) * (above + below + 1)];
+            siteSurface = (int[])surface.Clone();
+        }
+        else
+            siteSurface.CopyTo(surface, 0);
+        int i = 0;
+        for (int x = baseX - halfWidth; x <= baseX + halfWidth; x++)
+        {
+            for (int y = groundY - above; y <= groundY + below; y++, i++)
+            {
+                Tile tile = Main.tile[x, y];
+                if (record)
+                    siteTiles[i] = (tile.Get<TileTypeData>(), tile.Get<WallTypeData>(), tile.Get<LiquidData>(), tile.Get<TileWallWireStateData>());
+                else
+                    (tile.Get<TileTypeData>(), tile.Get<WallTypeData>(), tile.Get<LiquidData>(), tile.Get<TileWallWireStateData>()) = siteTiles[i];
+            }
+        }
     }
 
     /// <summary>Lists Hermes Boots in the mod's own config, as a player would in the accessory picker.</summary>
@@ -849,18 +875,17 @@ public class CaptureSystem : ModSystem
     /// <summary>A Unicorn charging across a Hallow meadow in full daylight.</summary>
     private void StageHallowDay(Player player)
     {
-        ConvertSite(BiomeConversionID.Hallow);
-        hallowed = true;
+        HallowSite();
         Stand(player, 3f, 0.3f, -6);
         SpawnStaged(NPCID.Unicorn, baseX + 6, -1, 50000);
     }
 
-    private void ConvertSite(int conversion)
+    private void HallowSite()
     {
         for (int x = baseX - 50; x <= baseX + 50; x += 6)
         {
             for (int y = groundY - 24; y <= groundY + 12; y += 6)
-                WorldGen.Convert(x, y, conversion, 4);
+                WorldGen.Convert(x, y, BiomeConversionID.Hallow, 4);
         }
         WorldGen.RangeFrame(baseX - 56, groundY - 30, baseX + 56, groundY + 18);
     }
