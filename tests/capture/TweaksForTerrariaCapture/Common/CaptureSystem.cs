@@ -417,6 +417,8 @@ public class CaptureSystem : ModSystem
                 Stand(player, 2f, 0.16f, 0);
                 break;
         }
+        // Cutting and building over the ground fells trees, which drop wood into the frame.
+        foreach (Item item in Main.item) item.active = false;
         Lighting.Clear();
         Mod.Logger.Info($"{Prefix} STAGED {ShotFiles[file]}");
     }
@@ -910,8 +912,6 @@ public class CaptureSystem : ModSystem
             surface[x - surfaceLeft] = groundY;
         }
         WorldGen.RangeFrame(from - 2, groundY - 12, to + 2, groundY + 6);
-        // Cutting the ground fells trees, which drop wood into the frame.
-        foreach (Item item in Main.item) item.active = false;
     }
 
     private void SpawnStaged(int type, int tileX, int direction, int life, int liftTiles = 0)
