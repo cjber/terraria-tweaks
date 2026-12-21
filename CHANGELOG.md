@@ -4,6 +4,8 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-21
+
 ### Fixed
 
 - The Galebound set bonus tooltip no longer repeats the set label.
