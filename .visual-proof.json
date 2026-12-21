@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "1427d3ec028fc2fab045d2f7c0f6c5ab94ebbb88919b5c7b6d7e230d3ede8e2f",
-  "digest_scheme": 3,
-  "source_commit": "26098538f686d16e94c3100c2c97fc034c750978",
+  "input_digest": "3ac309f9ab422c44dd90decf221fdff97ad3fb9bd1545294876e87d11986ff96",
+  "digest_scheme": 4,
+  "source_commit": "46bf5c05cfbf57b40faeb06e3297d89ca7fea86b",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-19T07:21:47Z"
+    "finished_at": "2026-12-21T21:26:32Z"
   },
   "review": {
-    "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-19T07:22:07Z",
+    "reviewer": "model:claude-sonnet-5-6",
+    "reviewed_at": "2026-12-21T21:29:26Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Every feature has a lit capture showing it working; the header and config page carry the new name."
+      "note": "Every feature has a lit capture showing it working."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/ammo-effects.png",
       "kind": "capture",
-      "sha256": "134df753a31c310bb7a747a1be1c055458ce89076bbce61ebea55554adbd4f25",
+      "sha256": "e7cb8606972a3eb7daf8aa2485286ea7ef6e99732ec9a8c0518d19321ff864a2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -33,12 +33,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Bow shot hitting a unicorn in the Hallow, subject clear and lit."
     },
     {
       "path": "docs/screenshots/config.png",
       "kind": "capture",
-      "sha256": "cacedfddd5d147f7b018a4e59cd53e6b6a2e075c4882fcf5a8ac9f18292f3e64",
+      "sha256": "cd99a48ddf4ba1f3b889dae762edf4c0452e0588765a8cbe1d9a5b702c6266f5",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -50,12 +50,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Viewed at full size: settings title reads Tinkerer's Tweaks: Settings inside its panel, all labels readable."
+      "note": "Settings panel with all labels readable inside the panel."
     },
     {
       "path": "docs/screenshots/galebound-armor.png",
       "kind": "capture",
-      "sha256": "879a40be11d4fd694a6aa9645850ff1181054624c1a75c48705b39bf321c0d34",
+      "sha256": "5e9a5eaf108ca14623f2a1b247140426e06f64415f5cbe0af9863b5c18b65233",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -67,12 +67,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Breastplate tooltip reads one Set bonus label with both values and the movement note, fits on screen."
     },
     {
       "path": "docs/screenshots/greater-stink-potion.png",
       "kind": "capture",
-      "sha256": "8ede6a29130d95d25a32099208392a8b4e5869621c8347e8a357839108c193a8",
+      "sha256": "abad81bf1ec834466bd239d1ec5f67678aa8b8d663cd6ca1e2b70e5ca25f65a3",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -84,12 +84,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Stinky buff tooltip and stink cloud visible."
     },
     {
       "path": "docs/screenshots/horseshoe-accessories.png",
       "kind": "capture",
-      "sha256": "897be8a1d7606b92a76fb5623d13cdd14ecc2a30ec3305894d87e2ea91b0e1e3",
+      "sha256": "0a96642b198f0874be4dec136149b3e7ed175bec758b7b808bd22f4a48fd73be",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -101,12 +101,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Hermes Boots tooltip shows the granted luck line."
     },
     {
       "path": "docs/screenshots/ninja-dash.png",
       "kind": "capture",
-      "sha256": "ac40cea0748a3fbc4af2f94c85a07c0727ae6a7aa9a67ce98aeebb1c715fa2d7",
+      "sha256": "5ceb6037d8bd9b652ac69f608f6ba52aeb9ac1af5f9ff3420c3fc87dcf511dbe",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -118,12 +118,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Dash afterimages through zombies."
     },
     {
       "path": "docs/screenshots/slide-strike.png",
       "kind": "capture",
-      "sha256": "b54352775d1c1efc8d2526969994407e84034b291c93b02573a5d35c660067c3",
+      "sha256": "0d7177d2ea393fbd8f08bf414800652e8108e309334199fa24b41777b8b1e2bd",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -135,12 +135,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Player sliding into a zombie with suds trail."
     },
     {
       "path": "docs/screenshots/soap-bar.png",
       "kind": "capture",
-      "sha256": "a4e0422cdf9be28a013a62c01da8ef892b9225d6f0b9063b11ba70d80659e689",
+      "sha256": "80bcd85fa87111b83d8d6faba1332684cd56528ed021d4e5c72a39fd6f5fd4ea",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -152,12 +152,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Thrown soap bar bursting on a zombie."
     },
     {
       "path": "docs/screenshots/soap-launcher.png",
       "kind": "capture",
-      "sha256": "18907ec0ce8884ec9cef9aab5f97b0deb3c29f01591f147cf97c1d8822ae3477",
+      "sha256": "0be6b4033528716dc2763abd624697946f213abddb35edeeb308a44be790cf4f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -169,12 +169,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Launcher firing a soap bar at zombies on the rink."
     },
     {
       "path": "docs/screenshots/soapy-boots.png",
       "kind": "capture",
-      "sha256": "e94329f511927132bf412ca28d0304e440694457df920aa20eae99c2dd621f00",
+      "sha256": "9dd6c4504ed95918a6e6a950cea9a98e3698c0251a70ad4267051c89c34aadbb",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -186,12 +186,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Suds trail behind the sliding player."
     },
     {
       "path": "docs/screenshots/suds-rink.png",
       "kind": "capture",
-      "sha256": "a7338c93a1c618ba2d4fc3c5d50de50d5ce58b687d0d2565a46a5c7d1aa90630",
+      "sha256": "702e9d0e6feec681a1e58aa20fe4e5f5d120dbe7c08d2a7e7dd5c61d88a0092b",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -203,12 +203,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Sliding through zombies on the slick soap rink; the top-edge zombie is incidental."
     },
     {
       "path": "docs/screenshots/tinkerer-prefixes.png",
       "kind": "capture",
-      "sha256": "20bc5044e805831b6dc00cdcd9c346999b507fce967a413d4ac773b4428258ee",
+      "sha256": "b4436a16aa91d5df50085fe61647c74dd949623e9fd113a91dd576a1c7a3ec58",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -220,12 +220,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Reforge tier panel and chat line readable."
     },
     {
       "path": "media/header.png",
       "kind": "capture",
-      "sha256": "b8b86da91c4a5002289288743940cc31278d9c52fd6d5d4fbb4ae5a5c2634d68",
+      "sha256": "a7b693f8f3a5eb170477dfba9abf50de6a0ba84666e6c079b555a6a1525a030e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -237,7 +237,7 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Viewed at full size: title now reads Tinkerer's Tweaks in the game's title font over the same Hallow scene, fully inside the frame."
+      "note": "Title banner over a sliding player, text readable."
     },
     {
       "path": "media/icon-400.png",
@@ -246,7 +246,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "Viewed by eye: lit scene, large subject, floor in lower third, feature visible."
+      "note": "Pixel art soap bar with clear margins and contrast."
     }
   ]
 }
