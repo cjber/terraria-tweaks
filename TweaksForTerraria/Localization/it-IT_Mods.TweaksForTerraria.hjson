@@ -1,0 +1,282 @@
+{
+	"DisplayName": "Ritocchi dell’inventore",
+	"Description": "Otto opzioni: invincibilità nello scatto, effetti delle munizioni, riforgiatura a livelli del Goblin inventore, accessori del ferro di cavallo fortunato, pozione puzzolente superiore, armatura della burrasca per tiratori, stivali insaponati con colpo in scivolata e saponette da lancio, pista di schiuma con sapone scivoloso, slancio e lanciasaponette.",
+	"Items": {
+		"SoapyBoots": {
+			"DisplayName": "Stivali insaponati",
+			"Tooltip": "Accelera gradualmente da fermo\nScivola in frenata\nVelocità massima 40 mph"
+		},
+		"GrippySoapyBoots": {
+			"DisplayName": "Stivali insaponati antiscivolo",
+			"Tooltip": "Miglioria: accelera più in fretta e frena molto meglio\nScivola poco quando ti fermi\nVelocità massima 40 mph\nIl luccichio ripristina gli stivali insaponati"
+		},
+		"TurboSoapyBoots": {
+			"DisplayName": "Stivali insaponati turbo",
+			"Tooltip": "Miglioria: accelera molto più in fretta e raggiunge una velocità maggiore\nScivola ancora più a lungo in frenata\nVelocità massima 50 mph\nIl luccichio ripristina gli stivali insaponati"
+		},
+		"SoapBar": {
+			"DisplayName": "Saponetta",
+			"Tooltip": "Lanciala per insaponare il bersaglio e i nemici vicini\nI nemici insaponati subiscono più danni dal colpo in scivolata e volano il doppio più lontano"
+		},
+		"SlickSoapBlock": {
+			"DisplayName": "Blocco di sapone scivoloso",
+			"Tooltip": "Gli stivali accelerano al doppio e non frenano tenendo premuta una direzione\nI nemici sopra restano insaponati e scivolano se colpiti"
+		},
+		"SlickSoapPlatform": {
+			"DisplayName": "Piattaforma di sapone scivoloso",
+			"Tooltip": "Scivolosa come il blocco, ma puoi saltarci attraverso dal basso"
+		},
+		"SoapBarLauncher": {
+			"DisplayName": "Lanciasaponette",
+			"Tooltip": "Spara saponette che insaponano il bersaglio\nOgni colpo rimbalza una volta sul sapone scivoloso"
+		},
+		"GreaterStinkPotion": {
+			"DisplayName": "Pozione puzzolente superiore",
+			"Tooltip": "Puzzerai terribilmente a lungo",
+			"TooltipStack": "Si somma ad altre pozioni puzzolenti fino a {0} minuti",
+			"TooltipNoStack": "Cumulo durata disattivato nelle impostazioni della mod",
+			"TooltipDisabled": "Disattivato nelle impostazioni della mod"
+		},
+		"GaleboundHelmet": {
+			"DisplayName": "Elmo della burrasca",
+			"Tooltip": "+12% danni a distanza\n+8% probabilità di colpo critico a distanza"
+		},
+		"GaleboundBreastplate": {
+			"DisplayName": "Corazza della burrasca",
+			"Tooltip": "+10% danni a distanza\n+5% probabilità di colpo critico a distanza\n20% di probabilità di non consumare munizioni"
+		},
+		"GaleboundLeggings": {
+			"DisplayName": "Gambali della burrasca",
+			"Tooltip": "+8% danni a distanza\n+10% velocità di movimento"
+		}
+	},
+	"SetBonus": {
+		"Galebound": "+12% danni a distanza, +5% probabilità di colpo critico a distanza\nNiente furtività. I bonus si applicano subito, anche in movimento",
+		"Disabled": "Disattivato nelle impostazioni della mod"
+	},
+	"Tooltips": {
+		"Luck": "Conferisce la fortuna del ferro di cavallo fortunato",
+		"LuckAndFallImmunity": "Conferisce la fortuna del ferro di cavallo fortunato e annulla i danni da caduta",
+		"StinkPotionStacks": "Prolunga la puzza fino a {0} minuti"
+	},
+	"BuffTooltips": {
+		"Remaining": "Tempo rimasto: {0}",
+		"Cap": "Cumulabile fino a {0} minuti"
+	},
+	"Messages": {
+		"Stacked": "Puzzolente ora dura {0}",
+		"TierAnnouncement": "Riforgiatura del Goblin inventore, livello {0}/{1} ({2}): {3}/{4} prefissi del gioco base disponibili. {5}",
+		"NextRequirement": "Prossimo: {0}.",
+		"AllVanillaAvailable": "Tutti i prefissi del gioco base sono disponibili.",
+		"TierHeldByShift": "Lo scarto mantiene questo livello.",
+		"TierReadoutTitle": "Livello inventore {0}/{1}: {2}",
+		"TierReadoutDetail": "{0}/{1} prefissi del gioco base disponibili"
+	},
+	"Tiers": {
+		"EarlyGame": "Inizio partita",
+		"PreHardmode": "Prima della modalità difficile",
+		"Hardmode": "Modalità difficile",
+		"MechanicalBosses": "Boss meccanici"
+	},
+	"Requirements": {
+		"AnyBoss": "Sconfiggi un boss qualsiasi",
+		"WallOfFlesh": "Sconfiggi il Muro di carne",
+		"MechanicalBoss": "Sconfiggi un boss meccanico"
+	},
+	"Buffs": {
+		"Lathered": {
+			"DisplayName": "Insaponato",
+			"Description": "Insaponato: subisce più danni dal colpo in scivolata e vola al doppio della distanza"
+		},
+		"Momentum": {
+			"DisplayName": "Slancio",
+			"Name": "Slancio {0}/{1}",
+			"Description": "I colpi in scivolata su nemici diversi accumulano slancio",
+			"Stacks": "+{0}% danni da colpo in scivolata, +{1} mph velocità massima"
+		}
+	},
+	"Conditions": {
+		"SlideStrike": "Attivo nelle impostazioni della mod: Colpo in scivolata",
+		"GreaterStinkPotion": "Attivo nelle impostazioni della mod: Pozione puzzolente superiore",
+		"GaleboundArmor": "Attivo nelle impostazioni della mod: Armatura della burrasca per tiratori",
+		"SoapyBoots": "Attivo nelle impostazioni della mod: Stivali insaponati",
+		"SlickSoap": "Attivo nelle impostazioni della mod: Sapone scivoloso",
+		"SoapLauncher": "Attivo nelle impostazioni della mod: Lanciasaponette"
+	},
+	"Tiles": {
+		"SlickSoapBlock.MapEntry": "Blocco di sapone scivoloso",
+		"SlickSoapPlatform.MapEntry": "Piattaforma di sapone scivoloso"
+	},
+	"Projectiles": {
+		"AmmoEffectExplosion.DisplayName": "Esplosione munizioni",
+		"SoapBarProjectile.DisplayName": "Saponetta",
+		"SoapBarShot.DisplayName": "Saponetta"
+	},
+	"Configs": {
+		"TweaksConfig": {
+			"DisplayName": "Impostazioni",
+			"Headers": {
+				"MasterNinjaDash": "Invincibilità nello scatto con attrezzatura da maestro ninja",
+				"ConvertedAmmo": "Effetti munizioni convertite",
+				"TinkererPrefixes": "Prefissi del Goblin inventore",
+				"LuckyHorseshoe": "Accessori del ferro di cavallo fortunato",
+				"GreaterStinkPotion": "Pozione puzzolente superiore",
+				"GaleboundArmor": "Armatura della burrasca per tiratori",
+				"SoapyBoots": "Stivali insaponati",
+				"SudsRink": "Pista di schiuma"
+			},
+			"EnableDashIFrames": {
+				"Label": "Invincibilità nello scatto",
+				"Tooltip": "Concede una breve invincibilità durante lo scatto con l’attrezzatura da maestro ninja equipaggiata"
+			},
+			"IFrameTicks": {
+				"Label": "Invincibilità (tick)",
+				"Tooltip": "Durata dall’inizio dello scatto. 60 tick equivalgono a un secondo"
+			},
+			"IncludeTabi": {
+				"Label": "Includi calzini tabi",
+				"Tooltip": "Concede invincibilità nello scatto anche con i calzini tabi"
+			},
+			"IncludeOtherDashes": {
+				"Label": "Includi altri scatti",
+				"Tooltip": "Con un accessorio valido l’invincibilità vale anche per gli scatti di altri oggetti equipaggiati"
+			},
+			"EnableAmmoEffects": {
+				"Label": "Attiva: Effetti munizioni convertite",
+				"Tooltip": "Trasferisce gli effetti delle munizioni ai colpi di archi e armi da fuoco che le trasformano"
+			},
+			"PreserveDebuffs": {
+				"Label": "Mantieni penalità",
+				"Tooltip": "I colpi convertiti mantengono questi effetti delle munizioni: A fuoco!, Scottatura raggelante, Inferno maledetto, Icore, Tossina acida, Confuso, Mida"
+			},
+			"PreservePiercing": {
+				"Label": "Mantieni perforazione",
+				"Tooltip": "Mantiene la perforazione normale e infinita e il calo di danni del proiettile di luminite"
+			},
+			"PreserveMovement": {
+				"Label": "Mantieni rimbalzi e inseguimento",
+				"Tooltip": "Mantiene rimbalzi sui blocchi, danni dopo il primo rimbalzo, inseguimento e aggiornamenti extra"
+			},
+			"PreserveImpactEffects": {
+				"Label": "Mantieni effetti d’impatto",
+				"Tooltip": "Mantiene esplosioni, frammenti di cristallo, stelle della freccia sacra, scie di luminite e luce"
+			},
+			"EnablePrefixProgression": {
+				"Label": "Attiva riforgiatura a livelli",
+				"Tooltip": "Limita la riforgiatura del Goblin inventore ai prefissi disponibili in base ai progressi del mondo"
+			},
+			"ShowTierReadout": {
+				"Label": "Mostra livello",
+				"Tooltip": "Mostra livello e numero di prefissi disponibili accanto al menu di riforgiatura"
+			},
+			"AnnounceTierUnlock": {
+				"Label": "Annuncia nuovi livelli in chat",
+				"Tooltip": "Avvisa in chat alla prima apertura del menu di riforgiatura a un nuovo livello"
+			},
+			"AllowModdedPrefixes": {
+				"Label": "Consenti prefissi delle mod",
+				"Tooltip": "I prefissi delle mod possono uscire a qualsiasi livello. Quelli del gioco base dipendono ancora dal livello"
+			},
+			"TierShift": {
+				"Label": "Scarto di livello",
+				"Tooltip": "Sposta il livello rispetto ai progressi del mondo. Valori positivi anticipano i prefissi, negativi li ritardano"
+			},
+			"EnableHorseshoeAccessories": {
+				"Label": "Attiva: Accessori del ferro di cavallo fortunato",
+				"Tooltip": "Gli accessori elencati o registrati dalle mod conferiscono fortuna e immunità alle cadute del ferro di cavallo"
+			},
+			"Accessories": {
+				"Label": "Accessori con effetti del ferro di cavallo fortunato",
+				"Tooltip": "Gli accessori elencati, anche delle mod, conferiscono la fortuna del ferro di cavallo quando equipaggiati"
+			},
+			"GrantFallImmunity": {
+				"Label": "Annulla anche i danni da caduta",
+				"Tooltip": "Gli accessori elencati proteggono anche dalle cadute. Con l’opzione sotto vale per tutti"
+			},
+			"AllAccessories": {
+				"Label": "Applica a tutti gli accessori",
+				"Tooltip": "Ogni accessorio equipaggiato conferisce la fortuna del ferro di cavallo, salvo gli esclusi"
+			},
+			"ExcludedAccessories": {
+				"Label": "Accessori esclusi",
+				"Tooltip": "L’opzione sopra ignora questi accessori. Inserirli anche nell’elenco degli accessori concede comunque l’effetto"
+			},
+			"ShowTooltip": {
+				"Label": "Mostra riga nella descrizione",
+				"Tooltip": "La descrizione indica quali accessori conferiscono gli effetti del ferro di cavallo"
+			},
+			"EnableGreaterStinkPotion": {
+				"Label": "Attiva: Pozione puzzolente superiore",
+				"Tooltip": "Aggiunge la pozione puzzolente superiore, le ricette, il ritrovamento nei forzieri e il cumulo di Puzzolente"
+			},
+			"StackDuration": {
+				"Label": "Cumula durata di Puzzolente",
+				"Tooltip": "Se già puzzi, le pozioni puzzolenti normali e superiori aggiungono tempo invece di azzerarlo"
+			},
+			"MaxStackMinutes": {
+				"Label": "Limite cumulo (minuti)",
+				"Tooltip": "Durata cumulativa massima di Puzzolente"
+			},
+			"GreaterPotionMinutes": {
+				"Label": "Durata pozione puzzolente superiore (minuti)",
+				"Tooltip": "Quanto dura Puzzolente con una pozione puzzolente superiore"
+			},
+			"NotifyOnStack": {
+				"Label": "Annuncia durata cumulata",
+				"Tooltip": "Mostra in chat la durata totale quando una pozione prolunga Puzzolente"
+			},
+			"EnableGaleboundArmor": {
+				"Label": "Attiva: Armatura della burrasca per tiratori",
+				"Tooltip": "Aggiunge le ricette dell’armatura della burrasca e attiva i bonus del set"
+			},
+			"EnableSetBonus": {
+				"Label": "Bonus del set",
+				"Tooltip": "I tre pezzi insieme aumentano danni a distanza e probabilità di colpo critico"
+			},
+			"EnableAmmoConservation": {
+				"Label": "Risparmio munizioni",
+				"Tooltip": "La corazza dà il 20% di probabilità di non consumare munizioni"
+			},
+			"EnableMovementSpeedBonus": {
+				"Label": "Bonus di velocità",
+				"Tooltip": "I gambali aumentano la velocità di movimento del 10%"
+			},
+			"EnableSoapyBoots": {
+				"Label": "Attiva: Stivali insaponati",
+				"Tooltip": "Attiva il movimento degli stivali e mostra le ricette. Se disattivi, gli stivali posseduti restano semplici accessori"
+			},
+			"SoapySpeedMultiplier": {
+				"Label": "Moltiplicatore velocità massima stivali insaponati",
+				"Tooltip": "Regola la velocità massima di tutti gli stivali insaponati.\nPredefinito: 1,0. 0,5 dimezza e 2,0 raddoppia."
+			},
+			"SoapyBrakingMultiplier": {
+				"Label": "Moltiplicatore frenata stivali insaponati",
+				"Tooltip": "Regola frenata e sterzata.\nPredefinito: 1,0. Valori alti accorciano la scivolata."
+			},
+			"SoapyBubbleEffects": {
+				"Label": "Effetti bolle",
+				"Tooltip": "Mostra bolle con un suono di spruzzi quando scivoli o corri veloce."
+			},
+			"EnableSlideStrike": {
+				"Label": "Attiva: Colpo in scivolata",
+				"Tooltip": "Con gli stivali insaponati danneggi i nemici urtandoli ad almeno 25 mph. Attiva anche la saponetta."
+			},
+			"SlideStrikeDamageMultiplier": {
+				"Label": "Moltiplicatore danni del colpo in scivolata",
+				"Tooltip": "Regola i danni del colpo in scivolata.\nPredefinito: 1,0. 0,5 dimezza e 2,0 raddoppia."
+			},
+			"EnableSlickSoap": {
+				"Label": "Blocchi e piattaforme di sapone scivoloso",
+				"Tooltip": "Permette di creare e piazzare blocchi e piattaforme di sapone scivoloso che accelerano gli stivali e mantengono insaponati i nemici sopra"
+			},
+			"EnableMomentum": {
+				"Label": "Slancio",
+				"Tooltip": "Colpire nemici diversi in scivolata entro 3 secondi accumula fino a 5 cariche di slancio che aumentano danni e velocità massima"
+			},
+			"EnableSoapLauncher": {
+				"Label": "Lanciasaponette",
+				"Tooltip": "Permette di creare e usare il lanciasaponette"
+			}
+		}
+	}
+}

@@ -1,0 +1,282 @@
+{
+	"DisplayName": "Ajustes do Inventor",
+	"Description": "Oito opções: invencibilidade na arrancada, efeitos de munição, reforja por níveis do Inventor Goblin, acessórios da Ferradura da Sorte, Poção Maior do Fedor, armadura da Ventania para atiradores, Botas Ensaboadas com Golpe Deslizante e barras de sabão arremessáveis e Pista de Espuma com sabão escorregadio, impulso e lança-sabão.",
+	"Items": {
+		"SoapyBoots": {
+			"DisplayName": "Botas Ensaboadas",
+			"Tooltip": "Acelera aos poucos a partir do repouso\nDesliza ao frear\nVelocidade máxima de 40 mph"
+		},
+		"GrippySoapyBoots": {
+			"DisplayName": "Botas Ensaboadas Aderentes",
+			"Tooltip": "Melhoria: acelera mais rápido e freia muito melhor\nDesliza pouco ao parar\nVelocidade máxima de 40 mph\nBrilhante restaura as Botas Ensaboadas"
+		},
+		"TurboSoapyBoots": {
+			"DisplayName": "Botas Ensaboadas Turbo",
+			"Tooltip": "Melhoria: acelera muito mais rápido e atinge maior velocidade\nDesliza ainda mais ao frear\nVelocidade máxima de 50 mph\nBrilhante restaura as Botas Ensaboadas"
+		},
+		"SoapBar": {
+			"DisplayName": "Barra de Sabão",
+			"Tooltip": "Arremesse para ensaboar o alvo e inimigos próximos\nInimigos ensaboados sofrem mais dano do Golpe Deslizante e voam o dobro da distância"
+		},
+		"SlickSoapBlock": {
+			"DisplayName": "Bloco de Sabão Escorregadio",
+			"Tooltip": "As botas aceleram duas vezes mais rápido e não freiam enquanto você segura uma direção\nInimigos em cima ficam ensaboados e deslizam ao sofrer golpes"
+		},
+		"SlickSoapPlatform": {
+			"DisplayName": "Plataforma de Sabão Escorregadio",
+			"Tooltip": "Escorregadia como o bloco, mas dá para pular através dela por baixo"
+		},
+		"SoapBarLauncher": {
+			"DisplayName": "Lança-sabão",
+			"Tooltip": "Dispara barras de sabão que ensaboam os alvos\nCada tiro quica uma vez no sabão escorregadio"
+		},
+		"GreaterStinkPotion": {
+			"DisplayName": "Poção Maior do Fedor",
+			"Tooltip": "Você vai feder muito por bastante tempo",
+			"TooltipStack": "Acumula com outras Poções do Fedor até {0} minutos",
+			"TooltipNoStack": "Acúmulo de duração desativado nas configurações do mod",
+			"TooltipDisabled": "Desativado nas configurações do mod"
+		},
+		"GaleboundHelmet": {
+			"DisplayName": "Elmo da Ventania",
+			"Tooltip": "+12% de dano a distância\n+8% de chance de acerto crítico a distância"
+		},
+		"GaleboundBreastplate": {
+			"DisplayName": "Peitoral da Ventania",
+			"Tooltip": "+10% de dano a distância\n+5% de chance de acerto crítico a distância\n20% de chance de não consumir munição"
+		},
+		"GaleboundLeggings": {
+			"DisplayName": "Grevas da Ventania",
+			"Tooltip": "+8% de dano a distância\n+10% de velocidade de movimento"
+		}
+	},
+	"SetBonus": {
+		"Galebound": "+12% de dano a distância, +5% de chance de acerto crítico a distância\nSem furtividade. Bônus imediatos mesmo em movimento",
+		"Disabled": "Desativado nas configurações do mod"
+	},
+	"Tooltips": {
+		"Luck": "Concede a sorte da Ferradura da Sorte",
+		"LuckAndFallImmunity": "Concede a sorte da Ferradura da Sorte e anula o dano de queda",
+		"StinkPotionStacks": "Prolonga o fedor até {0} minutos"
+	},
+	"BuffTooltips": {
+		"Remaining": "Tempo restante: {0}",
+		"Cap": "Acumula até {0} minutos"
+	},
+	"Messages": {
+		"Stacked": "Fedorento agora dura {0}",
+		"TierAnnouncement": "Reforja do Inventor Goblin, nível {0}/{1} ({2}): {3}/{4} prefixos do jogo base disponíveis. {5}",
+		"NextRequirement": "Próximo: {0}.",
+		"AllVanillaAvailable": "Todos os prefixos do jogo base estão disponíveis.",
+		"TierHeldByShift": "O ajuste mantém este nível.",
+		"TierReadoutTitle": "Nível do Inventor {0}/{1}: {2}",
+		"TierReadoutDetail": "{0}/{1} prefixos do jogo base disponíveis"
+	},
+	"Tiers": {
+		"EarlyGame": "Início do jogo",
+		"PreHardmode": "Antes do Modo Difícil",
+		"Hardmode": "Modo Difícil",
+		"MechanicalBosses": "Chefes mecânicos"
+	},
+	"Requirements": {
+		"AnyBoss": "Derrote qualquer chefe",
+		"WallOfFlesh": "Derrote a Parede de Carne",
+		"MechanicalBoss": "Derrote qualquer chefe mecânico"
+	},
+	"Buffs": {
+		"Lathered": {
+			"DisplayName": "Ensaboado",
+			"Description": "Ensaboado: sofre mais dano do Golpe Deslizante e voa o dobro da distância"
+		},
+		"Momentum": {
+			"DisplayName": "Impulso",
+			"Name": "Impulso {0}/{1}",
+			"Description": "Golpes Deslizantes em inimigos diferentes acumulam impulso",
+			"Stacks": "+{0}% de dano do Golpe Deslizante, +{1} mph de velocidade máxima"
+		}
+	},
+	"Conditions": {
+		"SlideStrike": "Ativado nas configurações do mod: Golpe Deslizante",
+		"GreaterStinkPotion": "Ativado nas configurações do mod: Poção Maior do Fedor",
+		"GaleboundArmor": "Ativado nas configurações do mod: Armadura da Ventania para atiradores",
+		"SoapyBoots": "Ativado nas configurações do mod: Botas Ensaboadas",
+		"SlickSoap": "Ativado nas configurações do mod: Sabão Escorregadio",
+		"SoapLauncher": "Ativado nas configurações do mod: Lança-sabão"
+	},
+	"Tiles": {
+		"SlickSoapBlock.MapEntry": "Bloco de Sabão Escorregadio",
+		"SlickSoapPlatform.MapEntry": "Plataforma de Sabão Escorregadio"
+	},
+	"Projectiles": {
+		"AmmoEffectExplosion.DisplayName": "Explosão de munição",
+		"SoapBarProjectile.DisplayName": "Barra de Sabão",
+		"SoapBarShot.DisplayName": "Barra de Sabão"
+	},
+	"Configs": {
+		"TweaksConfig": {
+			"DisplayName": "Configurações",
+			"Headers": {
+				"MasterNinjaDash": "Invencibilidade na arrancada com Equipamento de Mestre Ninja",
+				"ConvertedAmmo": "Efeitos da munição convertida",
+				"TinkererPrefixes": "Prefixos do Inventor Goblin",
+				"LuckyHorseshoe": "Acessórios da Ferradura da Sorte",
+				"GreaterStinkPotion": "Poção Maior do Fedor",
+				"GaleboundArmor": "Armadura da Ventania para atiradores",
+				"SoapyBoots": "Botas Ensaboadas",
+				"SudsRink": "Pista de Espuma"
+			},
+			"EnableDashIFrames": {
+				"Label": "Invencibilidade na arrancada",
+				"Tooltip": "Concede breve invencibilidade ao arrancar com o Equipamento de Mestre Ninja equipado"
+			},
+			"IFrameTicks": {
+				"Label": "Invencibilidade (ticks)",
+				"Tooltip": "Duração a partir do início da arrancada. 60 ticks equivalem a um segundo"
+			},
+			"IncludeTabi": {
+				"Label": "Incluir Tabi",
+				"Tooltip": "Também concede invencibilidade ao arrancar com Tabi"
+			},
+			"IncludeOtherDashes": {
+				"Label": "Incluir outras arrancadas",
+				"Tooltip": "Com um acessório válido, a invencibilidade também vale para arrancadas de outros equipamentos"
+			},
+			"EnableAmmoEffects": {
+				"Label": "Ativar: Efeitos da munição convertida",
+				"Tooltip": "Transfere os efeitos da munição para disparos de arcos e armas que a convertem"
+			},
+			"PreserveDebuffs": {
+				"Label": "Manter efeitos negativos",
+				"Tooltip": "Disparos convertidos mantêm estes efeitos de munição: Em chamas!, Queimadura de gelo, Inferno amaldiçoado, Ichor, Peçonha Ácida, Confuso, Midas"
+			},
+			"PreservePiercing": {
+				"Label": "Manter perfuração",
+				"Tooltip": "Mantém a perfuração normal e infinita e a redução de dano do Projétil de Luminita"
+			},
+			"PreserveMovement": {
+				"Label": "Manter ricochetes e perseguição",
+				"Tooltip": "Mantém ricochetes em blocos, dano após o primeiro ricochete, perseguição e atualizações extras"
+			},
+			"PreserveImpactEffects": {
+				"Label": "Manter efeitos de impacto",
+				"Tooltip": "Mantém explosões, fragmentos de cristal, estrelas da Flecha Consagrada, rastros de luminita e luz"
+			},
+			"EnablePrefixProgression": {
+				"Label": "Ativar reforja por níveis",
+				"Tooltip": "Limita a reforja do Inventor Goblin aos prefixos disponíveis pelo progresso do mundo"
+			},
+			"ShowTierReadout": {
+				"Label": "Mostrar nível",
+				"Tooltip": "Mostra o nível e a quantidade de prefixos disponíveis ao lado do menu de reforja"
+			},
+			"AnnounceTierUnlock": {
+				"Label": "Anunciar níveis no chat",
+				"Tooltip": "Avisa no chat ao abrir o menu de reforja pela primeira vez em um novo nível"
+			},
+			"AllowModdedPrefixes": {
+				"Label": "Permitir prefixos de mods",
+				"Tooltip": "Prefixos de mods podem sair em qualquer nível. Os do jogo base continuam limitados pelo nível"
+			},
+			"TierShift": {
+				"Label": "Ajuste de nível",
+				"Tooltip": "Ajusta o nível em relação ao progresso do mundo. Valores positivos antecipam os prefixos e negativos os atrasam"
+			},
+			"EnableHorseshoeAccessories": {
+				"Label": "Ativar: Acessórios da Ferradura da Sorte",
+				"Tooltip": "Acessórios listados ou registrados por mods concedem a sorte e a proteção contra quedas da Ferradura da Sorte"
+			},
+			"Accessories": {
+				"Label": "Acessórios com efeitos da Ferradura da Sorte",
+				"Tooltip": "Cada acessório da lista concede a sorte da ferradura quando equipado, inclusive os de mods"
+			},
+			"GrantFallImmunity": {
+				"Label": "Anular também o dano de queda",
+				"Tooltip": "Acessórios listados também anulam dano de queda. A opção abaixo estende isso a todos"
+			},
+			"AllAccessories": {
+				"Label": "Aplicar a todos os acessórios",
+				"Tooltip": "Todo acessório equipado concede a sorte da ferradura, exceto os da lista de exclusão"
+			},
+			"ExcludedAccessories": {
+				"Label": "Acessórios excluídos",
+				"Tooltip": "A opção acima ignora estes acessórios. Incluí-los na lista de acessórios ainda concede o efeito"
+			},
+			"ShowTooltip": {
+				"Label": "Mostrar linha na descrição",
+				"Tooltip": "A descrição indica os acessórios com efeitos da ferradura"
+			},
+			"EnableGreaterStinkPotion": {
+				"Label": "Ativar: Poção Maior do Fedor",
+				"Tooltip": "Adiciona a Poção Maior do Fedor, receitas, obtenção em baús e acúmulo da duração de Fedorento"
+			},
+			"StackDuration": {
+				"Label": "Acumular duração de Fedorento",
+				"Tooltip": "Se você já estiver fedendo, as poções do fedor comuns e maiores somam tempo em vez de reiniciar a duração"
+			},
+			"MaxStackMinutes": {
+				"Label": "Limite de acúmulo (minutos)",
+				"Tooltip": "Duração máxima acumulada de Fedorento"
+			},
+			"GreaterPotionMinutes": {
+				"Label": "Duração da Poção Maior do Fedor (minutos)",
+				"Tooltip": "Quanto dura Fedorento com uma Poção Maior do Fedor"
+			},
+			"NotifyOnStack": {
+				"Label": "Anunciar tempo acumulado",
+				"Tooltip": "Mostra no chat o tempo total quando uma poção prolonga Fedorento"
+			},
+			"EnableGaleboundArmor": {
+				"Label": "Ativar: Armadura da Ventania para atiradores",
+				"Tooltip": "Adiciona receitas da armadura da Ventania e ativa os bônus do conjunto"
+			},
+			"EnableSetBonus": {
+				"Label": "Bônus de conjunto",
+				"Tooltip": "As três peças juntas aumentam o dano a distância e a chance de acerto crítico"
+			},
+			"EnableAmmoConservation": {
+				"Label": "Economia de munição",
+				"Tooltip": "O peitoral dá 20% de chance de não consumir munição"
+			},
+			"EnableMovementSpeedBonus": {
+				"Label": "Bônus de velocidade",
+				"Tooltip": "As grevas aumentam a velocidade de movimento em 10%"
+			},
+			"EnableSoapyBoots": {
+				"Label": "Ativar: Botas Ensaboadas",
+				"Tooltip": "Ativa os efeitos de movimento e as receitas das botas. Ao desativar, as botas que você tem viram acessórios comuns"
+			},
+			"SoapySpeedMultiplier": {
+				"Label": "Multiplicador de velocidade máxima das Botas Ensaboadas",
+				"Tooltip": "Ajusta a velocidade máxima de todas as Botas Ensaboadas.\nPadrão: 1,0. 0,5 é metade e 2,0 é o dobro."
+			},
+			"SoapyBrakingMultiplier": {
+				"Label": "Multiplicador de frenagem das Botas Ensaboadas",
+				"Tooltip": "Ajusta frenagem e curvas.\nPadrão: 1,0. Valores maiores encurtam o deslize."
+			},
+			"SoapyBubbleEffects": {
+				"Label": "Efeitos de bolhas",
+				"Tooltip": "Mostra bolhas com som de respingo ao deslizar ou correr rápido."
+			},
+			"EnableSlideStrike": {
+				"Label": "Ativar: Golpe Deslizante",
+				"Tooltip": "Atinja inimigos com as Botas Ensaboadas a pelo menos 25 mph para causar dano. Também ativa a Barra de Sabão."
+			},
+			"SlideStrikeDamageMultiplier": {
+				"Label": "Multiplicador de dano do Golpe Deslizante",
+				"Tooltip": "Ajusta o dano do Golpe Deslizante.\nPadrão: 1,0. 0,5 é metade e 2,0 é o dobro."
+			},
+			"EnableSlickSoap": {
+				"Label": "Blocos e plataformas de sabão escorregadio",
+				"Tooltip": "Permite criar e colocar blocos e plataformas de sabão escorregadio que aceleram as botas e mantêm ensaboados os inimigos em cima"
+			},
+			"EnableMomentum": {
+				"Label": "Impulso",
+				"Tooltip": "Golpes Deslizantes em inimigos diferentes em 3 segundos acumulam até 5 cargas de impulso que aumentam o dano e a velocidade máxima"
+			},
+			"EnableSoapLauncher": {
+				"Label": "Lança-sabão",
+				"Tooltip": "Permite criar e usar o lança-sabão"
+			}
+		}
+	}
+}

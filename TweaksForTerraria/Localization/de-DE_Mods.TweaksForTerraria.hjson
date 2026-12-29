@@ -1,0 +1,282 @@
+{
+	"DisplayName": "Tüftler-Tricks",
+	"Description": "Acht schaltbare Anpassungen: kurze Unverwundbarkeit beim Sprint, Munitionseffekte, stufenweises Umschmieden beim Goblin-Tüftler, Glückshufeisen-Zubehör, Großer Stinktrank, Sturmwindrüstung für Fernkämpfer, Seifenstiefel mit Rutschangriff und Wurfseife sowie die Seifenbahn mit glitschiger Seife, Schwung und Seifenwerfer.",
+	"Items": {
+		"SoapyBoots": {
+			"DisplayName": "Seifenstiefel",
+			"Tooltip": "Beschleunigt aus dem Stand allmählich\nRutscht beim Bremsen\nHöchstgeschwindigkeit 40 mph"
+		},
+		"GrippySoapyBoots": {
+			"DisplayName": "Griffige Seifenstiefel",
+			"Tooltip": "Verbesserung: schnelleres Beschleunigen und viel stärkeres Bremsen\nRutscht beim Anhalten nur wenig\nHöchstgeschwindigkeit 40 mph\nSchimmer macht daraus wieder Seifenstiefel"
+		},
+		"TurboSoapyBoots": {
+			"DisplayName": "Turbo-Seifenstiefel",
+			"Tooltip": "Verbesserung: viel schnellere Beschleunigung und höhere Endgeschwindigkeit\nRutscht beim Anhalten noch länger\nHöchstgeschwindigkeit 50 mph\nSchimmer macht daraus wieder Seifenstiefel"
+		},
+		"SoapBar": {
+			"DisplayName": "Seifenstück",
+			"Tooltip": "Wirf es, um das Ziel und nahe Gegner einzuseifen\nEingeseifte Gegner erleiden mehr Schaden durch Rutschangriffe und fliegen doppelt so weit"
+		},
+		"SlickSoapBlock": {
+			"DisplayName": "Glitschiger Seifenblock",
+			"Tooltip": "Stiefel beschleunigen doppelt so schnell und bremsen bei gehaltener Richtung nie\nGegner darauf bleiben eingeseift und rutschen bei Treffern"
+		},
+		"SlickSoapPlatform": {
+			"DisplayName": "Glitschige Seifenplattform",
+			"Tooltip": "So glatt wie der Block, aber von unten durchspringbar"
+		},
+		"SoapBarLauncher": {
+			"DisplayName": "Seifenwerfer",
+			"Tooltip": "Feuert Seifenstücke ab, die Ziele einseifen\nPrallt einmal von glitschiger Seife ab"
+		},
+		"GreaterStinkPotion": {
+			"DisplayName": "Großer Stinktrank",
+			"Tooltip": "Du wirst lange fürchterlich stinken",
+			"TooltipStack": "Mit anderen Stinktränken auf bis zu {0} Minuten verlängerbar",
+			"TooltipNoStack": "Dauerverlängerung in den Mod-Einstellungen aus",
+			"TooltipDisabled": "In den Mod-Einstellungen deaktiviert"
+		},
+		"GaleboundHelmet": {
+			"DisplayName": "Sturmwindhelm",
+			"Tooltip": "+12% Fernkampfschaden\n+8% kritische Trefferchance im Fernkampf"
+		},
+		"GaleboundBreastplate": {
+			"DisplayName": "Sturmwindbrustplatte",
+			"Tooltip": "+10% Fernkampfschaden\n+5% kritische Trefferchance im Fernkampf\n20% Chance, keine Munition zu verbrauchen"
+		},
+		"GaleboundLeggings": {
+			"DisplayName": "Sturmwindbeinschutz",
+			"Tooltip": "+8% Fernkampfschaden\n+10% Bewegungsgeschwindigkeit"
+		}
+	},
+	"SetBonus": {
+		"Galebound": "+12% Fernkampfschaden, +5% kritische Trefferchance im Fernkampf\nKeine Tarnung nötig. Boni gelten sofort, auch in Bewegung",
+		"Disabled": "In den Mod-Einstellungen deaktiviert"
+	},
+	"Tooltips": {
+		"Luck": "Verleiht das Glück des Glückshufeisens",
+		"LuckAndFallImmunity": "Verleiht das Glück des Glückshufeisens und verhindert Fallschaden",
+		"StinkPotionStacks": "Verlängert den Gestank auf bis zu {0} Minuten"
+	},
+	"BuffTooltips": {
+		"Remaining": "Verbleibend: {0}",
+		"Cap": "Bis zu {0} Minuten stapelbar"
+	},
+	"Messages": {
+		"Stacked": "Stinkig hält jetzt {0} an",
+		"TierAnnouncement": "Goblin-Tüftler, Umschmiedestufe {0}/{1} ({2}): {3}/{4} Präfixe des Grundspiels verfügbar. {5}",
+		"NextRequirement": "Weiter: {0}.",
+		"AllVanillaAvailable": "Alle Präfixe des Grundspiels verfügbar.",
+		"TierHeldByShift": "Die Stufenverschiebung hält diese Stufe fest.",
+		"TierReadoutTitle": "Tüftlerstufe {0}/{1}: {2}",
+		"TierReadoutDetail": "{0}/{1} Präfixe des Grundspiels verfügbar"
+	},
+	"Tiers": {
+		"EarlyGame": "Spielbeginn",
+		"PreHardmode": "Vor dem Hardmode",
+		"Hardmode": "Hardmode",
+		"MechanicalBosses": "Mechanische Bosse"
+	},
+	"Requirements": {
+		"AnyBoss": "Besiege einen beliebigen Boss",
+		"WallOfFlesh": "Besiege die Fleischwand",
+		"MechanicalBoss": "Besiege einen mechanischen Boss"
+	},
+	"Buffs": {
+		"Lathered": {
+			"DisplayName": "Eingeseift",
+			"Description": "Rutschig: mehr Schaden durch Rutschangriffe und doppelte Flugweite"
+		},
+		"Momentum": {
+			"DisplayName": "Schwung",
+			"Name": "Schwung {0}/{1}",
+			"Description": "Rutschangriffe auf verschiedene Gegner bauen Schwung auf",
+			"Stacks": "+{0}% Rutschangriffsschaden, +{1} mph Höchstgeschwindigkeit"
+		}
+	},
+	"Conditions": {
+		"SlideStrike": "In den Mod-Einstellungen aktiv: Rutschangriff",
+		"GreaterStinkPotion": "In den Mod-Einstellungen aktiv: Großer Stinktrank",
+		"GaleboundArmor": "In den Mod-Einstellungen aktiv: Sturmwindrüstung für Fernkämpfer",
+		"SoapyBoots": "In den Mod-Einstellungen aktiv: Seifenstiefel",
+		"SlickSoap": "In den Mod-Einstellungen aktiv: Glitschige Seife",
+		"SoapLauncher": "In den Mod-Einstellungen aktiv: Seifenwerfer"
+	},
+	"Tiles": {
+		"SlickSoapBlock.MapEntry": "Glitschiger Seifenblock",
+		"SlickSoapPlatform.MapEntry": "Glitschige Seifenplattform"
+	},
+	"Projectiles": {
+		"AmmoEffectExplosion.DisplayName": "Munitionsexplosion",
+		"SoapBarProjectile.DisplayName": "Seifenstück",
+		"SoapBarShot.DisplayName": "Seifenstück"
+	},
+	"Configs": {
+		"TweaksConfig": {
+			"DisplayName": "Einstellungen",
+			"Headers": {
+				"MasterNinjaDash": "Unverwundbarkeit beim Sprint mit Meister-Ninjaausrüstung",
+				"ConvertedAmmo": "Effekte umgewandelter Munition",
+				"TinkererPrefixes": "Präfixe des Goblin-Tüftlers",
+				"LuckyHorseshoe": "Glückshufeisen-Zubehör",
+				"GreaterStinkPotion": "Großer Stinktrank",
+				"GaleboundArmor": "Sturmwindrüstung für Fernkämpfer",
+				"SoapyBoots": "Seifenstiefel",
+				"SudsRink": "Seifenbahn"
+			},
+			"EnableDashIFrames": {
+				"Label": "Unverwundbarkeit beim Sprint",
+				"Tooltip": "Macht dich bei einem Sprint mit angelegter Meister-Ninjaausrüstung kurz unverwundbar"
+			},
+			"IFrameTicks": {
+				"Label": "Unverwundbarkeit (Ticks)",
+				"Tooltip": "Dauer ab Sprintbeginn. 60 Ticks sind eine Sekunde"
+			},
+			"IncludeTabi": {
+				"Label": "Tabi einbeziehen",
+				"Tooltip": "Macht dich auch beim Sprint mit Tabi kurz unverwundbar"
+			},
+			"IncludeOtherDashes": {
+				"Label": "Andere Sprints einbeziehen",
+				"Tooltip": "Mit einem passenden Zubehör wirkt die Unverwundbarkeit auch bei Sprints anderer Ausrüstung"
+			},
+			"EnableAmmoEffects": {
+				"Label": "Effekte umgewandelter Munition aktivieren",
+				"Tooltip": "Überträgt Munitionseffekte auf Schüsse von Bögen und Schusswaffen, die Munition umwandeln"
+			},
+			"PreserveDebuffs": {
+				"Label": "Schwächungen behalten",
+				"Tooltip": "Umgewandelte Schüsse behalten diese Munitionseffekte: In Brand stehen!, Frostbrand, Verfluchtes Inferno, Ichor, Ätzendes Toxikum, Verwirrt, Midas"
+			},
+			"PreservePiercing": {
+				"Label": "Durchschlag behalten",
+				"Tooltip": "Behält normalen und unbegrenzten Durchschlag sowie den Schadensabfall der Luminit-Kugel bei"
+			},
+			"PreserveMovement": {
+				"Label": "Abprallen und Zielsuche behalten",
+				"Tooltip": "Behält Abpraller an Blöcken, Schaden nach dem ersten Abpraller, Zielsuche und zusätzliche Aktualisierungen bei"
+			},
+			"PreserveImpactEffects": {
+				"Label": "Aufpralleffekte behalten",
+				"Tooltip": "Behält Explosionen, Kristallsplitter, Sterne des Heiligen Pfeils, Luminitspuren und Licht bei"
+			},
+			"EnablePrefixProgression": {
+				"Label": "Stufenweises Umschmieden aktivieren",
+				"Tooltip": "Beschränkt den Goblin-Tüftler auf Präfixe, die zum Fortschritt deiner Welt passen"
+			},
+			"ShowTierReadout": {
+				"Label": "Stufe anzeigen",
+				"Tooltip": "Zeigt Stufe und Anzahl verfügbarer Präfixe neben dem Umschmiedemenü"
+			},
+			"AnnounceTierUnlock": {
+				"Label": "Neue Stufen im Chat melden",
+				"Tooltip": "Meldet im Chat, wenn das Umschmiedemenü erstmals auf einer neuen Stufe geöffnet wird"
+			},
+			"AllowModdedPrefixes": {
+				"Label": "Mod-Präfixe zulassen",
+				"Tooltip": "Präfixe anderer Mods sind auf jeder Stufe möglich. Die des Grundspiels bleiben stufenabhängig"
+			},
+			"TierShift": {
+				"Label": "Stufenverschiebung",
+				"Tooltip": "Verschiebt die Stufe gegenüber dem Weltfortschritt. Positive Werte geben Präfixe früher frei, negative später"
+			},
+			"EnableHorseshoeAccessories": {
+				"Label": "Glückshufeisen-Zubehör aktivieren",
+				"Tooltip": "Lässt gelistetes und von Mods registriertes Zubehör Glück und Fallschutz des Glückshufeisens gewähren"
+			},
+			"Accessories": {
+				"Label": "Zubehör mit Glückshufeisen-Effekt",
+				"Tooltip": "Jedes hier gelistete Zubehör verleiht beim Tragen das Glück des Glückshufeisens. Auch Mod-Zubehör zählt"
+			},
+			"GrantFallImmunity": {
+				"Label": "Auch Fallschaden verhindern",
+				"Tooltip": "Gelistetes Zubehör schützt auch vor Fallschaden. Mit der Option unten gilt das für jedes Zubehör"
+			},
+			"AllAccessories": {
+				"Label": "Für jedes Zubehör",
+				"Tooltip": "Jedes getragene Zubehör außer den Ausnahmen verleiht das Glück des Glückshufeisens"
+			},
+			"ExcludedAccessories": {
+				"Label": "Ausgenommenes Zubehör",
+				"Tooltip": "Die obige Option überspringt diese Gegenstände. Ein Eintrag in der Zubehörliste gewährt den Effekt trotzdem"
+			},
+			"ShowTooltip": {
+				"Label": "Hinweis im Tooltip anzeigen",
+				"Tooltip": "Kennzeichnet Zubehör mit Glückshufeisen-Effekt im Tooltip"
+			},
+			"EnableGreaterStinkPotion": {
+				"Label": "Großer Stinktrank aktivieren",
+				"Tooltip": "Fügt den Großen Stinktrank, seine Rezepte und Truhenfunde sowie das Stapeln der Stinkdauer hinzu"
+			},
+			"StackDuration": {
+				"Label": "Stinkdauer stapeln",
+				"Tooltip": "Wenn du schon stinkst, verlängern normale und große Stinktränke die Restdauer, statt sie zurückzusetzen"
+			},
+			"MaxStackMinutes": {
+				"Label": "Stapelgrenze (Minuten)",
+				"Tooltip": "Maximale Stinkdauer durch Stapeln"
+			},
+			"GreaterPotionMinutes": {
+				"Label": "Dauer des Großen Stinktranks (Minuten)",
+				"Tooltip": "So lange stinkst du nach einem Großen Stinktrank"
+			},
+			"NotifyOnStack": {
+				"Label": "Gesamtdauer melden",
+				"Tooltip": "Zeigt die Gesamtdauer im Chat, wenn ein Trank den Gestank verlängert"
+			},
+			"EnableGaleboundArmor": {
+				"Label": "Sturmwindrüstung für Fernkämpfer aktivieren",
+				"Tooltip": "Fügt Rezepte der Sturmwindrüstung hinzu und aktiviert ihre Setboni"
+			},
+			"EnableSetBonus": {
+				"Label": "Setbonus",
+				"Tooltip": "Alle drei Teile zusammen erhöhen Fernkampfschaden und kritische Trefferchance"
+			},
+			"EnableAmmoConservation": {
+				"Label": "Munition sparen",
+				"Tooltip": "Mit Brustplatte 20% Chance, keine Munition zu verbrauchen"
+			},
+			"EnableMovementSpeedBonus": {
+				"Label": "Bewegungsbonus",
+				"Tooltip": "Beinschutz erhöht die Bewegungsgeschwindigkeit um 10%"
+			},
+			"EnableSoapyBoots": {
+				"Label": "Seifenstiefel aktivieren",
+				"Tooltip": "Aktiviert die Bewegungseffekte und Rezepte der Stiefel. Ausgeschaltet bleiben vorhandene Stiefel gewöhnliches Zubehör"
+			},
+			"SoapySpeedMultiplier": {
+				"Label": "Seifenstiefel: Höchstgeschwindigkeitsfaktor",
+				"Tooltip": "Skaliert die Höchstgeschwindigkeit aller Seifenstiefel.\nStandard: 1,0. 0,5 halbiert, 2,0 verdoppelt den Wert."
+			},
+			"SoapyBrakingMultiplier": {
+				"Label": "Seifenstiefel: Bremsfaktor",
+				"Tooltip": "Skaliert Bremsen und Wenden.\nStandard: 1,0. Höhere Werte beenden das Rutschen früher."
+			},
+			"SoapyBubbleEffects": {
+				"Label": "Seifenblasen",
+				"Tooltip": "Zeigt beim Rutschen und schnellen Laufen Blasen mit Plätschergeräusch."
+			},
+			"EnableSlideStrike": {
+				"Label": "Rutschangriff aktivieren",
+				"Tooltip": "Ramme Gegner mit Seifenstiefeln bei mindestens 25 mph, um Schaden zu verursachen. Aktiviert auch das Seifenstück."
+			},
+			"SlideStrikeDamageMultiplier": {
+				"Label": "Schadensfaktor für Rutschangriffe",
+				"Tooltip": "Skaliert den Schaden von Rutschangriffen.\nStandard: 1,0. 0,5 halbiert, 2,0 verdoppelt den Wert."
+			},
+			"EnableSlickSoap": {
+				"Label": "Glitschige Seifenblöcke und -plattformen",
+				"Tooltip": "Erlaubt Herstellung und Platzierung glitschiger Seifenblöcke und -plattformen. Sie beschleunigen die Stiefel und halten Gegner darauf eingeseift"
+			},
+			"EnableMomentum": {
+				"Label": "Schwung",
+				"Tooltip": "Rutschangriffe auf verschiedene Gegner innerhalb von 3 Sekunden geben bis zu 5 Stapel Schwung für mehr Schaden und Höchstgeschwindigkeit"
+			},
+			"EnableSoapLauncher": {
+				"Label": "Seifenwerfer",
+				"Tooltip": "Erlaubt Herstellung und Einsatz des Seifenwerfers"
+			}
+		}
+	}
+}
