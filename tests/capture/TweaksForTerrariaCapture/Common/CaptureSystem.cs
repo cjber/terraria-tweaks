@@ -358,7 +358,7 @@ public class CaptureSystem : ModSystem
                 LevelRunway(baseX - 40, baseX + 34);
                 BuildRink(baseX - 40, baseX + 34);
                 runStart = new Vector2((baseX - 32) * 16f + 8f - player.width / 2f, SurfaceAt(baseX - 32) * 16f - player.height);
-                Stand(player, 4f, 0.3f, -32, 0.76f);
+                Stand(player, 2.8f, 0.3f, -32, 0.82f);
                 SpawnStrikeZombies(-18, -11, -4, 3, 10, 17);
                 break;
             case ShotLauncher:

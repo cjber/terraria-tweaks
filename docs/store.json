@@ -19,7 +19,7 @@
     {
       "file": "docs/screenshots/soap-bar.png",
       "title": "Soap Bar and Lathered",
-      "description": "A thrown Soap Bar bursts on the middle zombie and lathers the two beside it."
+      "description": "A thrown Soap Bar bursts on the first zombie and lathers the two behind it."
     },
     {
       "file": "docs/screenshots/soapy-boots.png",
