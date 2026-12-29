@@ -74,8 +74,8 @@
 	},
 	"Tiers": {
 		"EarlyGame": "Début de partie",
-		"PreHardmode": "Avant le mode difficile",
-		"Hardmode": "Mode difficile",
+		"PreHardmode": "Avant le hardmode",
+		"Hardmode": "Hardmode",
 		"MechanicalBosses": "Boss mécaniques"
 	},
 	"Requirements": {

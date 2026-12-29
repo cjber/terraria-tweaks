@@ -521,15 +521,22 @@ CheckInt("Greater Stink Potion default is 10 minutes", StinkDuration.GreaterPoti
 CheckInt("Greater Stink Potion duration clamps low", StinkDuration.GreaterPotionTicksFor(1), StinkDuration.MinGreaterMinutes * Min);
 CheckInt("Greater Stink Potion duration clamps high", StinkDuration.GreaterPotionTicksFor(999), StinkDuration.MaxGreaterMinutes * Min);
 CheckInt("Greater Stink Potion default constant matches 10 minutes", StinkDuration.GreaterPotionTicks, 10 * Min);
-CheckText("format zero", StinkDuration.FormatDuration(0), "0 seconds");
-CheckText("format negative", StinkDuration.FormatDuration(-50), "0 seconds");
-CheckText("format one second singular", StinkDuration.FormatDuration(1), "1 second");
-CheckText("format partial second rounds up", StinkDuration.FormatDuration(61), "2 seconds");
-CheckText("format whole minute singular", StinkDuration.FormatDuration(Min), "1 minute");
-CheckText("format several minutes", StinkDuration.FormatDuration(10 * Min), "10 minutes");
-CheckText("format minutes and seconds", StinkDuration.FormatDuration(90 * 60), "1 minute 30 seconds");
-CheckText("format many minutes and one second", StinkDuration.FormatDuration(2 * Min + 60), "2 minutes 1 second");
-Check("format int max does not overflow", StinkDuration.FormatDuration(int.MaxValue).Contains("minutes"));
+string FormatTime(int ticks) => StinkDuration.FormatDuration(ticks, key => key switch
+{
+    "Misc.ShortMinutes" => "分",
+    "Misc.ShortSeconds" => "秒",
+    _ => throw new ArgumentException(key),
+});
+CheckText("format zero", FormatTime(0), "0秒");
+CheckText("format negative", FormatTime(-50), "0秒");
+CheckText("format one tick", FormatTime(1), "1秒");
+CheckText("format partial second rounds up", FormatTime(61), "2秒");
+CheckText("round up to the next minute", FormatTime(Min - 1), "1分");
+CheckText("format whole minute", FormatTime(Min), "1分");
+CheckText("format several minutes", FormatTime(10 * Min), "10分");
+CheckText("format minutes and seconds", FormatTime(90 * 60), "1分 30秒");
+CheckText("format many minutes and one second", FormatTime(2 * Min + 60), "2分 1秒");
+CheckText("format int max without overflow", FormatTime(int.MaxValue), "596523分 15秒");
 Check("Gold Chest style is stocked on a zero roll", StinkLoot.ShouldStock(StinkLoot.GoldChestStyle, 0));
 Check("Gold Chest style is skipped on other rolls", !StinkLoot.ShouldStock(StinkLoot.GoldChestStyle, 1));
 Check("other chest styles are never stocked", !StinkLoot.ShouldStock(0, 0));

@@ -21,7 +21,7 @@ public sealed class StinkStacking : GlobalBuff
         if (config.NotifyOnStack && after > before && Main.netMode != NetmodeID.Server && player.whoAmI == Main.myPlayer)
         {
             Main.NewText(
-                Language.GetTextValue("Mods.TweaksForTerraria.Messages.Stacked", StinkDuration.FormatDuration(after)),
+                Language.GetTextValue("Mods.TweaksForTerraria.Messages.Stacked", StinkDuration.FormatDuration(after, Language.GetTextValue)),
                 120,
                 220,
                 120);
@@ -44,7 +44,7 @@ public sealed class StinkStacking : GlobalBuff
             return;
         string extra = Language.GetTextValue(
             "Mods.TweaksForTerraria.BuffTooltips.Remaining",
-            StinkDuration.FormatDuration(player.buffTime[index]));
+            StinkDuration.FormatDuration(player.buffTime[index], Language.GetTextValue));
         if (config.StackDuration)
         {
             extra += "\n" + Language.GetTextValue(
