@@ -4,6 +4,11 @@ All notable changes to this project are documented here, in [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Added
+
+- Machine translations for French, German, Italian, Polish, Brazilian Portuguese, Russian, Simplified Chinese and Spanish.
+- The Stinky tooltip and stacking message use Terraria's abbreviations for minutes and seconds in your language.
+
 ## [1.1.1] - 2026-12-21
 
 ### Fixed

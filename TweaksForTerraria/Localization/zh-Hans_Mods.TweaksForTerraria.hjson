@@ -1,0 +1,282 @@
+{
+	"DisplayName": "工匠微调",
+	"Description": "八项独立开关：冲刺无敌帧、保留弹药效果、哥布林工匠分级重铸、幸运马掌配饰、强效臭味药水、疾风射手盔甲、附带滑行打击和投掷肥皂的肥皂靴，以及包含滑溜肥皂物块、冲势和肥皂发射器的泡沫滑道。",
+	"Items": {
+		"SoapyBoots": {
+			"DisplayName": "肥皂靴",
+			"Tooltip": "起步后逐渐加速\n停步时会打滑\n最高时速40英里"
+		},
+		"GrippySoapyBoots": {
+			"DisplayName": "防滑肥皂靴",
+			"Tooltip": "升级：加速更快，制动力大幅增强\n停步时只会稍微打滑\n最高时速40英里\n放入微光还原为肥皂靴"
+		},
+		"TurboSoapyBoots": {
+			"DisplayName": "涡轮肥皂靴",
+			"Tooltip": "升级：加速大幅加快，最高速度提高\n停步时滑行得更久\n最高时速50英里\n放入微光还原为肥皂靴"
+		},
+		"SoapBar": {
+			"DisplayName": "肥皂",
+			"Tooltip": "投掷后使目标和附近敌怪满身泡沫\n满身泡沫的敌怪受到更高的滑行打击伤害，击飞距离翻倍"
+		},
+		"SlickSoapBlock": {
+			"DisplayName": "滑溜肥皂块",
+			"Tooltip": "穿靴站在上面时加速翻倍，按住方向键不会减速\n上面的敌怪会一直满身泡沫，受击时会滑行"
+		},
+		"SlickSoapPlatform": {
+			"DisplayName": "滑溜肥皂平台",
+			"Tooltip": "像物块一样滑，还能从下方跳上来"
+		},
+		"SoapBarLauncher": {
+			"DisplayName": "肥皂发射器",
+			"Tooltip": "发射肥皂，使目标满身泡沫\n射弹可在滑溜肥皂上弹跳一次"
+		},
+		"GreaterStinkPotion": {
+			"DisplayName": "强效臭味药水",
+			"Tooltip": "让你臭气熏天，久久不散",
+			"TooltipStack": "可与其他臭味药水叠加，最长{0}分钟",
+			"TooltipNoStack": "模组设置已关闭时长叠加",
+			"TooltipDisabled": "模组设置中已禁用"
+		},
+		"GaleboundHelmet": {
+			"DisplayName": "疾风头盔",
+			"Tooltip": "远程伤害提高12%\n远程暴击率提高8%"
+		},
+		"GaleboundBreastplate": {
+			"DisplayName": "疾风胸甲",
+			"Tooltip": "远程伤害提高10%\n远程暴击率提高5%\n20%几率不消耗弹药"
+		},
+		"GaleboundLeggings": {
+			"DisplayName": "疾风护腿",
+			"Tooltip": "远程伤害提高8%\n移动速度提高10%"
+		}
+	},
+	"SetBonus": {
+		"Galebound": "远程伤害提高12%，远程暴击率提高5%\n无需潜行，奖励立即生效，移动时也有效",
+		"Disabled": "模组设置中已禁用"
+	},
+	"Tooltips": {
+		"Luck": "获得幸运马掌的幸运加成",
+		"LuckAndFallImmunity": "获得幸运马掌的幸运加成并免疫掉落伤害",
+		"StinkPotionStacks": "延长恶臭时间，最长{0}分钟"
+	},
+	"BuffTooltips": {
+		"Remaining": "剩余时间：{0}",
+		"Cap": "最多叠加至{0}分钟"
+	},
+	"Messages": {
+		"Stacked": "恶臭现持续{0}",
+		"TierAnnouncement": "哥布林工匠重铸等级{0}/{1}（{2}）：可用原版前缀{3}/{4}。{5}",
+		"NextRequirement": "下一级：{0}。",
+		"AllVanillaAvailable": "所有原版前缀均已可用。",
+		"TierHeldByShift": "等级偏移使当前等级保持不变。",
+		"TierReadoutTitle": "工匠等级{0}/{1}：{2}",
+		"TierReadoutDetail": "可用原版前缀{0}/{1}"
+	},
+	"Tiers": {
+		"EarlyGame": "游戏初期",
+		"PreHardmode": "困难模式之前",
+		"Hardmode": "困难模式",
+		"MechanicalBosses": "机械Boss"
+	},
+	"Requirements": {
+		"AnyBoss": "击败任意Boss",
+		"WallOfFlesh": "击败血肉墙",
+		"MechanicalBoss": "击败任意机械Boss"
+	},
+	"Buffs": {
+		"Lathered": {
+			"DisplayName": "满身泡沫",
+			"Description": "浑身湿滑：受到更高的滑行打击伤害，击飞距离翻倍"
+		},
+		"Momentum": {
+			"DisplayName": "冲势",
+			"Name": "冲势 {0}/{1}",
+			"Description": "滑行打击命中不同敌怪可叠加冲势",
+			"Stacks": "滑行打击伤害+{0}%，最高时速+{1}英里"
+		}
+	},
+	"Conditions": {
+		"SlideStrike": "模组设置中已开启：滑行打击",
+		"GreaterStinkPotion": "模组设置中已开启：强效臭味药水",
+		"GaleboundArmor": "模组设置中已开启：疾风射手盔甲",
+		"SoapyBoots": "模组设置中已开启：肥皂靴",
+		"SlickSoap": "模组设置中已开启：滑溜肥皂",
+		"SoapLauncher": "模组设置中已开启：肥皂发射器"
+	},
+	"Tiles": {
+		"SlickSoapBlock.MapEntry": "滑溜肥皂块",
+		"SlickSoapPlatform.MapEntry": "滑溜肥皂平台"
+	},
+	"Projectiles": {
+		"AmmoEffectExplosion.DisplayName": "弹药效果爆炸",
+		"SoapBarProjectile.DisplayName": "肥皂",
+		"SoapBarShot.DisplayName": "肥皂"
+	},
+	"Configs": {
+		"TweaksConfig": {
+			"DisplayName": "设置",
+			"Headers": {
+				"MasterNinjaDash": "忍者大师装备冲刺无敌帧",
+				"ConvertedAmmo": "转换弹药效果",
+				"TinkererPrefixes": "哥布林工匠前缀",
+				"LuckyHorseshoe": "幸运马掌配饰",
+				"GreaterStinkPotion": "强效臭味药水",
+				"GaleboundArmor": "疾风射手盔甲",
+				"SoapyBoots": "肥皂靴",
+				"SudsRink": "泡沫滑道"
+			},
+			"EnableDashIFrames": {
+				"Label": "冲刺无敌",
+				"Tooltip": "装备忍者大师装备时，冲刺可获得短暂无敌"
+			},
+			"IFrameTicks": {
+				"Label": "无敌时间（刻）",
+				"Tooltip": "从冲刺开始计算的无敌时长，60刻为1秒"
+			},
+			"IncludeTabi": {
+				"Label": "包括分趾厚底袜",
+				"Tooltip": "穿戴分趾厚底袜时冲刺也可获得无敌帧"
+			},
+			"IncludeOtherDashes": {
+				"Label": "包括其他冲刺",
+				"Tooltip": "穿戴可触发效果的配饰时，其他装备提供的冲刺也有无敌帧"
+			},
+			"EnableAmmoEffects": {
+				"Label": "启用转换弹药效果",
+				"Tooltip": "会转换弹药的弓和枪械射出的弹体保留弹药效果"
+			},
+			"PreserveDebuffs": {
+				"Label": "保留减益",
+				"Tooltip": "转换后的射弹保留以下弹药效果：着火了！、霜冻、诅咒地狱、灵液、酸性毒液、困惑、迈达斯"
+			},
+			"PreservePiercing": {
+				"Label": "保留穿透",
+				"Tooltip": "转换后保留普通穿透、无限穿透和夜明弹的伤害衰减"
+			},
+			"PreserveMovement": {
+				"Label": "保留弹跳与追踪",
+				"Tooltip": "转换后保留物块弹跳、首次弹跳后的伤害、追踪和额外更新"
+			},
+			"PreserveImpactEffects": {
+				"Label": "保留命中效果",
+				"Tooltip": "转换后保留爆炸、水晶碎片、圣箭星星、夜明拖尾和发光"
+			},
+			"EnablePrefixProgression": {
+				"Label": "启用分级重铸",
+				"Tooltip": "哥布林工匠只能重铸出当前世界进度已解锁的前缀"
+			},
+			"ShowTierReadout": {
+				"Label": "显示等级",
+				"Tooltip": "在重铸菜单旁显示当前等级和可用前缀数量"
+			},
+			"AnnounceTierUnlock": {
+				"Label": "在聊天中公告新等级",
+				"Tooltip": "达到新等级后首次打开重铸菜单时在聊天中提示"
+			},
+			"AllowModdedPrefixes": {
+				"Label": "允许模组前缀",
+				"Tooltip": "任何等级都能重铸出其他模组的前缀。原版前缀仍受等级限制"
+			},
+			"TierShift": {
+				"Label": "等级偏移",
+				"Tooltip": "相对世界进度调整重铸等级。正值提前解锁前缀，负值延后解锁"
+			},
+			"EnableHorseshoeAccessories": {
+				"Label": "启用幸运马掌配饰",
+				"Tooltip": "允许列表中及其他模组注册的配饰提供幸运马掌的幸运加成和掉落伤害免疫"
+			},
+			"Accessories": {
+				"Label": "带有幸运马掌效果的配饰",
+				"Tooltip": "装备列表中的任意配饰即可获得幸运马掌的幸运加成。原版和模组配饰均可"
+			},
+			"GrantFallImmunity": {
+				"Label": "同时免疫掉落伤害",
+				"Tooltip": "列表中的配饰同时免疫掉落伤害。打开下方选项后对所有配饰生效"
+			},
+			"AllAccessories": {
+				"Label": "赋予所有配饰",
+				"Tooltip": "除排除列表外，装备任意配饰都能获得幸运马掌的幸运加成"
+			},
+			"ExcludedAccessories": {
+				"Label": "排除的配饰",
+				"Tooltip": "上方选项忽略这些配饰。若也列在配饰列表中，仍会获得效果"
+			},
+			"ShowTooltip": {
+				"Label": "显示提示文本",
+				"Tooltip": "配饰提示中会注明是否提供幸运马掌效果"
+			},
+			"EnableGreaterStinkPotion": {
+				"Label": "启用强效臭味药水",
+				"Tooltip": "添加强效臭味药水、配方和宝箱掉落，并允许叠加恶臭时长"
+			},
+			"StackDuration": {
+				"Label": "叠加恶臭时长",
+				"Tooltip": "已有恶臭效果时喝下臭味药水或强效臭味药水会延长剩余时间，而非重置时长"
+			},
+			"MaxStackMinutes": {
+				"Label": "叠加上限（分钟）",
+				"Tooltip": "恶臭叠加后的最长持续时间"
+			},
+			"GreaterPotionMinutes": {
+				"Label": "强效臭味药水时长（分钟）",
+				"Tooltip": "一瓶强效臭味药水造成的恶臭时长"
+			},
+			"NotifyOnStack": {
+				"Label": "公告叠加时长",
+				"Tooltip": "药水延长当前恶臭效果时，在聊天中显示总时长"
+			},
+			"EnableGaleboundArmor": {
+				"Label": "启用疾风射手盔甲",
+				"Tooltip": "添加疾风盔甲的配方并启用套装奖励"
+			},
+			"EnableSetBonus": {
+				"Label": "套装奖励",
+				"Tooltip": "穿齐三件后额外提高远程伤害和暴击率"
+			},
+			"EnableAmmoConservation": {
+				"Label": "节省弹药",
+				"Tooltip": "胸甲提供20%几率不消耗弹药"
+			},
+			"EnableMovementSpeedBonus": {
+				"Label": "移动速度加成",
+				"Tooltip": "护腿使移动速度提高10%"
+			},
+			"EnableSoapyBoots": {
+				"Label": "启用肥皂靴",
+				"Tooltip": "启用靴子的移动效果并显示配方。关闭后已有的靴子仅作为普通配饰"
+			},
+			"SoapySpeedMultiplier": {
+				"Label": "肥皂靴最高速度倍率",
+				"Tooltip": "调整各级肥皂靴的最高速度。\n默认为1.0，0.5为一半，2.0为两倍。"
+			},
+			"SoapyBrakingMultiplier": {
+				"Label": "肥皂靴制动倍率",
+				"Tooltip": "调整制动与转向。\n默认为1.0，数值越高越快停止滑行。"
+			},
+			"SoapyBubbleEffects": {
+				"Label": "泡泡效果",
+				"Tooltip": "滑行或高速奔跑时显示泡泡并播放水花声。"
+			},
+			"EnableSlideStrike": {
+				"Label": "启用滑行打击",
+				"Tooltip": "穿肥皂靴以至少25英里时速撞上敌怪即可造成伤害。同时启用肥皂。"
+			},
+			"SlideStrikeDamageMultiplier": {
+				"Label": "滑行打击伤害倍率",
+				"Tooltip": "调整滑行打击的伤害。\n默认为1.0，0.5为一半，2.0为两倍。"
+			},
+			"EnableSlickSoap": {
+				"Label": "滑溜肥皂物块",
+				"Tooltip": "允许制作和放置滑溜肥皂块与平台，可加快靴子提速，并使上面的敌怪持续满身泡沫"
+			},
+			"EnableMomentum": {
+				"Label": "冲势",
+				"Tooltip": "3秒内用滑行打击命中不同敌怪可叠加最多5层冲势，提高伤害和最高速度"
+			},
+			"EnableSoapLauncher": {
+				"Label": "肥皂发射器",
+				"Tooltip": "允许制作和使用肥皂发射器"
+			}
+		}
+	}
+}

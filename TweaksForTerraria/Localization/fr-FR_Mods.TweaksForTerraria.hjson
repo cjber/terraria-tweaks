@@ -1,0 +1,282 @@
+{
+	"DisplayName": "Astuces du bricoleur",
+	"Description": "Huit options : invincibilité en ruée, effets de munitions, reforge par paliers du Gobelin bricoleur, accessoires du fer à cheval porte-bonheur, grande potion de puanteur, armure de la bourrasque pour tireurs, bottes savonneuses avec frappe glissée et savonnettes à lancer, et patinoire de mousse avec savon glissant, élan et lance-savonnettes.",
+	"Items": {
+		"SoapyBoots": {
+			"DisplayName": "Bottes savonneuses",
+			"Tooltip": "Accélère progressivement au départ\nGlisse au freinage\nVitesse maximale : 40 mph"
+		},
+		"GrippySoapyBoots": {
+			"DisplayName": "Bottes savonneuses antidérapantes",
+			"Tooltip": "Amélioration : accélération plus rapide et freinage bien plus puissant\nGlisse peu à l’arrêt\nVitesse maximale : 40 mph\nLa scintillance rend les bottes savonneuses"
+		},
+		"TurboSoapyBoots": {
+			"DisplayName": "Bottes savonneuses turbo",
+			"Tooltip": "Amélioration : accélération bien plus rapide et vitesse de pointe accrue\nGlisse encore plus longtemps au freinage\nVitesse maximale : 50 mph\nLa scintillance rend les bottes savonneuses"
+		},
+		"SoapBar": {
+			"DisplayName": "Savonnette",
+			"Tooltip": "Lancez-la pour savonner la cible et les ennemis proches\nLes ennemis savonnés subissent plus de dégâts de frappe glissée et volent deux fois plus loin"
+		},
+		"SlickSoapBlock": {
+			"DisplayName": "Bloc de savon glissant",
+			"Tooltip": "Les bottes accélèrent deux fois plus vite et ne freinent pas tant que vous maintenez une direction\nLes ennemis dessus restent savonnés et glissent quand on les frappe"
+		},
+		"SlickSoapPlatform": {
+			"DisplayName": "Plateforme de savon glissant",
+			"Tooltip": "Aussi glissante que le bloc, mais traversable en sautant par-dessous"
+		},
+		"SoapBarLauncher": {
+			"DisplayName": "Lance-savonnettes",
+			"Tooltip": "Tire des savonnettes qui savonnent leurs cibles\nChaque tir rebondit une fois sur le savon glissant"
+		},
+		"GreaterStinkPotion": {
+			"DisplayName": "Grande potion de puanteur",
+			"Tooltip": "Vous sentirez très mauvais pendant longtemps",
+			"TooltipStack": "Se cumule avec d’autres potions de puanteur jusqu’à {0} minutes",
+			"TooltipNoStack": "Cumul de durée désactivé dans les paramètres du mod",
+			"TooltipDisabled": "Désactivé dans les paramètres du mod"
+		},
+		"GaleboundHelmet": {
+			"DisplayName": "Casque de la bourrasque",
+			"Tooltip": "+12 % de dégâts à distance\n+8 % de chances de coup critique à distance"
+		},
+		"GaleboundBreastplate": {
+			"DisplayName": "Plastron de la bourrasque",
+			"Tooltip": "+10 % de dégâts à distance\n+5 % de chances de coup critique à distance\n20 % de chances d’économiser les munitions"
+		},
+		"GaleboundLeggings": {
+			"DisplayName": "Jambières de la bourrasque",
+			"Tooltip": "+8 % de dégâts à distance\n+10 % de vitesse de déplacement"
+		}
+	},
+	"SetBonus": {
+		"Galebound": "+12 % de dégâts à distance, +5 % de chances de coup critique à distance\nPas de furtivité. Les bonus s’appliquent immédiatement, même en mouvement",
+		"Disabled": "Désactivé dans les paramètres du mod"
+	},
+	"Tooltips": {
+		"Luck": "Confère la chance du fer à cheval porte-bonheur",
+		"LuckAndFallImmunity": "Confère la chance du fer à cheval porte-bonheur et annule les dégâts de chute",
+		"StinkPotionStacks": "Prolonge la puanteur jusqu’à {0} minutes"
+	},
+	"BuffTooltips": {
+		"Remaining": "Temps restant : {0}",
+		"Cap": "Cumulable jusqu’à {0} minutes"
+	},
+	"Messages": {
+		"Stacked": "Puanteur dure maintenant {0}",
+		"TierAnnouncement": "Reforge du Gobelin bricoleur, palier {0}/{1} ({2}) : {3}/{4} préfixes du jeu de base disponibles. {5}",
+		"NextRequirement": "Suite : {0}.",
+		"AllVanillaAvailable": "Tous les préfixes du jeu de base sont disponibles.",
+		"TierHeldByShift": "Le décalage maintient ce palier.",
+		"TierReadoutTitle": "Palier du bricoleur {0}/{1} : {2}",
+		"TierReadoutDetail": "{0}/{1} préfixes du jeu de base disponibles"
+	},
+	"Tiers": {
+		"EarlyGame": "Début de partie",
+		"PreHardmode": "Avant le hardmode",
+		"Hardmode": "Hardmode",
+		"MechanicalBosses": "Boss mécaniques"
+	},
+	"Requirements": {
+		"AnyBoss": "Battez un boss au choix",
+		"WallOfFlesh": "Battez le Mur de chair",
+		"MechanicalBoss": "Battez un boss mécanique"
+	},
+	"Buffs": {
+		"Lathered": {
+			"DisplayName": "Savonné",
+			"Description": "Savonné : subit plus de dégâts de frappe glissée et vole deux fois plus loin"
+		},
+		"Momentum": {
+			"DisplayName": "Élan",
+			"Name": "Élan {0}/{1}",
+			"Description": "Les frappes glissées sur des ennemis différents cumulent de l’élan",
+			"Stacks": "+{0} % de dégâts de frappe glissée, +{1} mph de vitesse maximale"
+		}
+	},
+	"Conditions": {
+		"SlideStrike": "Activé dans les paramètres du mod : Frappe glissée",
+		"GreaterStinkPotion": "Activé dans les paramètres du mod : Grande potion de puanteur",
+		"GaleboundArmor": "Activé dans les paramètres du mod : Armure de la bourrasque pour tireurs",
+		"SoapyBoots": "Activé dans les paramètres du mod : Bottes savonneuses",
+		"SlickSoap": "Activé dans les paramètres du mod : Savon glissant",
+		"SoapLauncher": "Activé dans les paramètres du mod : Lance-savonnettes"
+	},
+	"Tiles": {
+		"SlickSoapBlock.MapEntry": "Bloc de savon glissant",
+		"SlickSoapPlatform.MapEntry": "Plateforme de savon glissant"
+	},
+	"Projectiles": {
+		"AmmoEffectExplosion.DisplayName": "Explosion de munition",
+		"SoapBarProjectile.DisplayName": "Savonnette",
+		"SoapBarShot.DisplayName": "Savonnette"
+	},
+	"Configs": {
+		"TweaksConfig": {
+			"DisplayName": "Paramètres",
+			"Headers": {
+				"MasterNinjaDash": "Invincibilité en ruée du matériel de ninja pro",
+				"ConvertedAmmo": "Effets des munitions converties",
+				"TinkererPrefixes": "Préfixes du Gobelin bricoleur",
+				"LuckyHorseshoe": "Accessoires du fer à cheval porte-bonheur",
+				"GreaterStinkPotion": "Grande potion de puanteur",
+				"GaleboundArmor": "Armure de la bourrasque pour tireurs",
+				"SoapyBoots": "Bottes savonneuses",
+				"SudsRink": "Patinoire de mousse"
+			},
+			"EnableDashIFrames": {
+				"Label": "Invincibilité en ruée",
+				"Tooltip": "Accorde une brève invincibilité lors d’une ruée avec le matériel de ninja pro"
+			},
+			"IFrameTicks": {
+				"Label": "Invincibilité (ticks)",
+				"Tooltip": "Durée à partir du début de la ruée. 60 ticks valent une seconde"
+			},
+			"IncludeTabi": {
+				"Label": "Inclure les tabi",
+				"Tooltip": "Accorde aussi l’invincibilité en ruée avec les tabi"
+			},
+			"IncludeOtherDashes": {
+				"Label": "Inclure les autres ruées",
+				"Tooltip": "Avec un accessoire compatible, l’invincibilité s’applique aussi aux ruées d’autres équipements"
+			},
+			"EnableAmmoEffects": {
+				"Label": "Activer : Effets des munitions converties",
+				"Tooltip": "Transmet les effets des munitions aux tirs des arcs et armes à feu qui les transforment"
+			},
+			"PreserveDebuffs": {
+				"Label": "Conserver les malus",
+				"Tooltip": "Les tirs convertis gardent ces effets de munitions : En feu !, Brûledegivre, Brasier maudit, Ichor, Venin acide, Confusion, Midas"
+			},
+			"PreservePiercing": {
+				"Label": "Conserver la perforation",
+				"Tooltip": "Conserve la perforation normale et infinie et la baisse de dégâts de la balle en luminite"
+			},
+			"PreserveMovement": {
+				"Label": "Conserver rebonds et guidage",
+				"Tooltip": "Conserve les rebonds sur les blocs, les dégâts après le premier rebond, le guidage et les mises à jour supplémentaires"
+			},
+			"PreserveImpactEffects": {
+				"Label": "Conserver les effets d’impact",
+				"Tooltip": "Conserve explosions, éclats de cristal, étoiles de flèche bénite, traînées de luminite et lumière"
+			},
+			"EnablePrefixProgression": {
+				"Label": "Activer la reforge par paliers",
+				"Tooltip": "Limite la reforge du Gobelin bricoleur aux préfixes accessibles selon la progression du monde"
+			},
+			"ShowTierReadout": {
+				"Label": "Afficher le palier",
+				"Tooltip": "Affiche le palier et le nombre de préfixes disponibles près du menu de reforge"
+			},
+			"AnnounceTierUnlock": {
+				"Label": "Annoncer les paliers dans le chat",
+				"Tooltip": "Annonce dans le chat la première ouverture du menu de reforge à un nouveau palier"
+			},
+			"AllowModdedPrefixes": {
+				"Label": "Autoriser les préfixes de mods",
+				"Tooltip": "Les préfixes des mods peuvent apparaître à tout palier. Ceux du jeu de base restent limités par le palier"
+			},
+			"TierShift": {
+				"Label": "Décalage de palier",
+				"Tooltip": "Décale le palier par rapport au monde. Les valeurs positives débloquent les préfixes plus tôt, les négatives plus tard"
+			},
+			"EnableHorseshoeAccessories": {
+				"Label": "Activer : Accessoires du fer à cheval porte-bonheur",
+				"Tooltip": "Les accessoires listés ou inscrits par des mods confèrent la chance et la protection antichute du fer à cheval"
+			},
+			"Accessories": {
+				"Label": "Accessoires avec effets du fer à cheval porte-bonheur",
+				"Tooltip": "Chaque accessoire de la liste confère la chance du fer à cheval une fois équipé, y compris ceux des mods"
+			},
+			"GrantFallImmunity": {
+				"Label": "Annuler aussi les dégâts de chute",
+				"Tooltip": "Les accessoires listés protègent aussi des chutes. L’option suivante étend cette protection à tous"
+			},
+			"AllAccessories": {
+				"Label": "Appliquer à tous les accessoires",
+				"Tooltip": "Tout accessoire équipé confère la chance du fer à cheval, sauf ceux de la liste d’exclusion"
+			},
+			"ExcludedAccessories": {
+				"Label": "Accessoires exclus",
+				"Tooltip": "L’option précédente ignore ces accessoires. Les inscrire dans la liste des accessoires accorde tout de même l’effet"
+			},
+			"ShowTooltip": {
+				"Label": "Afficher une ligne dans l’infobulle",
+				"Tooltip": "L’infobulle signale les accessoires qui confèrent les effets du fer à cheval"
+			},
+			"EnableGreaterStinkPotion": {
+				"Label": "Activer : Grande potion de puanteur",
+				"Tooltip": "Ajoute la grande potion de puanteur, ses recettes, sa présence dans les coffres et le cumul de Puanteur"
+			},
+			"StackDuration": {
+				"Label": "Cumuler la durée de Puanteur",
+				"Tooltip": "Si vous sentez déjà mauvais, les potions de puanteur ordinaires et grandes prolongent la durée restante au lieu de la réinitialiser"
+			},
+			"MaxStackMinutes": {
+				"Label": "Limite de cumul (minutes)",
+				"Tooltip": "Durée cumulée maximale de Puanteur"
+			},
+			"GreaterPotionMinutes": {
+				"Label": "Durée de la grande potion de puanteur (minutes)",
+				"Tooltip": "Durée de Puanteur après une grande potion de puanteur"
+			},
+			"NotifyOnStack": {
+				"Label": "Annoncer la durée cumulée",
+				"Tooltip": "Affiche dans le chat la durée totale quand une potion prolonge Puanteur"
+			},
+			"EnableGaleboundArmor": {
+				"Label": "Activer : Armure de la bourrasque pour tireurs",
+				"Tooltip": "Ajoute les recettes de l’armure de la bourrasque et active les bonus d’ensemble"
+			},
+			"EnableSetBonus": {
+				"Label": "Bonus d’ensemble",
+				"Tooltip": "Les trois pièces réunies augmentent les dégâts à distance et les chances de coup critique"
+			},
+			"EnableAmmoConservation": {
+				"Label": "Économie de munitions",
+				"Tooltip": "Le plastron donne 20 % de chances d’économiser les munitions"
+			},
+			"EnableMovementSpeedBonus": {
+				"Label": "Bonus de vitesse",
+				"Tooltip": "Les jambières augmentent la vitesse de déplacement de 10 %"
+			},
+			"EnableSoapyBoots": {
+				"Label": "Activer : Bottes savonneuses",
+				"Tooltip": "Active le déplacement des bottes et affiche leurs recettes. Sinon, les bottes déjà acquises restent de simples accessoires"
+			},
+			"SoapySpeedMultiplier": {
+				"Label": "Multiplicateur de vitesse maximale des bottes savonneuses",
+				"Tooltip": "Ajuste la vitesse maximale de toutes les bottes savonneuses.\nPar défaut : 1,0. 0,5 pour la moitié et 2,0 pour le double."
+			},
+			"SoapyBrakingMultiplier": {
+				"Label": "Multiplicateur de freinage des bottes savonneuses",
+				"Tooltip": "Ajuste le freinage et les virages.\nPar défaut : 1,0. Une valeur supérieure raccourcit la glissade."
+			},
+			"SoapyBubbleEffects": {
+				"Label": "Effets de bulles",
+				"Tooltip": "Affiche des bulles avec un bruit d’éclaboussure lors des glissades et courses rapides."
+			},
+			"EnableSlideStrike": {
+				"Label": "Activer : Frappe glissée",
+				"Tooltip": "Percutez un ennemi à au moins 25 mph avec les bottes savonneuses pour le blesser. Active aussi la savonnette."
+			},
+			"SlideStrikeDamageMultiplier": {
+				"Label": "Multiplicateur de dégâts de frappe glissée",
+				"Tooltip": "Ajuste les dégâts de frappe glissée.\nPar défaut : 1,0. 0,5 pour la moitié et 2,0 pour le double."
+			},
+			"EnableSlickSoap": {
+				"Label": "Blocs et plateformes de savon glissant",
+				"Tooltip": "Permet de fabriquer et poser des blocs et plateformes de savon glissant qui accélèrent les bottes et gardent les ennemis dessus savonnés"
+			},
+			"EnableMomentum": {
+				"Label": "Élan",
+				"Tooltip": "Frapper différents ennemis en glissant en 3 secondes cumule jusqu’à 5 charges d’élan augmentant dégâts et vitesse maximale"
+			},
+			"EnableSoapLauncher": {
+				"Label": "Lance-savonnettes",
+				"Tooltip": "Permet de fabriquer et d’utiliser le lance-savonnettes"
+			}
+		}
+	}
+}

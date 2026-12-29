@@ -1,0 +1,282 @@
+{
+	"DisplayName": "Ulepszenia Majsterkowicza",
+	"Description": "Osiem opcji: niewrażliwość podczas zrywu, zachowanie efektów amunicji, poziomy przekuwania u Goblina Majsterkowicza, akcesoria ze szczęśliwą podkową, większa mikstura smrodu, zbroja wichury dla strzelca, mydlane buty z ciosem wślizgiem i rzucanymi kostkami mydła oraz mydlana ślizgawka ze śliskim mydłem, rozpędem i wyrzutnią mydła.",
+	"Items": {
+		"SoapyBoots": {
+			"DisplayName": "Mydlane buty",
+			"Tooltip": "Stopniowo przyspiesza od zera\nŚlizga się przy hamowaniu\nMaksymalna prędkość: 40 mil/h"
+		},
+		"GrippySoapyBoots": {
+			"DisplayName": "Przyczepne mydlane buty",
+			"Tooltip": "Ulepszenie: szybszy start i znacznie mocniejsze hamowanie\nLekki poślizg przy zatrzymaniu\nMaksymalna prędkość: 40 mil/h\nBlask przywraca mydlane buty"
+		},
+		"TurboSoapyBoots": {
+			"DisplayName": "Turbomydlane buty",
+			"Tooltip": "Ulepszenie: znacznie szybszy start i wyższa prędkość maksymalna\nJeszcze dłuższy poślizg przy hamowaniu\nMaksymalna prędkość: 50 mil/h\nBlask przywraca mydlane buty"
+		},
+		"SoapBar": {
+			"DisplayName": "Kostka mydła",
+			"Tooltip": "Rzuć, by namydlić cel i pobliskich wrogów\nNamydleni wrogowie otrzymują większe obrażenia od ciosu wślizgiem i lecą dwa razy dalej"
+		},
+		"SlickSoapBlock": {
+			"DisplayName": "Blok śliskiego mydła",
+			"Tooltip": "Buty przyspieszają dwa razy szybciej i nie hamują, gdy trzymasz kierunek\nStojący na bloku wrogowie pozostają namydleni i ślizgają się po trafieniu"
+		},
+		"SlickSoapPlatform": {
+			"DisplayName": "Platforma ze śliskiego mydła",
+			"Tooltip": "Śliska jak blok, ale można przez nią wskoczyć od dołu"
+		},
+		"SoapBarLauncher": {
+			"DisplayName": "Wyrzutnia mydła",
+			"Tooltip": "Strzela kostkami mydła, które namydlają trafione cele\nPocisk raz odbija się od śliskiego mydła"
+		},
+		"GreaterStinkPotion": {
+			"DisplayName": "Większa mikstura smrodu",
+			"Tooltip": "Będziesz długo i okropnie śmierdzieć",
+			"TooltipStack": "Kumuluje się z innymi miksturami smrodu do {0} min",
+			"TooltipNoStack": "Kumulowanie czasu wyłączono w ustawieniach moda",
+			"TooltipDisabled": "Wyłączono w ustawieniach moda"
+		},
+		"GaleboundHelmet": {
+			"DisplayName": "Hełm wichury",
+			"Tooltip": "+12% obrażeń dystansowych\n+8% szansy na dystansowe trafienie krytyczne"
+		},
+		"GaleboundBreastplate": {
+			"DisplayName": "Napierśnik wichury",
+			"Tooltip": "+10% obrażeń dystansowych\n+5% szansy na dystansowe trafienie krytyczne\n20% szansy na niezużycie amunicji"
+		},
+		"GaleboundLeggings": {
+			"DisplayName": "Nagolenniki wichury",
+			"Tooltip": "+8% obrażeń dystansowych\n+10% szybkości ruchu"
+		}
+	},
+	"SetBonus": {
+		"Galebound": "+12% obrażeń dystansowych, +5% szansy na dystansowe trafienie krytyczne\nBez skradania. Premie działają natychmiast, nawet w ruchu",
+		"Disabled": "Wyłączono w ustawieniach moda"
+	},
+	"Tooltips": {
+		"Luck": "Zapewnia szczęście szczęśliwej podkowy",
+		"LuckAndFallImmunity": "Zapewnia szczęście szczęśliwej podkowy i chroni przed obrażeniami od upadku",
+		"StinkPotionStacks": "Wydłuża smród do {0} min"
+	},
+	"BuffTooltips": {
+		"Remaining": "Pozostały czas: {0}",
+		"Cap": "Kumuluje się do {0} min"
+	},
+	"Messages": {
+		"Stacked": "Smrodek trwa teraz {0}",
+		"TierAnnouncement": "Przekuwanie u Goblina Majsterkowicza, poziom {0}/{1} ({2}). Dostępne przedrostki z gry podstawowej: {3}/{4}. {5}",
+		"NextRequirement": "Dalej: {0}.",
+		"AllVanillaAvailable": "Dostępne są wszystkie przedrostki gry podstawowej.",
+		"TierHeldByShift": "Przesunięcie utrzymuje ten poziom.",
+		"TierReadoutTitle": "Poziom Majsterkowicza {0}/{1}: {2}",
+		"TierReadoutDetail": "Dostępne przedrostki gry podstawowej: {0}/{1}"
+	},
+	"Tiers": {
+		"EarlyGame": "Początek gry",
+		"PreHardmode": "Przed trybem trudnym",
+		"Hardmode": "Tryb trudny",
+		"MechanicalBosses": "Mechaniczni bossowie"
+	},
+	"Requirements": {
+		"AnyBoss": "Pokonaj dowolnego bossa",
+		"WallOfFlesh": "Pokonaj Ścianę Mięcha",
+		"MechanicalBoss": "Pokonaj dowolnego mechanicznego bossa"
+	},
+	"Buffs": {
+		"Lathered": {
+			"DisplayName": "Namydlenie",
+			"Description": "Namydlenie: większe obrażenia od ciosu wślizgiem i dwukrotnie dłuższy lot"
+		},
+		"Momentum": {
+			"DisplayName": "Rozpęd",
+			"Name": "Rozpęd {0}/{1}",
+			"Description": "Ciosy wślizgiem w różnych wrogów zwiększają rozpęd",
+			"Stacks": "+{0}% obrażeń ciosu wślizgiem, +{1} mil/h prędkości maksymalnej"
+		}
+	},
+	"Conditions": {
+		"SlideStrike": "Włączono w ustawieniach moda: Cios wślizgiem",
+		"GreaterStinkPotion": "Włączono w ustawieniach moda: Większa mikstura smrodu",
+		"GaleboundArmor": "Włączono w ustawieniach moda: Zbroja wichury dla strzelca",
+		"SoapyBoots": "Włączono w ustawieniach moda: Mydlane buty",
+		"SlickSoap": "Włączono w ustawieniach moda: Śliskie mydło",
+		"SoapLauncher": "Włączono w ustawieniach moda: Wyrzutnia mydła"
+	},
+	"Tiles": {
+		"SlickSoapBlock.MapEntry": "Blok śliskiego mydła",
+		"SlickSoapPlatform.MapEntry": "Platforma ze śliskiego mydła"
+	},
+	"Projectiles": {
+		"AmmoEffectExplosion.DisplayName": "Wybuch amunicji",
+		"SoapBarProjectile.DisplayName": "Kostka mydła",
+		"SoapBarShot.DisplayName": "Kostka mydła"
+	},
+	"Configs": {
+		"TweaksConfig": {
+			"DisplayName": "Ustawienia",
+			"Headers": {
+				"MasterNinjaDash": "Niewrażliwość podczas zrywu ze sprzętem mistrza ninjutsu",
+				"ConvertedAmmo": "Efekty przekształconej amunicji",
+				"TinkererPrefixes": "Przedrostki Goblina Majsterkowicza",
+				"LuckyHorseshoe": "Akcesoria szczęśliwej podkowy",
+				"GreaterStinkPotion": "Większa mikstura smrodu",
+				"GaleboundArmor": "Zbroja wichury dla strzelca",
+				"SoapyBoots": "Mydlane buty",
+				"SudsRink": "Mydlana ślizgawka"
+			},
+			"EnableDashIFrames": {
+				"Label": "Niewrażliwość podczas zrywu",
+				"Tooltip": "Daje chwilową niewrażliwość podczas zrywu z założonym sprzętem mistrza ninjutsu"
+			},
+			"IFrameTicks": {
+				"Label": "Niewrażliwość (takty)",
+				"Tooltip": "Czas od początku zrywu. 60 taktów to sekunda"
+			},
+			"IncludeTabi": {
+				"Label": "Uwzględnij tabi",
+				"Tooltip": "Daje niewrażliwość podczas zrywu także w tabi"
+			},
+			"IncludeOtherDashes": {
+				"Label": "Uwzględnij inne zrywy",
+				"Tooltip": "Z odpowiednim akcesorium niewrażliwość obejmuje także zrywy z innego wyposażenia"
+			},
+			"EnableAmmoEffects": {
+				"Label": "Włącz: Efekty przekształconej amunicji",
+				"Tooltip": "Przenosi efekty amunicji na strzały z łuków i broni palnej, które ją przekształcają"
+			},
+			"PreserveDebuffs": {
+				"Label": "Zachowaj osłabienia",
+				"Tooltip": "Przekształcone pociski zachowują efekty amunicji: Pali się!, Mrozogień, Przeklęte inferno, Ichor, Trujący jad, Dezorientacja, Midas"
+			},
+			"PreservePiercing": {
+				"Label": "Zachowaj przebijanie",
+				"Tooltip": "Zachowuje zwykłe i nieskończone przebijanie oraz spadek obrażeń luminytowej kuli"
+			},
+			"PreserveMovement": {
+				"Label": "Zachowaj odbicia i naprowadzanie",
+				"Tooltip": "Zachowuje odbicia od bloków, obrażenia po pierwszym odbiciu, naprowadzanie i dodatkowe aktualizacje"
+			},
+			"PreserveImpactEffects": {
+				"Label": "Zachowaj efekty trafienia",
+				"Tooltip": "Zachowuje eksplozje, odłamki kryształu, gwiazdy strzały święconej, smugi luminytu i światło"
+			},
+			"EnablePrefixProgression": {
+				"Label": "Włącz poziomy przekuwania",
+				"Tooltip": "Ogranicza przekuwanie u Goblina Majsterkowicza do przedrostków dostępnych na danym etapie świata"
+			},
+			"ShowTierReadout": {
+				"Label": "Pokaż poziom",
+				"Tooltip": "Pokazuje poziom i liczbę dostępnych przedrostków obok menu przekuwania"
+			},
+			"AnnounceTierUnlock": {
+				"Label": "Ogłaszaj nowe poziomy na czacie",
+				"Tooltip": "Wysyła wiadomość na czacie przy pierwszym otwarciu menu przekuwania na nowym poziomie"
+			},
+			"AllowModdedPrefixes": {
+				"Label": "Zezwalaj na przedrostki z modów",
+				"Tooltip": "Przedrostki z modów mogą wypaść na każdym poziomie. Te z gry podstawowej nadal zależą od poziomu"
+			},
+			"TierShift": {
+				"Label": "Przesunięcie poziomu",
+				"Tooltip": "Przesuwa poziom względem postępu świata. Wartości dodatnie przyspieszają odblokowanie przedrostków, ujemne je opóźniają"
+			},
+			"EnableHorseshoeAccessories": {
+				"Label": "Włącz: Akcesoria szczęśliwej podkowy",
+				"Tooltip": "Akcesoria z listy i zarejestrowane przez mody dają szczęście i ochronę przed upadkiem jak szczęśliwa podkowa"
+			},
+			"Accessories": {
+				"Label": "Akcesoria z efektami szczęśliwej podkowy",
+				"Tooltip": "Każde założone akcesorium z listy daje szczęście podkowy. Działają akcesoria zwykłe i z modów"
+			},
+			"GrantFallImmunity": {
+				"Label": "Chroń też przed upadkiem",
+				"Tooltip": "Akcesoria z listy chronią też przed upadkiem. Po włączeniu opcji poniżej dotyczy to wszystkich"
+			},
+			"AllAccessories": {
+				"Label": "Obejmij wszystkie akcesoria",
+				"Tooltip": "Wszystkie założone akcesoria poza wykluczonymi dają szczęście podkowy"
+			},
+			"ExcludedAccessories": {
+				"Label": "Wykluczone akcesoria",
+				"Tooltip": "Powyższa opcja pomija te akcesoria. Dodanie ich do listy akcesoriów nadal przyznaje efekt"
+			},
+			"ShowTooltip": {
+				"Label": "Pokaż wiersz w opisie",
+				"Tooltip": "Opis akcesorium informuje o efektach szczęśliwej podkowy"
+			},
+			"EnableGreaterStinkPotion": {
+				"Label": "Włącz: Większa mikstura smrodu",
+				"Tooltip": "Dodaje większą miksturę smrodu, jej przepisy, występowanie w skrzyniach i kumulację czasu efektu Smrodek"
+			},
+			"StackDuration": {
+				"Label": "Kumuluj czas efektu Smrodek",
+				"Tooltip": "Gdy już śmierdzisz, zwykła i większa mikstura smrodu wydłużają pozostały czas zamiast go resetować"
+			},
+			"MaxStackMinutes": {
+				"Label": "Limit kumulacji (minuty)",
+				"Tooltip": "Maksymalny łączny czas efektu Smrodek"
+			},
+			"GreaterPotionMinutes": {
+				"Label": "Czas większej mikstury smrodu (minuty)",
+				"Tooltip": "Jak długo działa Smrodek po jednej większej miksturze smrodu"
+			},
+			"NotifyOnStack": {
+				"Label": "Ogłaszaj łączny czas",
+				"Tooltip": "Pokazuje na czacie łączny czas, gdy mikstura przedłuża aktywny Smrodek"
+			},
+			"EnableGaleboundArmor": {
+				"Label": "Włącz: Zbroja wichury dla strzelca",
+				"Tooltip": "Dodaje przepisy na zbroję wichury i włącza premie zestawu"
+			},
+			"EnableSetBonus": {
+				"Label": "Premia zestawu",
+				"Tooltip": "Założenie trzech części zwiększa obrażenia dystansowe i szansę na trafienie krytyczne"
+			},
+			"EnableAmmoConservation": {
+				"Label": "Oszczędzanie amunicji",
+				"Tooltip": "Napierśnik daje 20% szansy na niezużycie amunicji"
+			},
+			"EnableMovementSpeedBonus": {
+				"Label": "Premia szybkości ruchu",
+				"Tooltip": "Nagolenniki zwiększają szybkość ruchu o 10%"
+			},
+			"EnableSoapyBoots": {
+				"Label": "Włącz: Mydlane buty",
+				"Tooltip": "Włącza wpływ butów na ruch i pokazuje przepisy. Po wyłączeniu posiadane buty są zwykłymi akcesoriami"
+			},
+			"SoapySpeedMultiplier": {
+				"Label": "Mnożnik prędkości maksymalnej mydlanych butów",
+				"Tooltip": "Skaluje prędkość maksymalną wszystkich mydlanych butów.\nDomyślnie 1,0. 0,5 to połowa, a 2,0 to dwukrotność."
+			},
+			"SoapyBrakingMultiplier": {
+				"Label": "Mnożnik hamowania mydlanych butów",
+				"Tooltip": "Skaluje hamowanie i skręcanie.\nDomyślnie 1,0. Wyższe wartości skracają poślizg."
+			},
+			"SoapyBubbleEffects": {
+				"Label": "Efekty baniek",
+				"Tooltip": "Pokazuje bańki i odtwarza plusk podczas ślizgu i szybkiego biegu."
+			},
+			"EnableSlideStrike": {
+				"Label": "Włącz: Cios wślizgiem",
+				"Tooltip": "Wbiegnij we wroga w mydlanych butach z prędkością co najmniej 25 mil/h, aby zadać obrażenia. Włącza też kostkę mydła."
+			},
+			"SlideStrikeDamageMultiplier": {
+				"Label": "Mnożnik obrażeń ciosu wślizgiem",
+				"Tooltip": "Skaluje obrażenia ciosu wślizgiem.\nDomyślnie 1,0. 0,5 to połowa, a 2,0 to dwukrotność."
+			},
+			"EnableSlickSoap": {
+				"Label": "Bloki i platformy ze śliskiego mydła",
+				"Tooltip": "Pozwala tworzyć i stawiać bloki oraz platformy ze śliskiego mydła. Przyspieszają buty i utrzymują namydlenie stojących na nich wrogów"
+			},
+			"EnableMomentum": {
+				"Label": "Rozpęd",
+				"Tooltip": "Ciosy wślizgiem w różnych wrogów w ciągu 3 sekund dają do 5 poziomów rozpędu zwiększających obrażenia i prędkość maksymalną"
+			},
+			"EnableSoapLauncher": {
+				"Label": "Wyrzutnia mydła",
+				"Tooltip": "Pozwala tworzyć wyrzutnię mydła i jej używać"
+			}
+		}
+	}
+}

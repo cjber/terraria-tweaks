@@ -38,19 +38,14 @@ public static class StinkDuration
     }
 
     /// <summary>Formats buff time for in-game messages, rounding partial seconds up.</summary>
-    public static string FormatDuration(int ticks)
+    public static string FormatDuration(int ticks, Func<string, string> getText)
     {
-        if (ticks <= 0)
-            return "0 seconds";
-        long totalSeconds = ((long)ticks + TicksPerSecond - 1) / TicksPerSecond;
+        long totalSeconds = (Math.Max(0L, ticks) + TicksPerSecond - 1) / TicksPerSecond;
         long minutes = totalSeconds / 60;
         long seconds = totalSeconds % 60;
-        if (minutes > 0 && seconds > 0)
-            return $"{minutes} {Unit(minutes, "minute")} {seconds} {Unit(seconds, "second")}";
-        if (minutes > 0)
-            return $"{minutes} {Unit(minutes, "minute")}";
-        return $"{seconds} {Unit(seconds, "second")}";
+        if (minutes == 0)
+            return $"{seconds}{getText("Misc.ShortSeconds")}";
+        string result = $"{minutes}{getText("Misc.ShortMinutes")}";
+        return seconds == 0 ? result : $"{result} {seconds}{getText("Misc.ShortSeconds")}";
     }
-
-    private static string Unit(long value, string unit) => value == 1 ? unit : unit + "s";
 }

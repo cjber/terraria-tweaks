@@ -1,0 +1,282 @@
+{
+	"DisplayName": "Ajustes del chapucero",
+	"Description": "Ocho ajustes opcionales: invulnerabilidad al impulsarte, efectos de munición, reforja por niveles del Duende chapucero, accesorios de herradura de la suerte, poción apestosa mayor, armadura del vendaval para tiradores, botas jabonosas con golpe deslizante y jabón arrojadizo, y pista de espuma con jabón resbaladizo, impulso y lanzajabones.",
+	"Items": {
+		"SoapyBoots": {
+			"DisplayName": "Botas jabonosas",
+			"Tooltip": "Acelera poco a poco desde el reposo\nResbala al frenar\nVelocidad máxima: 40 mph"
+		},
+		"GrippySoapyBoots": {
+			"DisplayName": "Botas jabonosas antideslizantes",
+			"Tooltip": "Mejora: acelera más rápido y frena mucho mejor\nResbala poco al parar\nVelocidad máxima: 40 mph\nEl fulgor restaura las botas jabonosas"
+		},
+		"TurboSoapyBoots": {
+			"DisplayName": "Botas jabonosas turbo",
+			"Tooltip": "Mejora: acelera mucho más rápido y alcanza mayor velocidad\nResbala aún más al frenar\nVelocidad máxima: 50 mph\nEl fulgor restaura las botas jabonosas"
+		},
+		"SoapBar": {
+			"DisplayName": "Pastilla de jabón",
+			"Tooltip": "Lánzala para enjabonar al objetivo y a los enemigos cercanos\nLos enjabonados reciben más daño del golpe deslizante y salen volando el doble de lejos"
+		},
+		"SlickSoapBlock": {
+			"DisplayName": "Bloque de jabón resbaladizo",
+			"Tooltip": "Las botas aceleran el doble y no frenan al mantener una dirección\nLos enemigos encima siguen enjabonados y resbalan al recibir golpes"
+		},
+		"SlickSoapPlatform": {
+			"DisplayName": "Plataforma de jabón resbaladizo",
+			"Tooltip": "Tan resbaladiza como el bloque, pero puedes saltar desde abajo"
+		},
+		"SoapBarLauncher": {
+			"DisplayName": "Lanzajabones",
+			"Tooltip": "Dispara pastillas de jabón que enjabonan al objetivo\nCada disparo rebota una vez en el jabón resbaladizo"
+		},
+		"GreaterStinkPotion": {
+			"DisplayName": "Poción apestosa mayor",
+			"Tooltip": "Olerás fatal durante mucho tiempo",
+			"TooltipStack": "Se acumula con otras pociones apestosas hasta {0} minutos",
+			"TooltipNoStack": "Acumulación de duración desactivada en los ajustes del mod",
+			"TooltipDisabled": "Desactivado en los ajustes del mod"
+		},
+		"GaleboundHelmet": {
+			"DisplayName": "Casco del vendaval",
+			"Tooltip": "+12% de daño a distancia\n+8% de probabilidad de crítico a distancia"
+		},
+		"GaleboundBreastplate": {
+			"DisplayName": "Coraza del vendaval",
+			"Tooltip": "+10% de daño a distancia\n+5% de probabilidad de crítico a distancia\n20% de probabilidad de no consumir munición"
+		},
+		"GaleboundLeggings": {
+			"DisplayName": "Grebas del vendaval",
+			"Tooltip": "+8% de daño a distancia\n+10% de velocidad de movimiento"
+		}
+	},
+	"SetBonus": {
+		"Galebound": "+12% de daño a distancia, +5% de probabilidad de crítico a distancia\nSin sigilo. Las bonificaciones se aplican al instante, incluso en movimiento",
+		"Disabled": "Desactivado en los ajustes del mod"
+	},
+	"Tooltips": {
+		"Luck": "Otorga la suerte de la herradura de la suerte",
+		"LuckAndFallImmunity": "Otorga la suerte de la herradura de la suerte y anula el daño por caída",
+		"StinkPotionStacks": "Prolonga el hedor hasta {0} minutos"
+	},
+	"BuffTooltips": {
+		"Remaining": "Tiempo restante: {0}",
+		"Cap": "Se acumula hasta {0} minutos"
+	},
+	"Messages": {
+		"Stacked": "Apestoso ahora dura {0}",
+		"TierAnnouncement": "Reforja del Duende chapucero, nivel {0}/{1} ({2}): {3}/{4} prefijos del juego base disponibles. {5}",
+		"NextRequirement": "Siguiente: {0}.",
+		"AllVanillaAvailable": "Todos los prefijos del juego base disponibles.",
+		"TierHeldByShift": "El ajuste de nivel mantiene este nivel.",
+		"TierReadoutTitle": "Nivel del chapucero {0}/{1}: {2}",
+		"TierReadoutDetail": "{0}/{1} prefijos del juego base disponibles"
+	},
+	"Tiers": {
+		"EarlyGame": "Inicio del juego",
+		"PreHardmode": "Antes del modo difícil",
+		"Hardmode": "Modo difícil",
+		"MechanicalBosses": "Jefes mecánicos"
+	},
+	"Requirements": {
+		"AnyBoss": "Derrota a cualquier jefe",
+		"WallOfFlesh": "Derrota al Muro carnoso",
+		"MechanicalBoss": "Derrota a cualquier jefe mecánico"
+	},
+	"Buffs": {
+		"Lathered": {
+			"DisplayName": "Enjabonado",
+			"Description": "Enjabonado: recibe más daño del golpe deslizante y sale volando el doble de lejos"
+		},
+		"Momentum": {
+			"DisplayName": "Impulso",
+			"Name": "Impulso {0}/{1}",
+			"Description": "Los golpes deslizantes contra distintos enemigos acumulan impulso",
+			"Stacks": "+{0}% de daño de golpe deslizante, +{1} mph de velocidad máxima"
+		}
+	},
+	"Conditions": {
+		"SlideStrike": "Activo en los ajustes del mod: Golpe deslizante",
+		"GreaterStinkPotion": "Activo en los ajustes del mod: Poción apestosa mayor",
+		"GaleboundArmor": "Activo en los ajustes del mod: Armadura del vendaval para tiradores",
+		"SoapyBoots": "Activo en los ajustes del mod: Botas jabonosas",
+		"SlickSoap": "Activo en los ajustes del mod: Jabón resbaladizo",
+		"SoapLauncher": "Activo en los ajustes del mod: Lanzajabones"
+	},
+	"Tiles": {
+		"SlickSoapBlock.MapEntry": "Bloque de jabón resbaladizo",
+		"SlickSoapPlatform.MapEntry": "Plataforma de jabón resbaladizo"
+	},
+	"Projectiles": {
+		"AmmoEffectExplosion.DisplayName": "Explosión de munición",
+		"SoapBarProjectile.DisplayName": "Pastilla de jabón",
+		"SoapBarShot.DisplayName": "Pastilla de jabón"
+	},
+	"Configs": {
+		"TweaksConfig": {
+			"DisplayName": "Ajustes",
+			"Headers": {
+				"MasterNinjaDash": "Invulnerabilidad al impulsarse con el equipo de maestro ninja",
+				"ConvertedAmmo": "Efectos de munición convertida",
+				"TinkererPrefixes": "Prefijos del Duende chapucero",
+				"LuckyHorseshoe": "Accesorios de herradura de la suerte",
+				"GreaterStinkPotion": "Poción apestosa mayor",
+				"GaleboundArmor": "Armadura del vendaval para tiradores",
+				"SoapyBoots": "Botas jabonosas",
+				"SudsRink": "Pista de espuma"
+			},
+			"EnableDashIFrames": {
+				"Label": "Invulnerabilidad al impulsarse",
+				"Tooltip": "Con el equipo de maestro ninja, otorga invulnerabilidad breve al impulsarte"
+			},
+			"IFrameTicks": {
+				"Label": "Invulnerabilidad (ticks)",
+				"Tooltip": "Duración desde el inicio del impulso. 60 ticks equivalen a un segundo"
+			},
+			"IncludeTabi": {
+				"Label": "Incluir Tabi",
+				"Tooltip": "También otorga invulnerabilidad al impulsarte con Tabi"
+			},
+			"IncludeOtherDashes": {
+				"Label": "Incluir otros impulsos",
+				"Tooltip": "Con un accesorio válido, la invulnerabilidad también se aplica a los impulsos de otros objetos equipados"
+			},
+			"EnableAmmoEffects": {
+				"Label": "Activar: Efectos de munición convertida",
+				"Tooltip": "Transfiere los efectos de munición a disparos de arcos y armas que la convierten"
+			},
+			"PreserveDebuffs": {
+				"Label": "Conservar efectos negativos",
+				"Tooltip": "Los disparos convertidos conservan estos efectos de munición: ¡En llamas!, Quemadura de hielo, El Averno, Icor, Ácido ponzoñoso, Confusión, Midas"
+			},
+			"PreservePiercing": {
+				"Label": "Conservar perforación",
+				"Tooltip": "Conserva la perforación normal e infinita y la pérdida de daño de la bala de luminita"
+			},
+			"PreserveMovement": {
+				"Label": "Conservar rebotes y seguimiento",
+				"Tooltip": "Conserva los rebotes en bloques, el daño tras el primer rebote, el seguimiento y las actualizaciones extra"
+			},
+			"PreserveImpactEffects": {
+				"Label": "Conservar efectos de impacto",
+				"Tooltip": "Conserva explosiones, fragmentos de cristal, estrellas de flecha sagrada, estelas de luminita y luz"
+			},
+			"EnablePrefixProgression": {
+				"Label": "Activar reforja por niveles",
+				"Tooltip": "Limita la reforja del Duende chapucero a los prefijos disponibles según el progreso del mundo"
+			},
+			"ShowTierReadout": {
+				"Label": "Mostrar nivel",
+				"Tooltip": "Muestra el nivel y la cantidad de prefijos disponibles junto al menú de reforja"
+			},
+			"AnnounceTierUnlock": {
+				"Label": "Anunciar niveles en el chat",
+				"Tooltip": "Avisa en el chat al abrir por primera vez el menú de reforja en un nivel nuevo"
+			},
+			"AllowModdedPrefixes": {
+				"Label": "Permitir prefijos de mods",
+				"Tooltip": "Los prefijos de mods pueden salir a cualquier nivel. Los del juego base siguen sujetos al nivel"
+			},
+			"TierShift": {
+				"Label": "Ajuste de nivel",
+				"Tooltip": "Desplaza el nivel respecto al progreso del mundo. Los valores positivos adelantan los prefijos y los negativos los retrasan"
+			},
+			"EnableHorseshoeAccessories": {
+				"Label": "Activar: Accesorios de herradura de la suerte",
+				"Tooltip": "Los accesorios de la lista y los registrados por mods otorgan la suerte y la protección contra caídas de la herradura"
+			},
+			"Accessories": {
+				"Label": "Accesorios con efectos de herradura de la suerte",
+				"Tooltip": "Cada accesorio de la lista otorga al equiparlo la suerte de la herradura. Admite accesorios del juego base y de mods"
+			},
+			"GrantFallImmunity": {
+				"Label": "Anular también el daño por caída",
+				"Tooltip": "Los accesorios de la lista también evitan el daño por caída. Con la opción siguiente, se aplica a todos"
+			},
+			"AllAccessories": {
+				"Label": "Aplicar a todos los accesorios",
+				"Tooltip": "Todo accesorio equipado otorga la suerte de la herradura salvo los excluidos"
+			},
+			"ExcludedAccessories": {
+				"Label": "Accesorios excluidos",
+				"Tooltip": "La opción anterior omite estos accesorios. Si también aparecen en la lista de accesorios, reciben el efecto"
+			},
+			"ShowTooltip": {
+				"Label": "Mostrar línea en la descripción",
+				"Tooltip": "La descripción indica qué accesorios otorgan efectos de herradura"
+			},
+			"EnableGreaterStinkPotion": {
+				"Label": "Activar: Poción apestosa mayor",
+				"Tooltip": "Añade la poción apestosa mayor, sus recetas y su aparición en cofres, y permite acumular la duración de Apestoso"
+			},
+			"StackDuration": {
+				"Label": "Acumular duración de Apestoso",
+				"Tooltip": "Si ya apestas, las pociones apestosas normales y mayores suman tiempo en vez de reiniciarlo"
+			},
+			"MaxStackMinutes": {
+				"Label": "Límite acumulado (minutos)",
+				"Tooltip": "Duración máxima de Apestoso al acumularse"
+			},
+			"GreaterPotionMinutes": {
+				"Label": "Duración de la poción apestosa mayor (minutos)",
+				"Tooltip": "Cuánto dura Apestoso con una poción apestosa mayor"
+			},
+			"NotifyOnStack": {
+				"Label": "Anunciar tiempo acumulado",
+				"Tooltip": "Muestra en el chat el tiempo total cuando una poción prolonga Apestoso"
+			},
+			"EnableGaleboundArmor": {
+				"Label": "Activar: Armadura del vendaval para tiradores",
+				"Tooltip": "Añade las recetas de la armadura del vendaval y activa las bonificaciones del conjunto"
+			},
+			"EnableSetBonus": {
+				"Label": "Bonificación de conjunto",
+				"Tooltip": "Las tres piezas juntas aumentan el daño a distancia y la probabilidad de crítico"
+			},
+			"EnableAmmoConservation": {
+				"Label": "Ahorro de munición",
+				"Tooltip": "La coraza da un 20% de probabilidad de no consumir munición"
+			},
+			"EnableMovementSpeedBonus": {
+				"Label": "Bonificación de velocidad",
+				"Tooltip": "Las grebas aumentan la velocidad de movimiento un 10%"
+			},
+			"EnableSoapyBoots": {
+				"Label": "Activar: Botas jabonosas",
+				"Tooltip": "Activa el movimiento de las botas y muestra sus recetas. Al desactivarlo, las botas que tengas son accesorios normales"
+			},
+			"SoapySpeedMultiplier": {
+				"Label": "Multiplicador de velocidad máxima de botas jabonosas",
+				"Tooltip": "Ajusta la velocidad máxima de todas las botas jabonosas.\nPor defecto: 1,0. 0,5 es la mitad y 2,0 el doble."
+			},
+			"SoapyBrakingMultiplier": {
+				"Label": "Multiplicador de frenado de botas jabonosas",
+				"Tooltip": "Ajusta el frenado y los giros.\nPor defecto: 1,0. Los valores altos acortan el deslizamiento."
+			},
+			"SoapyBubbleEffects": {
+				"Label": "Efectos de burbujas",
+				"Tooltip": "Muestra burbujas y reproduce un chapoteo al deslizarte o correr rápido."
+			},
+			"EnableSlideStrike": {
+				"Label": "Activar: Golpe deslizante",
+				"Tooltip": "Choca con enemigos a 25 mph o más con las botas jabonosas para dañarlos. También activa la pastilla de jabón."
+			},
+			"SlideStrikeDamageMultiplier": {
+				"Label": "Multiplicador de daño del golpe deslizante",
+				"Tooltip": "Ajusta el daño del golpe deslizante.\nPor defecto: 1,0. 0,5 es la mitad y 2,0 el doble."
+			},
+			"EnableSlickSoap": {
+				"Label": "Bloques y plataformas de jabón resbaladizo",
+				"Tooltip": "Permite crear y colocar bloques y plataformas de jabón resbaladizo que aceleran las botas y mantienen enjabonados a los enemigos encima"
+			},
+			"EnableMomentum": {
+				"Label": "Impulso",
+				"Tooltip": "Los golpes deslizantes a distintos enemigos en 3 segundos acumulan hasta 5 cargas de impulso que aumentan daño y velocidad máxima"
+			},
+			"EnableSoapLauncher": {
+				"Label": "Lanzajabones",
+				"Tooltip": "Permite crear y usar el lanzajabones"
+			}
+		}
+	}
+}

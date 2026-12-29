@@ -123,6 +123,10 @@ Each tweak has its own heading and switch under Settings > Mod Configuration > T
 
 The grouped settings screen.
 
+## Languages
+
+The mod is available in English, French, German, Italian, Polish, Brazilian Portuguese, Russian, Simplified Chinese and Spanish. All languages except English are machine translated. Corrections are welcome.
+
 ## Compatibility
 
 Built for tModLoader on Terraria 1.4.4. Works in singleplayer and multiplayer; install it on the host and every client. Settings are server-side, so the host's choices apply to everyone. The mod saves no world data, so worlds load after uninstalling it.
