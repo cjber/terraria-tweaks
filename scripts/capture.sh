@@ -86,8 +86,8 @@ fi
 
 
 shots=(ammo-effects ninja-dash soapy-boots slide-strike soap-bar suds-rink soap-launcher tinkerer-prefixes horseshoe-accessories greater-stink-potion galebound-armor config header)
-# CAPTURE_SHOTS="slide-strike soap-bar" restages only those shots, to iterate on a scene; a full run rewrites the gallery.
-[[ -n ${CAPTURE_SHOTS:-} ]] && read -ra shots <<< "$CAPTURE_SHOTS"
+# CAPTURE_SHOTS=slide-strike,soap-bar restages only those shots, to iterate on a scene; a full run rewrites the gallery.
+[[ -n ${CAPTURE_SHOTS:-} ]] && read -ra shots <<< "${CAPTURE_SHOTS//,/ }"
 save=$PWD/.cache/capture
 out=$save/out
 build_dir=$PWD/.build/TweaksForTerrariaCapture
@@ -345,13 +345,6 @@ run_client() {
 run_client "$save/player.stdout.log" 1
 run_client "$save/client.stdout.log" 0
 
-for shot in "${shots[@]}"; do
-  if [[ ! -s "$out/$shot.png" ]]; then
-    echo "missing capture $out/$shot.png" >&2
-    exit 1
-  fi
-done
-
 python3 - "$out" "${shots[@]}" <<'PY'
 import shutil
 import sys
@@ -361,12 +354,13 @@ from PIL import Image, ImageStat
 out = Path(sys.argv[1])
 dest = Path("docs/screenshots")
 names = [f"{shot}.png" for shot in sys.argv[2:]]
-failed = False
+failed = set()
+# Passing shots are copied even when others fail.
 for name in names:
     path = out / name
     if not path.is_file():
         print(f"missing capture {path}", file=sys.stderr)
-        failed = True
+        failed.add(name)
         continue
     im = Image.open(path).convert("RGB")
     w, h = im.size
@@ -378,30 +372,32 @@ for name in names:
     print(f"{name}: {w}x{h} mean={mean:.1f} spread={spread:.1f} dark={dark:.2f}")
     if w != 1600 or h != 900:
         print(f"  rejected: expected 1600x900, got {im.size}", file=sys.stderr)
-        failed = True
+        failed.add(name)
     # The indoor inventory shots are deliberately dim, so only near-black or flat frames count as blank.
     if mean < 30.0 or spread < 20.0:
         print("  rejected: dark or blank", file=sys.stderr)
-        failed = True
+        failed.add(name)
     quadrants = [im.crop((x, y, x + w // 2, y + h // 2)) for x in (0, w // 2) for y in (0, h // 2)]
     for quadrant in quadrants:
         flat = list(quadrant.getdata())
         black = sum(1 for r, g, b in flat if r + g + b <= 6) / len(flat)
         if black > 0.6:
             print(f"  rejected: a quadrant is {black:.0%} pure black", file=sys.stderr)
-            failed = True
+            failed.add(name)
     if dark > 0.15:
         print(f"  rejected: more than 15 percent dark pixels ({dark:.2f})", file=sys.stderr)
-        failed = True
-if failed:
-    sys.exit(1)
+        failed.add(name)
 dest.mkdir(parents=True, exist_ok=True)
-for name in names:
+passed = [name for name in names if name not in failed]
+for name in passed:
     if name == "header.png":
         # The store banner is a 3:1 crop of the scene that keeps the title and the ground.
         Path("media").mkdir(exist_ok=True)
         Image.open(out / name).crop((0, 280, 1600, 813)).save("media/header.png")
     else:
         shutil.copyfile(out / name, dest / name)
-print("captured docs/screenshots/" + ", ".join(names))
+print("captured docs/screenshots/" + ", ".join(passed))
+rejected = [name[:-4] for name in names if name in failed]
+if rejected:
+    sys.exit(f"rejected: {', '.join(rejected)}; redo with CAPTURE_SHOTS={','.join(rejected)}")
 PY
